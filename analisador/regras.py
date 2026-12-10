@@ -1,0 +1,589 @@
+"""Regras determinísticas.
+
+Cada regra recebe o Contexto (documento já extraído) e devolve um Resultado.
+Princípio: ausência de evidência no texto => EVIDENCIA_INSUFICIENTE, não NÃO CONFORME.
+NÃO CONFORME só quando há evidência positiva de violação (ex.: seção de PE menor
+que a Tabela 1, IP < 54, tomada sem DR, diagrama fora do português).
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Callable
+
+from .extracao import Documento, Linha, Pagina, normalizar, paginas_bom
+from .i18n import t
+from .lexico import CORES, EN_MARCADORES, FUNCAO_BOTAO, LEX, LEX_COR, PT_MARCADORES
+
+CONFORME = "CONFORME"
+NAO_CONFORME = "NAO_CONFORME"
+EVIDENCIA_INSUFICIENTE = "EVIDENCIA_INSUFICIENTE"
+NAO_APLICAVEL = "NAO_APLICAVEL"
+REVISAO = "REVISAO"                 # pendente de IA / revisão humana
+REQUER_DOCUMENTO = "REQUER_DOCUMENTO"
+REQUER_INSPECAO = "REQUER_INSPECAO"
+
+
+@dataclass
+class Evidencia:
+    pagina: int
+    trecho: str
+    bbox: tuple[float, float, float, float] | None = None  # x0, top, x1, bottom (pt) – recorte no relatório
+
+
+@dataclass
+class Resultado:
+    status: str
+    observacao: str = ""
+    evidencias: list[Evidencia] = field(default_factory=list)
+    confianca: str = "media"   # alta | media | baixa
+    origem: str = "regra"      # regra | ia | classificacao
+    encontrado: str = ""       # o que o diagrama mostra (relatório: "Found")
+    exigido: str = ""          # o que a norma pede (relatório: "Required")
+    sugestao_ia: str = ""      # só origem="ia": "local" | "problema" | "incerto" (não entra no percentual)
+
+
+def bbox_trecho(linha: Linha, ini: int, fim: int):
+    """Caixa das palavras da linha que cobrem o intervalo [ini, fim) de linha.norm."""
+    pos, sel = 0, []
+    for w in linha.palavras:
+        n = len(normalizar(w.texto))
+        if pos < fim and pos + n > ini:
+            sel.append(w)
+        pos += n + 1
+    if not sel:
+        return None
+    return (min(w.x0 for w in sel), min(w.top for w in sel), max(w.x1 for w in sel), max(w.bottom for w in sel))
+
+
+# ------------------------------------------------------------------ contexto
+class Contexto:
+    def __init__(self, doc: Documento):
+        self.doc = doc
+        self._cache: dict[str, list[Evidencia]] = {}
+        self.bom = paginas_bom(doc)
+        self.sumario = {p.numero for p in doc.paginas if p.numero > 0 and p.numero <= 10
+                        and LEX["sumario"].search(p.texto_norm)}
+        self.caracteristicas = {k: bool(self.buscar(k)) for k in (
+            "tomada", "motor", "servo_ou_inversor", "solda_arco", "solda_resistencia", "cortina",
+            "mesa_giratoria", "bimanual", "rf", "robo", "torre")}
+        self.caracteristicas["neutro"] = any(
+            re.fullmatch(r"-?n\d?", w.norm) for p in doc.paginas for w in p.palavras)
+
+    def buscar(self, chave_ou_regex, paginas: list[Pagina] | None = None, limite: int = 8) -> list[Evidencia]:
+        """Linhas que casam com o padrão; devolve trecho ±70 caracteres em torno do achado."""
+        rx = LEX[chave_ou_regex] if isinstance(chave_ou_regex, str) else chave_ou_regex
+        chave = (chave_ou_regex if isinstance(chave_ou_regex, str) else rx.pattern,
+                 tuple(p.numero for p in paginas) if paginas else None)
+        if chave in self._cache:
+            return self._cache[chave][:limite] if limite else self._cache[chave]
+        out = []
+        for p in paginas or self.doc.paginas:
+            for l in p.linhas:
+                m = rx.search(l.norm)
+                if m:
+                    txt = l.texto
+                    a, b = max(0, m.start() - 70), min(len(txt), m.end() + 70)
+                    out.append(Evidencia(p.numero, ("…" if a else "") + txt[a:b].strip() + ("…" if b < len(txt) else ""),
+                                         bbox_trecho(l, m.start(), m.end())))
+        out.sort(key=lambda e: e.pagina in self.sumario)  # evidência do sumário vai por último
+        self._cache[chave] = out
+        return out[:limite] if limite else out
+
+    def paginas_com(self, chave, incluir_sumario: bool = True) -> list[Pagina]:
+        nums = {e.pagina for e in self.buscar(chave, limite=0)}
+        if not incluir_sumario:
+            nums -= self.sumario
+        return [p for p in self.doc.paginas if p.numero in nums]
+
+
+CARACTERISTICA_EN = {
+    "tomada": "socket outlets", "motor": "motors", "servo_ou_inversor": "servo/inverter drives",
+    "solda_arco": "arc welding", "solda_resistencia": "resistance welding", "cortina": "light curtain/scanner",
+    "mesa_giratoria": "turntable/positioner", "bimanual": "two-hand control", "rf": "wireless control",
+    "robo": "robot", "torre": "light tower", "neutro": "neutral conductor",
+}
+
+REGRAS: dict[str, Callable[[Contexto], Resultado]] = {}
+
+
+def regra(nome):
+    def deco(fn):
+        REGRAS[nome] = fn
+        return fn
+    return deco
+
+
+def _presenca(ctx, chave, ok_msg, falta_msg, confianca="media"):
+    ev = ctx.buscar(chave)
+    if ev:
+        return Resultado(CONFORME, ok_msg, ev[:5], confianca)
+    return Resultado(EVIDENCIA_INSUFICIENTE, falta_msg, [], "media")
+
+
+# ------------------------------------------------------------------ alimentação
+@regra("entrada_alimentacao")
+def _entrada(ctx):
+    return _presenca(ctx, "entrada_alimentacao",
+                     t("Incoming power supply point identified. Confirm it is the only one."),
+                     t("Incoming power supply point (L1/L2/L3/PE terminals) not identified."))
+
+
+@regra("pe_na_entrada")
+def _pe_entrada(ctx):
+    pags = ctx.paginas_com("entrada_alimentacao", False) + ctx.paginas_com("seccionador", False)
+    ev = ctx.buscar(re.compile(r"(?<![a-z])pe(?![a-z])"), pags) if pags else []
+    if ev:
+        return Resultado(CONFORME, t("PE terminal present on the incoming supply page."), ev[:3])
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("PE terminal not found next to the incoming supply."))
+
+
+@regra("seccionador_geral")
+def _secc(ctx):
+    return _presenca(ctx, "seccionador",
+                     t("Main disconnect switch/breaker identified. Lockability in the O position and handle height: verify on site."),
+                     t("Main disconnect switch not identified in the diagram."))
+
+
+@regra("chave_faca")
+def _faca(ctx):
+    ev = ctx.buscar("chave_faca")
+    if ev:
+        return Resultado(NAO_CONFORME, t("Knife-type switch shown in the diagram."), ev, "alta",
+                         encontrado=t("Knife-type switch used as disconnecting device"),
+                         exigido=t("Switch-disconnector or circuit breaker (no knife-type switch)"))
+    sec = ctx.buscar("seccionador")
+    if sec:
+        return Resultado(CONFORME, t("No knife-type switch; the disconnecting device is a breaker/switch-disconnector."), sec[:2])
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Disconnecting device not identified."))
+
+
+@regra("unifilar")
+def _unifilar(ctx):
+    return _presenca(ctx, "unifilar", t("Power distribution diagram present."),
+                     t("Single-line/power distribution diagram not identified."))
+
+
+# ------------------------------------------------------------------ proteção
+@regra("protecao_motor")
+def _prot_motor(ctx):
+    ev = ctx.buscar("protecao_motor")
+    if ev:
+        return Resultado(CONFORME, t("Motor protection (motor circuit breaker/thermal relay) identified."), ev[:4])
+    if ctx.caracteristicas["servo_ou_inversor"]:
+        return Resultado(CONFORME, t("Servo/inverter drives (built-in protection). Confirm that every motor > 0.5 kW is fed through them."),
+                         ctx.buscar("servo_ou_inversor")[:3], "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Motors detected, no overload protection identified."), ctx.buscar("motor")[:3])
+
+
+@regra("sequencia_fase")
+def _seq(ctx):
+    return _presenca(ctx, "sequencia_fase", t("Phase failure/sequence relay identified."),
+                     t("Phase sequence/failure relay not found. Required if phase reversal creates a hazard (direct-on-line AC motors)."))
+
+
+@regra("dps")
+def _dps(ctx):
+    ev = ctx.buscar("dps")
+    if ev:
+        return Resultado(CONFORME, t("Surge protective device (SPD) identified."), ev[:3])
+    return Resultado(NAO_CONFORME, t("No surge protective device (SPD) found in the diagram; the TA requires a class II SPD in the main panel."),
+                     [], "media", encontrado=t("No SPD anywhere in the diagram"),
+                     exigido=t("Class II SPD in the main panel (NBR 5419-4)"))
+
+
+@regra("dr_tomadas")
+def _dr(ctx):
+    tom = ctx.buscar("tomada")
+    dr = ctx.buscar("dr")
+    if dr:
+        return Resultado(CONFORME, t("Socket outlet(s) with RCD protection identified."), dr[:3] + tom[:2])
+    return Resultado(NAO_CONFORME, t("Socket outlet(s) in the diagram without an identified 30 mA RCD."), tom[:4], "media",
+                     encontrado=t("Socket outlet(s) without RCD protection"),
+                     exigido=t("30 mA RCD protecting the socket outlets"))
+
+
+@regra("fonte_comando")
+def _fonte(ctx):
+    f = ctx.buscar("fonte_24")
+    if not f:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("24 Vdc control power supply not identified."))
+    prot = ctx.buscar("protecao_ramal", ctx.paginas_com("fonte_24"))
+    if prot:
+        return Resultado(CONFORME, t("24 Vdc power supply with branch protection identified."), f[:2] + prot[:2])
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("24 Vdc power supply identified, branch protection not found."), f[:3])
+
+
+@regra("tensao_residual")
+def _residual(ctx):
+    return _presenca(ctx, "tensao_residual",
+                     t("Residual voltage/discharge time warning present in the diagram. Confirm the label on the panel."),
+                     t("Servos/inverters present but no residual voltage/discharge time warning."))
+
+
+# ------------------------------------------------------------------ aterramento
+@regra("equipotencializacao")
+def _equip(ctx):
+    ev = ctx.buscar("aterramento")
+    pe = ctx.buscar(re.compile(r"(?<![a-z])pe(?![a-z])"), limite=0)
+    pags_pe = len({e.pagina for e in pe})
+    if ev or pags_pe >= 3:
+        return Resultado(CONFORME, t("Grounding/PE documented ({n} pages with a PE conductor).", n=pags_pe),
+                         ev[:3] + pe[:2], "media" if ev else "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Grounding/equipotential bonding diagram not identified."))
+
+
+_CABO_COMPOSTO = re.compile(
+    r"(?<![\d.])([23])\s*x\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*(?:mm2)?\s*\+\s*([123])\s*x\s*(\d{1,3}(?:[.,]\d{1,2})?)")
+SECOES = {0.08, 0.14, 0.2, 0.25, 0.3, 0.34, 0.5, 0.75, 1.0, 1.5, 2.5, 4.0, 6.0, 10.0, 16.0, 25.0, 35.0,
+          50.0, 70.0, 95.0, 120.0, 150.0, 185.0, 240.0, 300.0}
+
+
+def _f(s):
+    return float(s.replace(",", "."))
+
+
+def pe_minimo(fase: float) -> float:
+    """IEC 60204-1 Tabela 1 (cobre)."""
+    if fase <= 16:
+        return fase
+    if fase <= 35:
+        return 16.0
+    return fase / 2
+
+
+@regra("secao_pe")
+def _secao_pe(ctx):
+    ok, nok = [], []
+    for p in ctx.doc.paginas:
+        for l in p.linhas:
+            for m in _CABO_COMPOSTO.finditer(l.norm):
+                n1, s1, n2, s2 = int(m[1]), _f(m[2]), int(m[3]), _f(m[4])
+                if s1 not in SECOES or s2 not in SECOES:
+                    continue
+                pe = s2 * 3 if n2 == 3 else s2  # 3 PE simétricos (cabos de inversor)
+                ev = Evidencia(p.numero, t("{cabo} → phase {s1:g} mm², PE {pe:g} mm² (min. {minimo:g} mm²)", cabo=m.group(0), s1=s1, pe=pe, minimo=pe_minimo(s1)),
+                               bbox_trecho(l, m.start(), m.end()))
+                ev.cabo = (m.group(0).replace(" ", ""), s1, pe)
+                (ok if pe >= pe_minimo(s1) else nok).append(ev)
+    if nok:
+        cabos: dict[tuple, set] = {}
+        for ev in nok:
+            cabos.setdefault(ev.cabo, set()).add(ev.pagina)
+        enc = "; ".join(t("{cabo} → PE {pe:g} mm² for {s1:g} mm² phases (p. {pags})", cabo=c, pe=pe, s1=s1,
+                          pags=", ".join(map(str, sorted(pg))))
+                        for (c, s1, pe), pg in cabos.items())
+        exi = "; ".join(sorted({t("PE ≥ {minimo:g} mm² for {s1:g} mm² phases", minimo=pe_minimo(s1), s1=s1) for (_, s1, _) in cabos}))
+        return Resultado(NAO_CONFORME, t("Cable(s) with a PE conductor smaller than IEC 60204-1 Table 1."), nok + ok[:2], "alta",
+                         encontrado=enc, exigido=t("{exi} (IEC 60204-1 Table 1)", exi=exi))
+    if ok:
+        return Resultado(CONFORME, t("PE cross-sections of multi-core cables meet Table 1."), ok[:5], "alta")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("No cable specification with an explicit PE cross-section (e.g. 3x16+1x16)."))
+
+
+_CABO = re.compile(r"(?<![\d.a-z])(\d{1,2})\s*x\s*(\d{1,3}(?:[.,]\d{1,2})?)(?!\s*\d)(?!\s*v)")
+
+
+@regra("secao_minima")
+def _secao_min(ctx):
+    finas, total = [], 0
+    for p in ctx.doc.paginas:
+        for l in p.linhas:
+            for m in _CABO.finditer(l.norm):
+                s = _f(m[2])
+                if s not in SECOES:
+                    continue
+                total += 1
+                if s < 0.5:
+                    finas.append(Evidencia(p.numero, m.group(0), bbox_trecho(l, m.start(), m.end())))
+    if not total:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Cable specifications (n x mm²) not found."))
+    if finas:
+        return Resultado(EVIDENCIA_INSUFICIENTE,
+                         t("{n} cable(s) with cross-section < 0.5 mm². Only acceptable for electronic data/signal transmission (Table 5). Confirm their function.", n=len(finas)),
+                         finas[:6], "baixa")
+    return Resultado(CONFORME, t("{n} cable specifications ≥ 0.5 mm². Confirm ≥ 1.5 mm² for power circuits outside the panel.", n=total), [], "media")
+
+
+@regra("identificacao_condutores")
+def _ident(ctx):
+    return _presenca(ctx, "identificacao_condutores",
+                     t("Cable/terminal tables present (basis for wire markers). Physical marking: verify on site."),
+                     t("No cable/terminal table or identifiable wire numbering."))
+
+
+@regra("blindagem")
+def _blind(ctx):
+    return _presenca(ctx, "blindagem", t("Shielded cables/EMC measures mentioned."),
+                     t("Servos/inverters present but no shielded cables indicated."), "baixa")
+
+
+_TAG = re.compile(r"^(=[\w.]+)?(\+[\w.]+)?-[a-z]{1,4}\d{1,4}[a-z]?(:\S+)?$|^\d{1,4}[a-z]{1,3}\d{1,3}$")
+
+
+@regra("tags_componentes")
+def _tags(ctx):
+    tags = {w.norm for p in ctx.doc.paginas for w in p.palavras if _TAG.match(w.norm)}
+    if len(tags) >= 20:
+        return Resultado(CONFORME, t("{n} reference designations following IEC 81346 (e.g. {ex}).", n=len(tags), ex=", ".join(sorted(tags)[:6])), [], "media")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Few reference designations following IEC 81346 ({n}).", n=len(tags)))
+
+
+@regra("grau_ip")
+def _ip(ctx):
+    ev = ctx.buscar(re.compile(r"\bip ?([0-6])([0-9])\b"), limite=0)
+    if not ev:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Enclosure IP rating not stated in the diagram."))
+    baixos = [e for e in ev if (m := re.search(r"ip ?([0-6])([0-9])", e.trecho.lower())) and
+              (int(m[1]) < 5 or int(m[2]) < 4)]
+    if baixos:
+        ips = sorted({m[0].upper().replace(" ", "") for e in baixos if (m := re.search(r"ip ?[0-6][0-9]", e.trecho.lower()))})
+        return Resultado(NAO_CONFORME, t("IP rating below IP54 stated."), baixos[:4], "media",
+                         encontrado=", ".join(ips), exigido=t("IP54 or higher (IP65 near the welding process)"))
+    return Resultado(CONFORME, "IP rating ≥ IP54 stated.", ev[:3], "alta")
+
+
+# ------------------------------------------------------------------ cores
+def _remover_pe(t: str) -> str:
+    return LEX["cor_pe"].sub(" ", t)
+
+
+@regra("cor_pe")
+def _cor_pe(ctx):
+    return _presenca(ctx, "cor_pe", t("Green-yellow PE conductor indicated."),
+                     t("Green-yellow PE color not indicated in the diagram/legend."), "alta")
+
+
+@regra("cor_neutro")
+def _cor_n(ctx):
+    return _presenca(ctx, re.compile(r"azul claro|light blue|浅蓝|\blbu\b|\bbu\b"),
+                     t("(Light) blue color indicated; confirm it is used for the neutral."),
+                     t("Neutral present, no light blue color indicated."), "baixa")
+
+
+@regra("cor_preto")
+def _cor_bk(ctx):
+    return _presenca(ctx, "cor_preto", t("Black conductor color indicated; confirm it is used for power circuits."),
+                     t("Power conductor colors not indicated."), "baixa")
+
+
+@regra("cor_azul")
+def _cor_bu(ctx):
+    return _presenca(ctx, "cor_azul", t("Blue color indicated; confirm it is used for DC control circuits."),
+                     t("DC control conductor colors not indicated."), "baixa")
+
+
+# ------------------------------------------------------------------ botoeiras
+COR_EN = {"vermelho": "red", "amarelo": "yellow", "verde": "green", "azul": "blue",
+          "branco": "white", "preto": "black", "cinza": "grey"}
+FUNC_EN = {"emergencia": "emergency stop", "rearme": "reset", "partida": "start", "parada": "stop"}
+PERMITIDAS = {
+    "emergencia": {"vermelho"},
+    "rearme": {"azul"},
+    "partida": {"verde", "branco", "cinza", "preto"},
+    "parada": {"preto", "cinza", "branco", "vermelho"},
+}
+
+
+def _cores(v) -> set[str]:
+    t = _remover_pe(v.norm)
+    return {c for c in CORES if LEX_COR[c].search(t)}
+
+
+def _cores_proximas(p: Pagina, w) -> set[str]:
+    """Cor do botão: na própria palavra, ou na palavra colorida mais próxima na mesma
+    linha (até 300 pt) ou na mesma coluna (|dx| <= 40 pt, até 90 pt acima/abaixo)."""
+    proprias = _cores(w)
+    if proprias:
+        return proprias
+    melhor, dmin = set(), 1e9
+    for v in p.palavras:
+        if v is w:
+            continue
+        dx, dy = abs(v.cx - w.cx), abs(v.cy - w.cy)
+        if (dy <= 4 and dx <= 300) or (dx <= 40 and dy <= 90):
+            c = _cores(v)
+            if c and (dx * dx + dy * dy) < dmin:
+                melhor, dmin = c, dx * dx + dy * dy
+    return melhor
+
+
+def _regra_cor_botao(ctx, funcao):
+    rx = FUNCAO_BOTAO[funcao]
+    permitidas = PERMITIDAS[funcao]
+    func = t(FUNC_EN[funcao])
+    nomes_f = {"func": func, "Func": func[:1].upper() + func[1:]}
+    perm = "/".join(sorted(t(COR_EN[c]) for c in permitidas))
+    ok, nok = [], []
+    for p in ctx.paginas_com("botoeira") or []:
+        for w in p.palavras:
+            if not rx.search(w.norm):
+                continue
+            if funcao == "parada" and any(FUNCAO_BOTAO["emergencia"].search(v.norm) for v in p.palavras
+                                          if abs(v.cy - w.cy) <= 4 and abs(v.cx - w.cx) <= 120):
+                continue
+            cores = _cores_proximas(p, w)
+            if funcao == "emergencia":
+                cores.discard("amarelo")  # fundo amarelo é exigido junto ao vermelho
+            if not cores:
+                continue
+            linha = next((l.texto for l in p.linhas if w in l.palavras), w.texto)[:160]
+            nomes = ", ".join(sorted(t(COR_EN[c]) for c in cores))
+            ev = Evidencia(p.numero, t("{linha}  [colors: {cores}]", linha=linha, cores=nomes),
+                           (w.x0, w.top, w.x1, w.bottom))
+            ev.cores = nomes
+            (ok if cores & permitidas and not (funcao == "partida" and "vermelho" in cores and len(cores) == 1)
+             else nok).append(ev)
+    if nok and not ok:
+        achadas = sorted({e.cores for e in nok})
+        return Resultado(NAO_CONFORME, t("{Func} button with a color outside the allowed set ({perm}).", **nomes_f, perm=perm),
+                         nok[:5], "baixa",
+                         encontrado=t("{Func} button color: {achadas}", **nomes_f, achadas="; ".join(achadas)),
+                         exigido=t("{perm} (IEC 60204-1 Table 2)", perm=perm))
+    if nok:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Inconsistent colors for {func} buttons; review.", **nomes_f), nok[:4] + ok[:2], "baixa")
+    if ok:
+        return Resultado(CONFORME, t("{Func} button(s) with the correct color.", **nomes_f), ok[:4], "media")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Color of the {func} buttons not identified in the diagram.", **nomes_f))
+
+
+for _f_ in PERMITIDAS:
+    REGRAS[f"cor_botao_{_f_}"] = (lambda f: (lambda ctx: _regra_cor_botao(ctx, f)))(_f_)
+
+
+def _regra_torre(ctx, cor):
+    pags = ctx.paginas_com("torre")
+    if not pags:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Light tower/signal lamp not identified."))
+    ev = [e for e in ctx.buscar(LEX_COR[cor], pags, limite=0) if LEX_COR[cor].search(_remover_pe(e.trecho.lower()))]
+    if ev:
+        return Resultado(CONFORME, t("Light tower with a {cor} signal.", cor=t(COR_EN[cor])), ev[:3], "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Light tower found, {cor} color not indicated.", cor=t(COR_EN[cor])),
+                     ctx.buscar("torre")[:2])
+
+
+for _c_ in ("vermelho", "amarelo", "verde"):
+    REGRAS[f"torre_{_c_}"] = (lambda c: (lambda ctx: _regra_torre(ctx, c)))(_c_)
+
+
+# ------------------------------------------------------------------ comando / segurança
+@regra("emergencia")
+def _emerg(ctx):
+    ev = ctx.buscar("emergencia", limite=0)
+    if ev:
+        return Resultado(CONFORME, t("Emergency stop devices present ({n} pages).", n=len({e.pagina for e in ev})), ev[:5], "alta")
+    return Resultado(NAO_CONFORME, t("No emergency stop device found."), [], "media",
+                     encontrado=t("No emergency stop device in the diagram"), exigido=t("Emergency stop device(s) (NR-12 12.6)"))
+
+
+@regra("circuito_seguranca")
+def _seg(ctx):
+    ev = ctx.buscar("rele_seguranca")
+    if ev:
+        return Resultado(CONFORME, t("Emergency stop handled by a safety relay/safety PLC."), ev[:4], "media")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Safety relay or safety PLC not identified; the emergency stop may rely only on the standard PLC."))
+
+
+@regra("rearme")
+def _rearme(ctx):
+    return _presenca(ctx, "rearme", "Reset command present.", t("Reset command not identified."))
+
+
+@regra("rearme_espe")
+def _rearme_espe(ctx):
+    pags = ctx.paginas_com("cortina")
+    ev = ctx.buscar("rearme", pags) or ctx.buscar("rearme")
+    if ev:
+        return Resultado(CONFORME, t("Light curtain/scanner present and reset identified. Confirm manual reset for the ESPE."),
+                         ctx.buscar("cortina")[:2] + ev[:2], "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Light curtain/scanner present, manual reset not identified."), ctx.buscar("cortina")[:3])
+
+
+@regra("sto")
+def _sto(ctx):
+    return _presenca(ctx, "sto", t("Drive STO function wired to the safety circuit."),
+                     t("Servos/inverters present without an identified STO in the diagram."))
+
+
+@regra("bimanual")
+def _bim(ctx):
+    seg = ctx.buscar("rele_seguranca")
+    if seg:
+        return Resultado(CONFORME, t("Two-hand control present with a safety relay/PLC. Confirm type IIIC."),
+                         ctx.buscar("bimanual")[:2] + seg[:2], "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Two-hand control without identified safety monitoring."), ctx.buscar("bimanual")[:3])
+
+
+@regra("seletor_modos")
+def _modos(ctx):
+    return _presenca(ctx, "seletor_modo", t("Operating mode selector present. Key/password lock: verify."),
+                     t("Mode selector not identified."), "baixa")
+
+
+@regra("habilitacao")
+def _hab(ctx):
+    return _presenca(ctx, "habilitacao", t("Enabling device/teach pendant present."),
+                     t("3-position enabling device not mentioned (usually part of the robot teach pendant)."))
+
+
+@regra("trava_porta")
+def _trava(ctx):
+    return _presenca(ctx, "trava_porta", t("Interlocked/locked doors identified. Confirm guard locking."),
+                     t("Door interlocking not identified."))
+
+
+@regra("pressostato")
+def _press(ctx):
+    return _presenca(ctx, "pressostato", t("Air pressure monitoring present."),
+                     t("Pressure switch/pressure monitoring not identified."), "media")
+
+
+@regra("processo_solda")
+def _proc(ctx):
+    arco, res = ctx.buscar("solda_arco"), ctx.buscar("solda_resistencia")
+    if arco or res:
+        tipos = [t(n) for n, e in (("arc", arco), ("resistance/spot", res)) if e]
+        return Resultado(CONFORME, t("Welding process identified: {tipos}.", tipos=", ".join(tipos)), (arco[:2] + res[:2]), "media")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Welding process (arc/resistance) not identified in the diagram."))
+
+
+# ------------------------------------------------------------------ documentação
+_CJK = re.compile(r"[一-鿿]+")
+_PAL = re.compile(r"[a-z]{2,}")
+
+
+def medir_idioma(doc: Documento) -> dict[str, int]:
+    pt = en = zh = 0
+    for p in doc.paginas_pdf:
+        for l in p.linhas:
+            zh += len(_CJK.findall(l.norm))
+            for t in _PAL.findall(l.norm):
+                pt += t in PT_MARCADORES
+                en += t in EN_MARCADORES
+    return {"pt": pt, "en": en, "zh": zh}
+
+
+@regra("idioma_portugues")
+def _idioma(ctx):
+    m = medir_idioma(ctx.doc)
+    tot = sum(m.values()) or 1
+    frac = m["pt"] / tot
+    ev = [Evidencia(0, t("markers: PT {pt} · EN {en} · ZH {zh} → {frac:.0%} Portuguese", pt=m["pt"], en=m["en"], zh=m["zh"], frac=frac))]
+    if frac >= 0.6:
+        return Resultado(CONFORME, t("Diagram predominantly in Portuguese."), ev, "alta")
+    if frac >= 0.3:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Diagram partially in Portuguese."), ev, "media")
+    outros = t(" and ").join(t(n) for n, k in (("Chinese", "zh"), ("English", "en")) if m[k] > m["pt"]) or t("another language")
+    return Resultado(NAO_CONFORME, t("Diagram is not in Portuguese (NR-12 12.5.17 / 12.13)."), ev, "alta",
+                     encontrado=t("Text mostly in {outros} ({frac:.0%} of the language markers are Portuguese)", outros=outros, frac=frac),
+                     exigido=t("Diagram in Portuguese (NR-12 12.5.17 / 12.13)"))
+
+
+@regra("documentacao_bom")
+def _bom(ctx):
+    if ctx.bom:
+        return Resultado(CONFORME, t("Diagrams + parts list (BOM) available."),
+                         [Evidencia(n, t("parts list")) for n in ctx.bom[:5]], "media")
+    # sem lista de peças no PDF não prova que ela não exista: pedir ao fornecedor (não é não conformidade)
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("No parts list (manufacturer/part number) in the diagram PDF. Request the BOM from the supplier."),
+                     [], "media")

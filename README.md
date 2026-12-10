@@ -1,0 +1,79 @@
+# Electrical Diagram Analyzer – NR-12 / NR-10 / IEC 60204-1
+
+Version 1.3.0 · Conceived by Janecleide Borges Cardoso · Developed by Leonardo Franca Almeida Silva
+
+Reads the electrical diagram PDF, checks it against `docs/Relação de exigências normativas.xlsx`
+(English sheet) and produces a report (HTML + XLSX) with the compliance percentage, non-compliances and page-level evidence.
+Everything runs locally; AI is optional and local (Ollama).
+
+## Setup on a new machine
+Requirements: Windows 10/11 64-bit, Python 3.9+ (tested up to 3.13), Git.
+
+```bat
+git clone https://github.com/Leofrancaa/eletrico.git
+cd eletrico
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python app_gui.py
+```
+
+- Interface (`app_gui.py`) needs Windows + WebView2. On Linux/macOS use the command line below.
+- Supplier diagrams are **not** in the repository (confidential): copy the PDFs to the new machine yourself.
+- Optional: local AI → install [Ollama](https://ollama.com) and run `ollama pull qwen2.5vl:7b`.
+- Optional: scanned PDFs → Tesseract (see `vendor\tesseract\` below).
+- To generate the `.exe` package for other PCs: `build_exe.bat`.
+
+## Offline distribution (all PCs, no internet)
+Build the package once, on a PC with Python and internet: `build_exe.bat`
+→ `dist\ElectricalDiagramAnalyzer.zip`. Users extract it and open `ElectricalDiagramAnalyzer.exe`; no Python or internet needed.
+
+The package is a folder (onedir), not a single .exe: it starts faster and is not unpacked into `%TEMP%`, which corporate antivirus often blocks.
+
+Optional components, placed in `vendor\` before building and copied into the package:
+
+| Folder | When to include | How to get it |
+|---|---|---|
+| `vendor\webview2\` | If some PCs lack WebView2 (old/LTSC Windows 10). Windows 11 and updated Windows 10 already have it. | Download **WebView2 Runtime – Fixed Version x64** (.cab) from Microsoft and extract: `expand file.cab -F:* vendor\tmp`; move the contents of the inner folder (the one with `msedgewebview2.exe`) to `vendor\webview2\`. ~180 MB. |
+| `vendor\tesseract\` | To read scanned PDFs (no text layer). | Install Tesseract (UB Mannheim build) with the `por` and `chi_sim` languages and copy `C:\Program Files\Tesseract-OCR` to `vendor\tesseract\`. |
+
+Checklist: `dados\requisitos.json` sits next to the .exe and can be replaced without rebuilding.
+Target PCs: Windows 10/11 64-bit (.NET Framework 4.6.2+, included in Windows 10/11).
+
+Run without building: `python app_gui.py`.
+
+## Command line
+```bash
+pip install -r requirements.txt
+python -m analisador "path/to/diagram.pdf"                                    # reports in ./reports
+python -m analisador diagrams/*.pdf --ia --modelo qwen2.5vl:7b --idioma pt   # local AI, language en|pt|zh
+python scripts/gerar_requisitos.py                                              # after editing the spreadsheet
+python scripts/gerar_traducoes.py                                               # regenerate PT/ZH texts
+```
+
+## How it works
+| Step | File | What it does |
+|---|---|---|
+| Checklist | `scripts/gerar_requisitos.py` → `dados/requisitos.json` | Reads the English sheet (with fixes for untranslated cells) and tags each row with its verification type: `regra` (rule, 43), `ia` (AI/human, 37), `documento` (document, 55), `campo` (on site, 47), plus applicability and criticality. |
+| Extraction | `analisador/extracao.py` | Vector PDF: text + coordinates (pdfplumber ≥ 0.11; rotated labels are read in the right direction). Page without text: OCR (PaddleOCR or Tesseract). Supplier name from the title block. |
+| Lexicon | `analisador/lexico.py` | PT/EN/ZH terms (e.g. `急停`, `E-STOP`, `parada de emergência`). **Tune here for new suppliers.** |
+| Rules | `analisador/regras.py` | Deterministic checks (PE size vs Table 1, IP ≥ 54, RCD on sockets, SPD, safety relay, STO, button colors, language, BOM...). |
+| AI | `analisador/ia.py` | `ia` items: sends the requirement + text + one page image (max 1280 px) to a local vision model via Ollama. The AI is a review aid only: it points to the page with related content ("where to look"), flags possible issues or reports nothing conclusive. It never declares compliance and is outside the percentage — tested with qwen2.5vl:7b, its "compliant" answers quoted real but unrelated text. After 3 consecutive Ollama failures the AI is skipped and the error is shown. |
+| Report | `analisador/relatorio.py` | Self-contained HTML + filterable XLSX, with the action per status (non-compliant → ART team; insufficient evidence → supplier). Each non-compliance shows Found × Required and an excerpt of the diagram with the evidence highlighted; ready-to-copy texts for the ART team and the supplier (also as Excel sheets); print / save as PDF. |
+| Interface | `app_gui.py` + `ui/index.html` + `build_exe.bat` | Native window with an HTML interface (pywebview/WebView2, no server); packaged with PyInstaller. Drag and drop, real progress, local AI status checked at startup, batch summary. |
+
+## Statuses
+- **Compliant / Non-compliant**: decided by a rule with page evidence (never by the AI).
+- **Insufficient evidence**: the diagram does not demonstrate the item. Counts against the percentage.
+- **Human review**: requires interpreting the drawing.
+- **Document required / Inspection required**: outside what the diagram can show; listed to request from the supplier.
+- **Not applicable**: feature not detected (e.g. no sockets → the RCD item does not apply).
+
+`% = compliant ÷ (compliant + non-compliant + insufficient evidence)`.
+Non-compliance is only flagged with positive evidence (e.g. `3x10+1x6`); missing text gives "insufficient evidence",
+except where the TA explicitly requires the item (SPD, emergency stop). A missing parts list is "insufficient evidence" (request the BOM from the supplier).
+
+## Known limitations
+- Rules read text; they do not follow wiring in the drawing (e.g. whether the E-stop is in series with the safety relay). That is left to AI/review.
+- Colors drawn only graphically (a red button without the word "red") are not read from text.
+- Cable sizes are only checked when written as `n x mm²` / `3x16+1x16`.

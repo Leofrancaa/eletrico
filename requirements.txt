@@ -1,0 +1,5 @@
+pdfplumber>=0.11
+openpyxl>=3.1
+pywebview>=6.0          # interface (uses the Windows WebView2)
+pytesseract>=0.3.10     # OCR for scanned PDFs (uses the portable tesseract\ folder, if present)
+# paddleocr (optional, better OCR for Chinese; not bundled in the .exe because it is heavy)
