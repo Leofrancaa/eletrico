@@ -19,7 +19,7 @@ If it does not open
 - Other errors: send the startup_error.log file (created in this folder) to the tool owner.
 
 Requirements checklist
-- dados\requisitos.json is the list of requirements used in the analysis.
-  To update it, replace that file with the new version; no reinstall needed.
+- dados\requisitos.json and dados\requisitos_i18n.json are the requirements used in the analysis
+  (generated from the standards base spreadsheet). To update them, replace both files; no reinstall needed.
 
 Conceived by Janecleide Borges Cardoso. Developed by Leonardo Franca Almeida Silva.

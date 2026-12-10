@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import DESENVOLVIDO_POR, IDEALIZADO_POR, __version__
 from .i18n import atual, campo, categoria, t
-from .avaliacao import ItemAvaliado, indicadores, info_checklist
+from .avaliacao import ItemAvaliado, acoes_ta, clausulas_gerais, indicadores, info_checklist
 from .extracao import detectar_fornecedor
 from .regras import (CONFORME, EVIDENCIA_INSUFICIENTE, NAO_APLICAVEL, NAO_CONFORME, REQUER_DOCUMENTO,
                      REQUER_INSPECAO, REVISAO, CARACTERISTICA_EN, Contexto, medir_idioma)
@@ -28,7 +28,8 @@ COR = {
 ACAO = {NAO_CONFORME: "Send to the ART team", EVIDENCIA_INSUFICIENTE: "Request more information from the supplier"}
 CONFIANCA = {"alta": "high", "media": "medium", "baixa": "low"}
 ORIGEM = {"regra": "rule", "ia": "AI", "classificacao": "classification"}
-VERIFICACAO = {"regra": "rule", "ia": "AI / human", "documento": "document", "campo": "on site"}
+VERIFICACAO = {"regra": "rule", "termos": "text search", "ia": "AI / human", "documento": "document", "campo": "on site"}
+SEVERIDADE = {"Critical": "Critical", "High": "High", "Medium": "Medium", "Low": "Low"}
 ORDEM = [NAO_CONFORME, EVIDENCIA_INSUFICIENTE, CONFORME, REVISAO, REQUER_DOCUMENTO, REQUER_INSPECAO, NAO_APLICAVEL]
 MAX_RECORTES = 2
 
@@ -287,6 +288,24 @@ def texto_fornecedor(nome: str, eis: list[ItemAvaliado]) -> str:
     return "\n".join(linhas)
 
 
+def texto_ta(nome: str, acoes: list[ItemAvaliado]) -> str:
+    """Texto para o Technical Agreement: cláusulas gerais + texto técnico de cada item não demonstrado."""
+    linhas = [t("Technical Agreement — electrical requirements (diagram: {nome})", nome=nome), "",
+              t("General clauses"), ""]
+    for c in clausulas_gerais():
+        linhas.append(f"{c['id']} – {c['tema']}: {c['texto']}")
+    linhas += ["", t("Specific clauses — items not demonstrated in the diagram ({n})", n=len(acoes)), ""]
+    for k, i in enumerate(acoes, 1):
+        it, r = i.item, i.resultado
+        linhas.append(f"{k}. [{it['id']} · {t(SEVERIDADE.get(it.get('severidade'), it.get('severidade') or ''))} · {rotulo(r.status)}] "
+                      f"{campo(it, 'especificacao')}")
+    return "\n".join(linhas)
+
+
+def _pct(v) -> str:
+    return "—" if v is None else f"{v:.0f}%"
+
+
 def _n(n: int, um: str, varios: str, **kw) -> str:
     """Singular/plural (o chinês usa o mesmo texto)."""
     return t(um if n == 1 else varios, n=n, **kw)
@@ -381,6 +400,9 @@ def gerar_html(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
     avisos = "".join(f'<div class="aviso">{e(a)}</div>' for a in doc.avisos)
     nome = doc.caminho.name
     t_art, t_forn = texto_art(nome, ncs, agora), texto_fornecedor(nome, eis)
+    t_ta = texto_ta(nome, acoes_ta(itens))
+    aviso_crit = (f'<div class="aviso">{e(t("{n} critical item(s) without evidence in the diagram: the NR-10/NR-12 compliance report cannot be issued until they are demonstrated.", n=ind["ei_criticos"]))}</div>'
+                  if ind["ei_criticos"] else "")
     detalhes = "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in (
         (t("Pages"), t("{n} ({v} vector, {o} OCR, {s} without readable text)", n=len(doc.paginas_pdf),
                        v=origem.get("vetorial", 0), o=origem.get("ocr", 0), s=origem.get("sem_texto", 0))),
@@ -408,14 +430,14 @@ def gerar_html(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
 
 {ver}
 <div class="kpis">
- <div class="kpi"><b>{pct}</b><span>{t("compliance: {ok} of the {n} requirements that can be verified from the diagram", ok=n_ok, n=verif)}</span></div>
+ <div class="kpi"><b>{pct}</b><span>{t("weighted compliance (severity weights): {ok} of the {n} requirements that can be verified from the diagram are compliant", ok=n_ok, n=verif)}</span><em class="acao" style="color:var(--mut)">NR-10: {_pct(ind["percentual_nr10"])} · NR-12: {_pct(ind["percentual_nr12"])}</em></div>
  <div class="kpi"><b style="color:var(--nc)">{n_nc}</b><span>{t("non-compliant")}{txt_crit}</span><em class="acao" style="color:var(--nc)">{t("Action: send to the ART team")}</em></div>
  <div class="kpi"><b style="color:var(--ei)">{n_ei}</b><span>{t("insufficient evidence")}</span><em class="acao" style="color:var(--ei)">{t("Action: request more information from the supplier")}</em></div>
 </div>
 <div class="bar">{barra}</div>
 <div class="leg">{leg}<span class="mut">{t("= {n} verifiable requirements", n=verif)}</span></div>
 <div class="fora">{t("The other {total} requirements of the checklist are not part of the percentage: {nao} cannot be verified from a diagram (documents, on-site inspection or human review) and {na} do not apply to this equipment. They are listed at the end of the report.", total=nao_aval + n_na, nao=nao_aval, na=n_na)}</div>
-{avisos}
+{aviso_crit}{avisos}
 
 <h2>{t("Main issues")}</h2>
 <p class="sub">{t("Non-compliances found in the diagram, critical first. The highlighted area shows where each one was found.")}</p>
@@ -426,6 +448,10 @@ def gerar_html(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
 {_tabela(eis, t("What is missing")) if eis else f'<p class="mut">{t("Nothing missing.")}</p>'}
 
 {bloco_ia}
+<h2>{t("Technical Agreement text")}</h2>
+<p class="sub">{t("General clauses plus the technical text of every item not demonstrated in the diagram (non-compliant, insufficient evidence, document or inspection required). Insert it in the Technical Agreement with the supplier.")}</p>
+<div class="envio"><pre id="txt-ta" style="max-height:420px">{e(t_ta)}</pre>
+ <button class="btn no-print" data-ok="{copiado}" onclick="copiar('txt-ta',this)">{copiar}</button></div>
 <div class="no-print">
 <h2>{t("Ready to send")}</h2>
 <p class="sub">{t("Copy and paste into an email or message.")}</p>
@@ -487,8 +513,11 @@ def gerar_xlsx(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
     ws.title = t("Summary")
     linhas = [(t("File"), nome), (t("Supplier (from the title block)"), fornecedor(ctx) or t("not identified")),
               (t("Date"), agora),
-              (t("Compliance (verifiable items)"), f"{ind['percentual']:.0f}%" if ind["percentual"] is not None else "—"),
-              (t("Items verifiable from the diagram"), ind["avaliados"]), (t("Critical non-compliances"), ind["nc_criticos"])]
+              (t("Compliance (verifiable items, weighted)"), _pct(ind["percentual"])),
+              ("NR-10", _pct(ind["percentual_nr10"])), ("NR-12", _pct(ind["percentual_nr12"])),
+              (t("Items verifiable from the diagram"), ind["avaliados"]), (t("Critical non-compliances"), ind["nc_criticos"]),
+              (t("Critical items without evidence"), ind["ei_criticos"]),
+              (t("Technical Agreement actions"), ind["acoes_ta"])]
     linhas += [(rotulo(s), ind["contagem"].get(s, 0)) for s in ORDEM]
     linhas += [(), (t("Checklist"), checklist), (t("Analyzer"), f"Electrical Diagram Analyzer {__version__}"),
                (t("Credits"), creditos())]
@@ -526,10 +555,17 @@ def gerar_xlsx(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
         [[i.item["id"], campo(i.item, "referencia"), titulo(i.item), i.resultado.observacao] for i in eis],
         (7, 24, 55, 70))
 
+    acoes = acoes_ta(itens)
+    aba(t("Technical Agreement"), ["ID", t("Severity"), t("Status"), t("Reference"), t("Requirement"), t("Technical Agreement text")],
+        [[c["id"], "", "", "", c["tema"], c["texto"]] for c in clausulas_gerais()] +
+        [[i.item["id"], t(SEVERIDADE.get(i.item.get("severidade"), i.item.get("severidade") or "")), rotulo(i.resultado.status),
+          campo(i.item, "referencia"), titulo(i.item), campo(i.item, "especificacao")] for i in acoes],
+        (8, 10, 18, 26, 40, 90))
+
     wd = wb.create_sheet(t("Items"))
     cab = ["ID", t("Excel row"), t("Category"), t("Reference"), t("Requirement"), t("Specification"), t("Verification"),
            t("Status"), t("Critical"), t("Action"), t("Finding"), t("Found"), t("Required"), t("Evidence"), t("Confidence"),
-           t("Source")]
+           t("Source"), t("Severity"), t("Compliance report")]
     wd.append(cab)
     for c in wd[1]:
         c.font = negrito
@@ -539,11 +575,12 @@ def gerar_xlsx(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
                    campo(it, "especificacao"), t(VERIFICACAO.get(it["verificacao"], it["verificacao"])), rotulo(r.status),
                    sim if it.get("critico") else "", t(ACAO[r.status]) if r.status in ACAO else "", r.observacao,
                    r.encontrado, r.exigido, "\n".join(f"{_pg(ev.pagina)}: {ev.trecho}" for ev in r.evidencias[:6]),
-                   t(CONFIANCA.get(r.confianca, r.confianca)), t(ORIGEM.get(r.origem, r.origem))])
+                   t(CONFIANCA.get(r.confianca, r.confianca)), t(ORIGEM.get(r.origem, r.origem)),
+                   t(SEVERIDADE.get(it.get("severidade"), it.get("severidade") or "")), " / ".join(it.get("laudo", []))])
         c = wd.cell(wd.max_row, 8)
         c.fill = PatternFill("solid", fgColor=COR[r.status].lstrip("#"))
         c.font = Font(color=_cor_texto(COR[r.status]), bold=True)
-    for col, w in zip("ABCDEFGHIJKLMNOP", (7, 7, 26, 20, 50, 40, 11, 20, 7, 24, 50, 35, 35, 60, 9, 12)):
+    for col, w in zip("ABCDEFGHIJKLMNOPQR", (8, 7, 26, 20, 50, 40, 11, 20, 7, 24, 50, 35, 35, 60, 9, 12, 10, 14)):
         wd.column_dimensions[col].width = w
     for row in wd.iter_rows(min_row=2):
         for c in row:

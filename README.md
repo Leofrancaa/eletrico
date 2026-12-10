@@ -1,9 +1,11 @@
 # Electrical Diagram Analyzer – NR-12 / NR-10 / IEC 60204-1
 
-Version 1.3.0 · Conceived by Janecleide Borges Cardoso · Developed by Leonardo Franca Almeida Silva
+Version 1.4.0 · Conceived by Janecleide Borges Cardoso · Developed by Leonardo Franca Almeida Silva
 
-Reads the electrical diagram PDF, checks it against `docs/Relação de exigências normativas.xlsx`
-(English sheet) and produces a report (HTML + XLSX) with the compliance percentage, non-compliances and page-level evidence.
+Reads the electrical diagram PDF, checks it against the standards base `docs/Base normativa NR-10 NR-12.xlsx`
+(NR-10 and NR-12 compliance reports, supported by IEC 60204-1 and ABNT NBR 5410) and produces a report (HTML + XLSX) with the
+weighted compliance percentage (overall, NR-10 and NR-12), non-compliances, page-level evidence and the ready-to-insert
+**Technical Agreement** text for every requirement not demonstrated in the diagram.
 Everything runs locally; AI is optional and local (Ollama).
 
 ## Setup on a new machine
@@ -47,17 +49,17 @@ Run without building: `python app_gui.py`.
 pip install -r requirements.txt
 python -m analisador "path/to/diagram.pdf"                                    # reports in ./reports
 python -m analisador diagrams/*.pdf --ia --modelo qwen2.5vl:7b --idioma pt   # local AI, language en|pt|zh
-python scripts/gerar_requisitos.py                                              # after editing the spreadsheet
-python scripts/gerar_traducoes.py                                               # regenerate PT/ZH texts
+python scripts/gerar_requisitos.py                                              # after editing the spreadsheet (EN texts)
+python scripts/gerar_traducoes.py                                               # then regenerate the PT/ZH texts
 ```
 
 ## How it works
 | Step | File | What it does |
 |---|---|---|
-| Checklist | `scripts/gerar_requisitos.py` → `dados/requisitos.json` | Reads the English sheet (with fixes for untranslated cells) and tags each row with its verification type: `regra` (rule, 43), `ia` (AI/human, 37), `documento` (document, 55), `campo` (on site, 47), plus applicability and criticality. |
+| Checklist | `scripts/gerar_requisitos.py` → `dados/requisitos.json` | Reads the `Base normativa` sheet (one row per requirement, by ID) and the `Parâmetros` sheet (customer values such as prospective short-circuit current and minimum IP, inserted into the TA texts and used by the rules). Tags each ID with its verification type: `regra` (rule, 37), `termos` (generic search with the sheet's PT/EN/ZH regex, 40), `ia` (AI/human, 7), `documento` (document, 20), `campo` (on site, 14), plus applicability, severity/weight and compliance report (NR-10/NR-12). EN/ZH texts: `scripts/traducao_base.py`; PT comes from the sheet (`scripts/gerar_traducoes.py`). |
 | Extraction | `analisador/extracao.py` | Vector PDF: text + coordinates (pdfplumber ≥ 0.11; rotated labels are read in the right direction). Page without text: OCR (PaddleOCR or Tesseract). Supplier name from the title block. |
 | Lexicon | `analisador/lexico.py` | PT/EN/ZH terms (e.g. `急停`, `E-STOP`, `parada de emergência`). **Tune here for new suppliers.** |
-| Rules | `analisador/regras.py` | Deterministic checks (PE size vs Table 1, IP ≥ 54, RCD on sockets, SPD, safety relay, STO, button colors, language, BOM...). |
+| Rules | `analisador/regras.py` | Deterministic checks (PE size vs Table 1, IP ≥ customer minimum, SCCR and breaking capacity vs prospective short-circuit current, 50/60 Hz, operator interface ≤ 25 VAC / 60 VDC, RCD on sockets, SPD, safety relay, STO, button colors, language, BOM...) and the generic `termos` search. |
 | AI | `analisador/ia.py` | `ia` items: sends the requirement + text + one page image (max 1280 px) to a local vision model via Ollama. The AI is a review aid only: it points to the page with related content ("where to look"), flags possible issues or reports nothing conclusive. It never declares compliance and is outside the percentage — tested with qwen2.5vl:7b, its "compliant" answers quoted real but unrelated text. After 3 consecutive Ollama failures the AI is skipped and the error is shown. |
 | Report | `analisador/relatorio.py` | Self-contained HTML + filterable XLSX, with the action per status (non-compliant → ART team; insufficient evidence → supplier). Each non-compliance shows Found × Required and an excerpt of the diagram with the evidence highlighted; ready-to-copy texts for the ART team and the supplier (also as Excel sheets); print / save as PDF. |
 | Interface | `app_gui.py` + `ui/index.html` + `build_exe.bat` | Native window with an HTML interface (pywebview/WebView2, no server); packaged with PyInstaller. Drag and drop, real progress, local AI status checked at startup, batch summary. |
@@ -69,7 +71,16 @@ python scripts/gerar_traducoes.py                                               
 - **Document required / Inspection required**: outside what the diagram can show; listed to request from the supplier.
 - **Not applicable**: feature not detected (e.g. no sockets → the RCD item does not apply).
 
-`% = compliant ÷ (compliant + non-compliant + insufficient evidence)`.
+`% = Σ weight(compliant) ÷ Σ weight(compliant + non-compliant + insufficient evidence)`, with weights by severity
+(Critical 5 · High 3 · Medium 2 · Low 1), shown overall and separately for NR-10 and NR-12. A critical item without evidence
+is flagged: the NR-10/NR-12 compliance report cannot be issued until it is demonstrated.
+
+## Technical Agreement text
+Every item that is non-compliant, lacks evidence, or needs a document or inspection produces its technical clause
+(column *Texto técnico para o Technical Agreement* of the spreadsheet, in the report language), preceded by the general
+clauses (sheet *Cláusulas gerais TA*). It appears in the HTML report (copy button) and in the *Technical Agreement* sheet of the XLSX.
+Fill in the `DEFINIR` values of the *Parâmetros* sheet and regenerate the JSON files; until then the TA shows `____`.
+NR-10: the new wording (Portaria MTE 737/2026) takes effect on 01/06/2027; references to both wordings are included.
 Non-compliance is only flagged with positive evidence (e.g. `3x10+1x6`); missing text gives "insufficient evidence",
 except where the TA explicitly requires the item (SPD, emergency stop). A missing parts list is "insufficient evidence" (request the BOM from the supplier).
 

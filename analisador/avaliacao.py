@@ -9,7 +9,8 @@ from pathlib import Path
 from .extracao import Documento
 from .i18n import t
 from .regras import (CONFORME, EVIDENCIA_INSUFICIENTE, NAO_APLICAVEL, NAO_CONFORME, REGRAS,
-                     REQUER_DOCUMENTO, REQUER_INSPECAO, REVISAO, CARACTERISTICA_EN, Contexto, Resultado)
+                     REQUER_DOCUMENTO, REQUER_INSPECAO, REVISAO, CARACTERISTICA_EN, PARAMETROS, Contexto, Resultado,
+                     avaliar_termos)
 
 def _requisitos_padrao() -> Path:
     """Fonte: dados/requisitos.json do projeto. No executável, um dados/requisitos.json
@@ -30,15 +31,29 @@ class ItemAvaliado:
 
 
 def carregar_requisitos(caminho: str | Path = REQUISITOS_PADRAO) -> list[dict]:
+    import re
     from .lexico import LEX
-    itens = json.loads(Path(caminho).read_text(encoding="utf-8"))["itens"]
+    dados = json.loads(Path(caminho).read_text(encoding="utf-8"))
+    itens = dados["itens"]
+    PARAMETROS.clear()
+    PARAMETROS.update(dados.get("parametros", {}))
     for it in itens:  # falha cedo se o JSON referenciar regra/léxico inexistente
         if it["verificacao"] == "regra" and it["regra"] not in REGRAS:
             raise ValueError(f"{it['id']}: rule '{it['regra']}' does not exist in regras.py")
+        if it["verificacao"] == "termos":
+            for p in it.get("termos") or []:
+                re.compile(p)
         for k in ("alvo", "aplicavel_se"):
             if it.get(k) and it[k] not in LEX and it[k] != "neutro":
                 raise ValueError(f"{it['id']}: '{it[k]}' ({k}) does not exist in lexico.py")
     return itens
+
+
+def clausulas_gerais(caminho: str | Path = REQUISITOS_PADRAO) -> list[dict]:
+    """Cláusulas gerais do TA (sempre inseridas) no idioma atual."""
+    from .i18n import atual, clausulas_traduzidas
+    base = json.loads(Path(caminho).read_text(encoding="utf-8")).get("clausulas_gerais", [])
+    return clausulas_traduzidas() if atual() != "en" and clausulas_traduzidas() else base
 
 
 def info_checklist(caminho: str | Path = REQUISITOS_PADRAO) -> dict:
@@ -63,6 +78,8 @@ def avaliar(doc: Documento, requisitos: list[dict], ia=None, progresso=None) -> 
             r = Resultado(NAO_APLICAVEL, t("'{feat}' not detected in the diagram.", feat=t(CARACTERISTICA_EN.get(aplic, aplic))), origem="classificacao", confianca="media")
         elif it["verificacao"] == "regra":
             r = REGRAS[it["regra"]](ctx)
+        elif it["verificacao"] == "termos":
+            r = avaliar_termos(ctx, it)
         elif it["verificacao"] == "ia":
             if usar_ia and progresso:
                 k_ia += 1
@@ -78,17 +95,40 @@ def avaliar(doc: Documento, requisitos: list[dict], ia=None, progresso=None) -> 
     return ctx, out
 
 
+AVALIADOS = (CONFORME, NAO_CONFORME, EVIDENCIA_INSUFICIENTE)
+ACAO_TA = (NAO_CONFORME, EVIDENCIA_INSUFICIENTE, REQUER_DOCUMENTO, REQUER_INSPECAO)
+
+
+def _pct_ponderado(itens: list[ItemAvaliado], laudo: str | None = None) -> float | None:
+    """% = Σ peso(conforme) ÷ Σ peso(conforme + não conforme + evidência insuficiente); peso pela severidade."""
+    sel = [i for i in itens if i.resultado.status in AVALIADOS and (laudo is None or laudo in i.item.get("laudo", [laudo]))]
+    den = sum(i.item.get("peso", 1) for i in sel)
+    num = sum(i.item.get("peso", 1) for i in sel if i.resultado.status == CONFORME)
+    return round(100 * num / den, 1) if den else None
+
+
+def acoes_ta(itens: list[ItemAvaliado]) -> list[ItemAvaliado]:
+    """Itens cujo texto técnico entra no Technical Agreement (NC, sem evidência, documento, inspeção)."""
+    return sorted([i for i in itens if i.resultado.status in ACAO_TA],
+                  key=lambda i: (ACAO_TA.index(i.resultado.status), -i.item.get("peso", 1), i.item["linha_excel"]))
+
+
 def indicadores(itens: list[ItemAvaliado]) -> dict:
     from collections import Counter
     c = Counter(i.resultado.status for i in itens)
     avaliados = c[CONFORME] + c[NAO_CONFORME] + c[EVIDENCIA_INSUFICIENTE]
     nc_criticos = [i for i in itens if i.resultado.status == NAO_CONFORME and i.item.get("critico")]
+    ei_criticos = [i for i in itens if i.resultado.status == EVIDENCIA_INSUFICIENTE and i.item.get("critico")]
     return {
         "total": len(itens),
         "contagem": dict(c),
         "avaliados": avaliados,
-        "percentual": round(100 * c[CONFORME] / avaliados, 1) if avaliados else None,
+        "percentual": _pct_ponderado(itens),
+        "percentual_nr10": _pct_ponderado(itens, "NR-10"),
+        "percentual_nr12": _pct_ponderado(itens, "NR-12"),
         "nc_criticos": len(nc_criticos),
+        "ei_criticos": len(ei_criticos),
+        "acoes_ta": len(acoes_ta(itens)),
         "pendentes": c[REVISAO],
         "fora_escopo": c[REQUER_DOCUMENTO] + c[REQUER_INSPECAO],
         "nao_aplicavel": c[NAO_APLICAVEL],

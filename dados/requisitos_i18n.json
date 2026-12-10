@@ -1,2190 +1,1506 @@
 {
  "pt": {
-  "L003": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "IEC 60204-1 cl. 4.3",
-   "exigencia": "A máquina deve operar corretamente com variações da alimentação (tipicamente ±10% de tensão em regime e ±1% de frequência).",
-   "especificacao": "Informar faixa de tensão/frequência suportada; indicar se é necessário estabilizador ou transformador."
-  },
-  "L004": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "IEC 60204-1 cl. 5.1",
-   "exigencia": "Preferencialmente um único ponto de alimentação; terminais de entrada identificados; neutro só se usado, identificado como N.",
-   "especificacao": "Ponto único de alimentação no painel principal, bornes L1/L2/L3/PE identificados."
-  },
-  "L005": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "IEC 60204-1 cl. 5.2",
-   "exigencia": "Terminal para o condutor de proteção externo junto aos terminais de fase, identificado como PE.",
-   "especificacao": "Barramento PE com seção compatível com a Tabela 1 da norma."
-  },
-  "L006": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "IEC 60204-1 cl. 5.3",
-   "exigencia": "Seccionador geral para cada fonte de alimentação: operação manual, posições O/I claramente marcadas, bloqueável na posição aberta (O) e acessível (manopla entre 0,6 m e 1,9 m do piso).",
-   "especificacao": "Chave seccionadora ou disjuntor apto a seccionamento (IEC 60947-3 / 60947-2)"
-  },
-  "L007": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "IEC 60204-1 cl. 5.4 e 5.5",
-   "exigencia": "Meios para desligar a energia para prevenir partida inesperada e para isolar o equipamento em manutenção.",
-   "especificacao": "Seccionadores locais bloqueáveis por zona/estação para LOTO."
-  },
-  "L008": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "NR-12 12.3.8 a)",
-   "exigencia": "Proibido usar a chave geral como dispositivo de partida e parada.",
-   "especificacao": "Partida/parada somente pelos comandos da IHM/botoeiras."
-  },
-  "L009": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "NR-12 12.3.8 b)",
-   "exigencia": "Proibido o uso de chaves tipo faca.",
-   "especificacao": "Somente dispositivos IEC 60947."
-  },
-  "L010": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "NR-10 10.3.1 e 10.3.2",
-   "exigencia": "Projeto deve prever desligamento com impedimento de reenergização e sinalização da condição operativa; seccionamento de ação simultânea.",
-   "especificacao": "Seccionador tripolar de manobra simultânea com bloqueio e indicação de posição."
-  },
-  "L011": {
-   "categoria": "Alimentação elétrica e seccionador geral",
-   "referencia": "NR-12 12.11.3 b)",
-   "exigencia": "Bloqueio mecânico e elétrico na posição desligada de todos os dispositivos de corte, com etiqueta de bloqueio.",
-   "especificacao": "Todos os pontos de isolamento (elétrico, pneumático) bloqueáveis e identificados."
-  },
-  "L012": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "IEC 60204-1 cl. 7.2",
-   "exigencia": "Proteção contra sobrecorrente de todos os condutores ativos; dispositivo com capacidade de interrupção ≥ corrente de curto presumida no ponto.",
-   "especificacao": "Disjuntores IEC 60947-2 (distribuição) ou IEC 60898 (circuitos terminais); capacidade de interrupção ≥ Icc informado pelo cliente."
-  },
-  "L013": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "IEC 60204-1 cl. 7.3",
-   "exigencia": "Proteção contra sobrecarga de motores acima de 0,5 kW.",
-   "especificacao": "Disjuntor-motor ou relé térmico; ou proteção integrada no inversor/servo."
-  },
-  "L014": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "IEC 60204-1 cl. 7.5",
-   "exigencia": "Na volta da energia após falta, a máquina não pode partir sozinha.",
-   "especificacao": "Rearme manual obrigatório após queda de energia (também NR-12 12.4.2 e 12.5.5)."
-  },
-  "L015": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "IEC 60204-1 cl. 7.8",
-   "exigencia": "Proteção contra sequência de fases incorreta quando houver risco.",
-   "especificacao": "Relé de falta e sequência de fase (também NR-12 12.3.7.2)."
-  },
-  "L016": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "IEC 60204-1 cl. 7.10 e 16.4",
-   "exigencia": "Informar a corrente suportável de curto-circuito (SCCR) do equipamento na placa.",
-   "especificacao": "Placa do painel com SCCR (kA) e corrente nominal de plena carga."
-  },
-  "L017": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "NR-12 12.3.7",
-   "exigencia": "Dispositivo protetor contra sobrecorrente dimensionado conforme a demanda do circuito.",
-   "especificacao": "Memorial de dimensionamento de disjuntores e cabos (Ib ≤ In ≤ Iz)."
-  },
-  "L018": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "NR-12 12.3.7.1",
-   "exigencia": "Proteção contra sobretensão quando a elevação de tensão puder gerar risco.",
-   "especificacao": "DPS classe II no painel principal (coordenar com NBR 5419-4)."
-  },
-  "L019": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "IEC 60204-1 cl. 15.1",
-   "exigencia": "Tomadas de uso geral na máquina protegidas por dispositivo DR.",
-   "especificacao": "DR de 30 mA nas tomadas de serviço do painel."
-  },
-  "L020": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "Seletividade (boa prática)",
-   "exigencia": "Evitar que uma falha em um circuito derrube a máquina inteira.",
-   "especificacao": "Estudo de seletividade entre disjuntor geral e disjuntores de ramal."
-  },
-  "L021": {
-   "categoria": "Disjuntores e proteção contra sobrecorrentes",
-   "referencia": "Circuitos de comando (IEC 60204-1 cl. 9.1)",
-   "exigencia": "Alimentação de comando por transformador ou fonte com proteção própria.",
-   "especificacao": "Fonte 24 Vcc com saídas protegidas (módulos eletrônicos de proteção por ramal)."
-  },
-  "L022": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "IEC 60204-1 cl. 6.2.2",
-   "exigencia": "Proteção por invólucros: grau mínimo IP2X / IPXXB; superfícies superiores de fácil acesso IP4X / IPXXD. Porta de painel com partes vivas deve ter intertravamento com o seccionador ou abertura só com chave/ferramenta por pessoa qualificada.",
-   "especificacao": "Portas intertravadas com o seccionador geral ou abertura por chave; proteção de acrílico/policarbonato sobre bornes energizados com o seccionador aberto."
-  },
-  "L023": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "IEC 60204-1 cl. 6.2.4",
-   "exigencia": "Tensão residual (ex.: capacitores de inversores) ≤ 60 V em até 5 s após o desligamento, ou sinalização de advertência com o tempo de espera.",
-   "especificacao": "Etiqueta de tempo de descarga em painéis com inversores/servos."
-  },
-  "L024": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "IEC 60204-1 cl. 6.3",
-   "exigencia": "Proteção contra contatos indiretos por seccionamento automático da alimentação.",
-   "especificacao": "Verificar impedância do laço de falta (cl. 18.2) para o esquema TN do cliente."
-  },
-  "L025": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "IEC 60204-1 cl. 6.4",
-   "exigencia": "Uso de PELV em circuitos de comando.",
-   "especificacao": "24 Vcc PELV com 0 V aterrado em um único ponto."
-  },
-  "L026": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "NR-12 12.4.13 b)",
-   "exigencia": "Componentes da interface de operação (botões, pedais, IHM) de máquinas fabricadas a partir de 24/03/2012: extrabaixa tensão de até 25 VCA ou 60 VCC.",
-   "especificacao": "Toda a interface de operação em 24 Vcc. Proibido 220 Vca em botoeiras e chaves de segurança."
-  },
-  "L027": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "NR-12 12.3.2",
-   "exigencia": "Aterrar carcaças, invólucros, blindagens e partes condutoras que possam ficar sob tensão.",
-   "especificacao": "Equipotencialização de todas as estruturas, robô, mesas, cercas metálicas e eletrocalhas."
-  },
-  "L028": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "NR-12 12.3.8 c)",
-   "exigencia": "Proibidas partes energizadas expostas.",
-   "especificacao": "Nenhuma parte viva acessível sem ferramenta."
-  },
-  "L029": {
-   "categoria": "Proteção contra choque elétrico",
-   "referencia": "NR-10 10.2.8",
-   "exigencia": "Priorizar medidas de proteção coletiva: desenergização, extrabaixa tensão, isolação, barreiras, seccionamento automático.",
-   "especificacao": "Aplicar em todo o projeto."
-  },
-  "L030": {
-   "categoria": "Aterramento, equipotencialização e corrente de solda",
-   "referencia": "IEC 60204-1 cl. 8.2.1",
-   "exigencia": "Circuito de proteção (PE) interligando todas as massas da máquina.",
-   "especificacao": "Barramento PE no painel; cada massa ligada por condutor dedicado."
-  },
-  "L031": {
-   "categoria": "Aterramento, equipotencialização e corrente de solda",
-   "referencia": "IEC 60204-1 cl. 8.2.2 / Tab. 1",
-   "exigencia": "Seção mínima do PE: igual à fase até 16 mm²; 16 mm² para fases de 16 a 35 mm²; metade da fase acima de 35 mm².",
-   "especificacao": "Aplicar a Tabela 1; PE nunca menor que o indicado."
-  },
-  "L032": {
-   "categoria": "Aterramento, equipotencialização e corrente de solda",
-   "referencia": "IEC 60204-1 cl. 8.2.6",
-   "exigencia": "Corrente de fuga > 10 mA: exigências adicionais de continuidade do PE (seção mínima de 10 mm² Cu ou monitoramento).",
-   "especificacao": "Verificar corrente de fuga de inversores e filtros EMC."
-  },
-  "L033": {
-   "categoria": "Aterramento, equipotencialização e corrente de solda",
-   "referencia": "IEC 60204-1 cl. 8.4",
-   "exigencia": "Ligação funcional (EMC) separada da proteção quando necessário.",
-   "especificacao": "Barramento de terra funcional para blindagens, em cobre, ligado ao PE em ponto definido."
-  },
-  "L034": {
-   "categoria": "Aterramento, equipotencialização e corrente de solda",
-   "referencia": "IEC 60974-9 (solda a arco)",
-   "exigencia": "A corrente de solda não pode retornar pelos condutores PE, blindagens ou estruturas da instalação. Garra de retorno junto à peça.",
-   "especificacao": "Cabo de retorno dedicado e dimensionado; isolação entre o circuito de solda e o PE do robô/painel; inspeção de cabos de retorno."
-  },
-  "L035": {
-   "categoria": "Aterramento, equipotencialização e corrente de solda",
-   "referencia": "IEC 62135-1 (solda por resistência)",
-   "exigencia": "Requisitos de segurança de equipamentos de solda por resistência (transformadores, circuito secundário, pinças).",
-   "especificacao": "Informar se o processo é a arco ou por resistência; aplicar a norma correspondente."
-  },
-  "L036": {
-   "categoria": "Aterramento, equipotencialização e corrente de solda",
-   "referencia": "NR-10 10.3.4 / 10.3.6",
-   "exigencia": "Sistema de aterramento conforme normas; projeto deve prever condições para aterramento temporário.",
-   "especificacao": "Pontos de aterramento temporário em barramentos do painel principal."
-  },
-  "L037": {
-   "categoria": "Cores dos condutores",
-   "referencia": "IEC 60204-1 cl. 13.2.2; NBR 5410 6.1.5.3",
-   "exigencia": "Condutor de proteção (PE): VERDE/AMARELO",
-   "especificacao": ""
-  },
-  "L038": {
-   "categoria": "Cores dos condutores",
-   "referencia": "IEC 60204-1 cl. 13.2.3; NBR 5410 6.1.5.3",
-   "exigencia": "Condutor neutro (N): Azul claro",
-   "especificacao": ""
-  },
-  "L039": {
-   "categoria": "Cores dos condutores",
-   "referencia": "IEC 60204-1 cl. 13.2.4",
-   "exigencia": "Circuitos de potência CA/CC: Preto",
-   "especificacao": ""
-  },
-  "L040": {
-   "categoria": "Cores dos condutores",
-   "referencia": "IEC 60204-1 cl. 13.2.4",
-   "exigencia": "Circuitos de comando CA: Vermelho",
-   "especificacao": ""
-  },
-  "L041": {
-   "categoria": "Cores dos condutores",
-   "referencia": "IEC 60204-1 cl. 13.2.4",
-   "exigencia": "Circuitos de comando CC: Azul(escuro)",
-   "especificacao": ""
-  },
-  "L042": {
-   "categoria": "Cores dos condutores",
-   "referencia": "IEC 60204-1 cl. 13.2.4 e 5.3.5",
-   "exigencia": "Circuitos de intertravamento alimentados por fonte externa: Laranja",
-   "especificacao": ""
-  },
-  "L043": {
-   "categoria": "Cores dos condutores",
-   "referencia": "Convenção do cliente (documentar na legenda do diagrama)",
-   "exigencia": "Convenção do cliente: Azul com lista branca/ branco (sugestão)",
-   "especificacao": ""
-  },
-  "L044": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "IEC 60204-1 cl. 12.2",
-   "exigencia": "Condutores de cobre. Condutores sujeitos a movimento ou vibração devem ser flexíveis (classe 5 ou 6).",
-   "especificacao": "Somente cobre. Classe 5 no painel e na máquina; classe 6 (alta flexibilidade) em esteiras porta-cabos e no robô."
-  },
-  "L045": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "IEC 60204-1 cl. 12.4 e Tabela 5",
-   "exigencia": "Seções mínimas por tipo de circuito e local (dentro/fora do invólucro).",
-   "especificacao": "Força: ≥ 1,5 mm² fora do painel (valor típico adotado em TA). Comando: ≥ 0,75 mm² fora e ≥ 0,5 mm² dentro do painel. Confirmar contra a Tabela 5."
-  },
-  "L046": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "IEC 60204-1 cl. 12.4, Tabela 6 e Anexo D",
-   "exigencia": "Capacidade de condução por método de instalação, com fatores de temperatura e agrupamento.",
-   "especificacao": "Memorial de cálculo de cada circuito (método, FCT, FCA, In do disjuntor)."
-  },
-  "L047": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "IEC 60204-1 cl. 12.5",
-   "exigencia": "Queda de tensão desde o ponto de alimentação até a carga ≤ 5% da tensão nominal em condições normais.",
-   "especificacao": "ΔV ≤ 5% no memorial; ≤ 4% nos circuitos terminais de alimentação conforme NBR 5410."
-  },
-  "L048": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "IEC 60204-1 cl. 12.6",
-   "exigencia": "Cabos flexíveis e de esteira: raio de curvatura, esforço de tração, resistência a óleo e abrasão.",
-   "especificacao": "Cabos certificados para esteira porta-cabos e para torção no robô, conforme fabricante."
-  },
-  "L049": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "NBR 5410",
-   "exigencia": "Alimentação da máquina a partir do quadro do cliente.",
-   "especificacao": "Seção dos alimentadores definida pelo cliente, com base na potência instalada informada pelo fornecedor."
-  },
-  "L050": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "NR-12 12.3.4",
-   "exigencia": "Condutores com resistência mecânica, protegidos contra rompimento, abrasão, óleo e calor, longe de partes móveis e cantos vivos, e de materiais que não propaguem o fogo.",
-   "especificacao": "Cabos não propagantes de chama (IEC 60332-1); proteção próxima à tocha/respingos (capa resistente a respingos)."
-  },
-  "L051": {
-   "categoria": "Seção (bitola) e tipo de condutores",
-   "referencia": "Cabos de solda",
-   "exigencia": "Seção compatível com a corrente e o fator de trabalho da fonte (IEC 60974-1).",
-   "especificacao": "Especificar seção dos cabos de solda e de retorno no memorial."
-  },
-  "L052": {
-   "categoria": "Encaminhamento, separação e identificação de cabos",
-   "referencia": "IEC 60204-1 cl. 13.1",
-   "exigencia": "Conexões seguras contra afrouxamento; um condutor por borne salvo se o borne permitir mais; terminais adequados; cabos de circuitos de tensões diferentes juntos só se isolados para a maior tensão.",
-   "especificacao": "Terminais tubulares (ponteiras) em cabos flexíveis; bornes de mola ou parafuso conforme IEC 60947-7-1."
-  },
-  "L053": {
-   "categoria": "Encaminhamento, separação e identificação de cabos",
-   "referencia": "IEC 60204-1 cl. 13.2.1",
-   "exigencia": "Cada condutor identificado nas duas extremidades conforme a documentação técnica.",
-   "especificacao": "Anilhas com o número do borne/fio conforme diagrama."
-  },
-  "L054": {
-   "categoria": "Encaminhamento, separação e identificação de cabos",
-   "referencia": "IEC 60204-1 cl. 13.4 e 13.5",
-   "exigencia": "Cabos fora dos invólucros em canaletas, eletrodutos ou eletrocalhas; proteção mecânica; eletrocalhas com tampa e sem arestas.",
-   "especificacao": "Eletrocalhas metálicas aterradas; ocupação ≤ 40%; reserva de 20% para ampliações."
-  },
-  "L055": {
-   "categoria": "Encaminhamento, separação e identificação de cabos",
-   "referencia": "IEC 60204-1 Anexo H",
-   "exigencia": "Medidas de redução de interferência eletromagnética: separação de cabos de força e de sinal, blindagens, aterramento.",
-   "especificacao": "Separação física entre cabos de inversores/servos e cabos de sinal e rede; cabos de motor blindados com blindagem aterrada 360°."
-  },
-  "L056": {
-   "categoria": "Encaminhamento, separação e identificação de cabos",
-   "referencia": "NR-10 10.3.3.1",
-   "exigencia": "Circuitos com finalidades diferentes (comunicação, sinalização, controle, tração) devem ser identificados e instalados separadamente, salvo quando a tecnologia permitir compartilhamento.",
-   "especificacao": "Eletrocalhas ou septos separados para força, comando, sinal e redes industriais."
-  },
-  "L057": {
-   "categoria": "Encaminhamento, separação e identificação de cabos",
-   "referencia": "NR-12 12.3.5 d)",
-   "exigencia": "Proteção e identificação dos circuitos nos painéis.",
-   "especificacao": "Plaquetas de identificação em disjuntores, bornes e componentes."
-  },
-  "L058": {
-   "categoria": "Encaminhamento, separação e identificação de cabos",
-   "referencia": "IEC 81346 / IEC 60445",
-   "exigencia": "Designação de referência dos componentes e identificação de terminais.",
-   "especificacao": "Tags de componentes (ex.: =A1+CP1-Q1) coerentes entre diagrama e painel."
-  },
-  "L059": {
-   "categoria": "Painéis elétricos (invólucros e conjuntos de manobra)",
-   "referencia": "IEC 60204-1 cl. 11.2",
-   "exigencia": "Equipamentos de comando acessíveis para manutenção: montados entre 0,4 m e 2,0 m do piso; bornes a pelo menos 0,2 m do piso.",
-   "especificacao": "Layout aprovado pelo cliente antes da montagem."
-  },
-  "L060": {
-   "categoria": "Painéis elétricos (invólucros e conjuntos de manobra)",
-   "referencia": "IEC 60204-1 cl. 11.3",
-   "exigencia": "Invólucros com grau de proteção mínimo IP54 (exceções justificadas).",
-   "especificacao": "IP54 mínimo; IP65 para caixas de campo próximas ao processo de solda."
-  },
-  "L061": {
-   "categoria": "Painéis elétricos (invólucros e conjuntos de manobra)",
-   "referencia": "IEC 60204-1 cl. 11.4 / 11.5",
-   "exigencia": "Portas com dobradiças, fechaduras; espaço de trabalho à frente do painel; nenhum equipamento alheio ao painel dentro dele.",
-   "especificacao": "Porta-documentos com diagrama; iluminação interna; tomada de serviço."
-  },
-  "L062": {
-   "categoria": "Painéis elétricos (invólucros e conjuntos de manobra)",
-   "referencia": "IEC 61439-1 e -2",
-   "exigencia": "Conjunto de manobra verificado: elevação de temperatura, suportabilidade a curto-circuito, distâncias de isolamento.",
-   "especificacao": "Relatório de verificação de projeto e de rotina do painel."
-  },
-  "L063": {
-   "categoria": "Painéis elétricos (invólucros e conjuntos de manobra)",
-   "referencia": "NR-12 12.3.5",
-   "exigencia": "Porta fechada exceto em manutenção; sinalização de choque elétrico e restrição de acesso; painel limpo, sem objetos; circuitos protegidos e identificados; IP adequado ao ambiente.",
-   "especificacao": "Placa de perigo de choque elétrico em cada porta; acesso somente para autorizados (fechadura com chave)."
-  },
-  "L064": {
-   "categoria": "Painéis elétricos (invólucros e conjuntos de manobra)",
-   "referencia": "NR-10 10.3.9 b)",
-   "exigencia": "Indicar posição dos dispositivos de manobra: verde \"D\" desligado; vermelho \"L\" ligado.",
-   "especificacao": "Indicação de estado no seccionador geral."
-  },
-  "L065": {
-   "categoria": "Painéis elétricos (invólucros e conjuntos de manobra)",
-   "referencia": "Térmica (boa prática)",
-   "exigencia": "Temperatura interna compatível com os componentes.",
-   "especificacao": "Cálculo térmico com ventilação/ar-condicionado; filtros acessíveis; margem ≥ 20% de espaço livre em trilhos."
-  },
-  "L066": {
-   "categoria": "Botoeiras: cores e funções",
-   "referencia": "IEC 60204-1 cl. 10.2.1, Tab. 2; ISO 13850",
-   "exigencia": "Cor do botão de emergência: Vermelho",
-   "especificacao": "Parada de emergência (com fundo amarelo)."
-  },
-  "L067": {
-   "categoria": "Botoeiras: cores e funções",
-   "referencia": "IEC 60204-1 Tab. 2",
-   "exigencia": "Cor do botão de intervenção em condição anormal: Amarelo",
-   "especificacao": "Intervenção para suprimir condição anormal ou evitar mudança indesejada"
-  },
-  "L068": {
-   "categoria": "Botoeiras: cores e funções",
-   "referencia": "IEC 60204-1 Tab. 2",
-   "exigencia": "Cor do botão de partida / liga: Verde",
-   "especificacao": "LIGAR / PARTIR (permitido, junto com branco, cinza e preto)"
-  },
-  "L069": {
-   "categoria": "Botoeiras: cores e funções",
-   "referencia": "IEC 60204-1 Tab. 2",
-   "exigencia": "Cor do botão de rearme: Azul",
-   "especificacao": "Ação obrigatória — tipicamente REARME (reset)"
-  },
-  "L070": {
-   "categoria": "Botoeiras: cores e funções",
-   "referencia": "IEC 60204-1 Tab. 2",
-   "exigencia": "Cor do botão de partida / liga (alternativa): Branco",
-   "especificacao": "LIGAR (preferido); ação mantida"
-  },
-  "L071": {
-   "categoria": "Botoeiras: cores e funções",
-   "referencia": "IEC 60204-1 Tab. 2",
-   "exigencia": "Cor do botão de partida / parada (alternativa): Cinza",
-   "especificacao": "LIGAR ou DESLIGAR"
-  },
-  "L072": {
-   "categoria": "Botoeiras: cores e funções",
-   "referencia": "IEC 60204-1 Tab. 2",
-   "exigencia": "Cor do botão de parada / desliga: Preto",
-   "especificacao": "DESLIGAR / PARAR (preferido); ação mantida (jog)"
-  },
-  "L073": {
-   "categoria": "Sinaleiro, IHM e torre luminosa",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "Cor da torre luminosa para emergência: Vermelho (Emergência)",
-   "especificacao": "Quando existir uma emergência, a torre de luz precisa está com a cor vermelha acesa."
-  },
-  "L074": {
-   "categoria": "Sinaleiro, IHM e torre luminosa",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "Cor da torre luminosa para condição anormal: Amarelo (Anormal)",
-   "especificacao": "Quando existir uma condição anormal ou critica, a torre de luz precisa está com a luz amarela acesa."
-  },
-  "L075": {
-   "categoria": "Sinaleiro, IHM e torre luminosa",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "Cor do sinaleiro para ação obrigatória do operador: Azul (Obrigatório)",
-   "especificacao": "Quando indicar a ção do operador."
-  },
-  "L076": {
-   "categoria": "Sinaleiro, IHM e torre luminosa",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "Cor da torre luminosa para operação normal: Verde (Normal)",
-   "especificacao": "Quando estiver em condição normal de operação, a torre precisa está com a luz verde acesa."
-  },
-  "L077": {
-   "categoria": "Sinaleiro, IHM e torre luminosa",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "Cor do sinaleiro para outras condições: Branco (Neutro)",
-   "especificacao": "Quando houver outras condições como máquina energizada, a cor deverá ser branco."
-  },
-  "L078": {
-   "categoria": "Parada de emergência",
-   "referencia": "NR-12 12.6.1 / 12.6.1.1",
-   "exigencia": "A máquina deve ter um ou mais dispositivos de parada de emergência; não podem ser usados como partida.",
-   "especificacao": "Botões de emergência em cada painel de operação, IHM, teach pendant, entradas de célula e estações de carga."
-  },
-  "L079": {
-   "categoria": "Parada de emergência",
-   "referencia": "NR-12 12.6.2",
-   "exigencia": "Posicionados em locais de fácil acesso e visualização, desobstruídos.",
-   "especificacao": "Distância máxima de caminhada a definir (ex.: nenhum ponto de operação a mais de 10 m de uma emergência)."
-  },
-  "L080": {
-   "categoria": "Parada de emergência",
-   "referencia": "NR-12 12.6.3",
-   "exigencia": "Suportar as condições do meio; medida auxiliar (não substitui proteções); prevalecer sobre todos os comandos; parar no menor tempo possível sem riscos suplementares; disponível em qualquer modo.",
-   "especificacao": "Circuito de emergência independente do CLP padrão (relé ou CLP de segurança)."
-  },
-  "L081": {
-   "categoria": "Parada de emergência",
-   "referencia": "NR-12 12.6.4",
-   "exigencia": "Não prejudicar outros sistemas de segurança nem o resgate de pessoas; não gerar risco adicional.",
-   "especificacao": "Grampos pneumáticos não podem abrir e soltar peças na emergência (análise caso a caso)."
-  },
-  "L082": {
-   "categoria": "Parada de emergência",
-   "referencia": "NR-12 12.6.5 / 12.6.5.1",
-   "exigencia": "Retenção do acionador; desacionamento só por ação manual intencional.",
-   "especificacao": "Botão cogumelo com trava e destravamento por giro ou puxar."
-  },
-  "L083": {
-   "categoria": "Parada de emergência",
-   "referencia": "NR-12 12.6.8",
-   "exigencia": "Rearme manual somente após corrigido o motivo da atuação.",
-   "especificacao": "Botão azul de rearme; o rearme não reinicia o ciclo."
-  },
-  "L084": {
-   "categoria": "Parada de emergência",
-   "referencia": "NR-12 12.5.13.3",
-   "exigencia": "Emergência também dentro da zona protegida, com meio de liberar pessoas presas.",
-   "especificacao": "Botão de emergência interno à célula e liberação manual da trava da porta pelo lado de dentro (escape release)."
-  },
-  "L085": {
-   "categoria": "Parada de emergência",
-   "referencia": "ISO 13850 e IEC 60204-1 cl. 10.7",
-   "exigencia": "Acionador vermelho com fundo amarelo; contatos de abertura direta (IEC 60947-5-1 Anexo K / IEC 60947-5-5); categoria de parada 0 ou 1.",
-   "especificacao": "Emergência categoria 0 ou 1 conforme análise; PLr mínimo ‘d’ em células robotizadas (ISO 10218-2)."
-  },
-  "L086": {
-   "categoria": "Parada de emergência",
-   "referencia": "IEC 60204-1 cl. 9.2.3.4.2",
-   "exigencia": "Rearmar a emergência não pode reiniciar a máquina; a partida exige novo comando.",
-   "especificacao": "Sequência: destravar emergência → rearme → partida."
-  },
-  "L087": {
-   "categoria": "Parada de emergência",
-   "referencia": "Categoria 0",
-   "exigencia": "Parada por remoção imediata da energia dos atuadores (parada não controlada).",
-   "especificacao": "Declarar no manual a categoria de cada função de parada. Inversores e servos com STO certificado (PL e/ou SIL informados). Dois contatores em série monitorados ou STO de canal duplo, conforme o PLr. Medir o tempo de parada real no comissionamento e registrar."
-  },
-  "L088": {
-   "categoria": "Parada de emergência",
-   "referencia": "Categoria 1",
-   "exigencia": "Parada controlada com energia disponível para frear; a energia é removida quando a parada é atingida.",
-   "especificacao": ""
-  },
-  "L089": {
-   "categoria": "Parada de emergência",
-   "referencia": "Categoria 2",
-   "exigencia": "Parada controlada com energia mantida nos atuadores.",
-   "especificacao": ""
-  },
-  "L090": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "NR-12 12.4.13 b)",
-   "exigencia": "Comandos fora das zonas de perigo; acionáveis por outra pessoa em emergência; sem acionamento involuntário; sem riscos adicionais; difíceis de burlar.",
-   "especificacao": "Posição dos painéis de operação definida em layout aprovado pelo cliente."
-  },
-  "L091": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "NR-12 12.4.2",
-   "exigencia": "A máquina não pode funcionar automaticamente ao ser energizada.",
-   "especificacao": "Após energização, ciclo só inicia por comando de partida."
-  },
-  "L092": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "NR-12 12.4.3 a 12.4.7",
-   "exigencia": "Comando bimanual: atuação síncrona (≤ 0,5 s), monitorado, sinal cessa ao soltar qualquer botão, distância segura (ISO 13851 / NBR 14152).",
-   "especificacao": "Somente se aplicável (ex.: fechamento de grampos com operador na estação); tipo IIIC conforme ISO 13851."
-  },
-  "L093": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "NR-12 12.4.8",
-   "exigencia": "Seletor de modos com bloqueio em cada posição, um modo por posição, prioridade sobre os outros comandos (exceto emergência), seleção visível.",
-   "especificacao": "Chave seletora com chave ou seleção por senha/RFID com nível de acesso na IHM."
-  },
-  "L094": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "NR-12 12.4.9",
-   "exigencia": "Sistema de bloqueio dos acionamentos contra uso por pessoas não autorizadas.",
-   "especificacao": "Login por usuário na IHM; chave de habilitação."
-  },
-  "L095": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "NR-12 12.11.3.1",
-   "exigencia": "Modo de manutenção/ajuste: inibe o automático; movimentos por ação continuada com velocidade reduzida ou movimento limitado; prioridade sobre os outros comandos.",
-   "especificacao": "Modo manual com velocidade reduzida (robô ≤ 250 mm/s) e dispositivo de habilitação de 3 posições."
-  },
-  "L096": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "IEC 60204-1 cl. 9.2.3 e 10.9",
-   "exigencia": "Funções de partida, parada, modo de operação e dispositivo de habilitação (3 posições: solto–habilitado–pressionado a fundo).",
-   "especificacao": "Teach pendant com habilitação de 3 posições e emergência."
-  },
-  "L097": {
-   "categoria": "Dispositivos de partida, acionamento e modos de operação",
-   "referencia": "NR-12 12.4.12",
-   "exigencia": "Comando por radiofrequência com proteção contra interferências.",
-   "especificacao": "Pendants sem fio somente com função de emergência certificada e supervisão de comunicação."
-  },
-  "L098": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "NR-12 12.5.1 / 12.5.1.1",
-   "exigencia": "Zonas de perigo com proteções fixas, móveis e dispositivos de segurança; distâncias mínimas conforme normas.",
-   "especificacao": "Cercamento perimetral da célula; alturas e aberturas conforme ISO 13857 (ex.: cerca ≥ 1,8 m com distância adequada à zona de perigo)."
-  },
-  "L099": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "NR-12 12.5.4",
-   "exigencia": "Proteção fixa: removível só com ferramenta. Proteção móvel: aberta sem ferramenta e associada a intertravamento.",
-   "especificacao": "Painéis de cerca fixados com parafusos imperdíveis; portas de acesso intertravadas."
-  },
-  "L100": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "NR-12 12.5.6 a) e b)",
-   "exigencia": "Acesso mais de uma vez por turno → proteção móvel. Com intertravamento simples se o risco cessa antes do acesso; com intertravamento com bloqueio se o acesso for possível antes de cessar o risco.",
-   "especificacao": "Portas da célula de solda com trava (guard locking) — robô e mesa giratória têm inércia."
-  },
-  "L101": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "NR-12 12.5.6.1",
-   "exigencia": "Ligação em série de intertravamentos permitida conforme ISO/TR 24119 (mascaramento de falhas).",
-   "especificacao": "Preferir chaves com diagnóstico individual (OSSD) ou análise ISO/TR 24119."
-  },
-  "L102": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "NR-12 12.5.7 / 12.5.8",
-   "exigencia": "Operar só com proteção fechada (e bloqueada); parar ao abrir; o fechamento sozinho não reinicia a máquina.",
-   "especificacao": "Rearme após fechar a porta; partida por novo comando."
-  },
-  "L103": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "NR-12 12.5.11",
-   "exigencia": "Proteções resistentes, sem pontos de esmagamento, sem arestas, resistentes ao ambiente, difíceis de burlar, que impeçam o acesso, com ação positiva.",
-   "especificacao": "Telas metálicas com pintura; visores com filtro para radiação de solda."
-  },
-  "L104": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "ISO 14119 / ISO 14120",
-   "exigencia": "Seleção de dispositivos de intertravamento (tipos 1 a 4, codificação) e projeto de proteções.",
-   "especificacao": "Chaves com codificação alta ou RFID; nível de codificação conforme ISO 14119."
-  },
-  "L105": {
-   "categoria": "Proteções físicas e intertravamentos",
-   "referencia": "NR-12 12.5.16",
-   "exigencia": "Proteções e dispositivos de segurança são partes integrantes da máquina e não itens opcionais.",
-   "especificacao": "Nenhum item de segurança como opcional no orçamento."
-  },
-  "L106": {
-   "categoria": "Cortinas de luz, scanner e rearme",
-   "referencia": "NR-12 Anexo I e ISO 13855",
-   "exigencia": "Distância mínima S = K × T + C. K = 2.000 mm/s (se S ≤ 500 mm) ou 1.600 mm/s (se S > 500 mm) para cortinas verticais; C conforme a resolução da cortina (0 mm até 14 mm; 80 mm até 20 mm; 130 mm até 30 mm; 240 mm até 40 mm; 850 mm acima de 40 mm).",
-   "especificacao": "Memorial de cálculo de S para cada cortina/scanner, usando o tempo de parada medido."
-  },
-  "L107": {
-   "categoria": "Cortinas de luz, scanner e rearme",
-   "referencia": "NR-12 Anexo I 1.2",
-   "exigencia": "Sem zona morta entre a cortina e a máquina.",
-   "especificacao": "Scanner horizontal ou cortina adicional quando houver espaço para uma pessoa entre o feixe e o perigo."
-  },
-  "L108": {
-   "categoria": "Cortinas de luz, scanner e rearme",
-   "referencia": "IEC 61496-1/-2/-3 e IEC 62046",
-   "exigencia": "ESPE tipo 4 (cortinas) / tipo 3 (scanners); aplicação e muting.",
-   "especificacao": "Cortinas tipo 4 em estações de carga manual; muting só com análise e sinalização."
-  },
-  "L109": {
-   "categoria": "Cortinas de luz, scanner e rearme",
-   "referencia": "NR-12 12.5.13.3",
-   "exigencia": "Se alguém puder permanecer na zona protegida: sensoriamento de presença ou proteção/sensor na entrada com rearme manual.",
-   "especificacao": "Scanner de área na entrada da célula ou rearme manual fora da célula."
-  },
-  "L110": {
-   "categoria": "Cortinas de luz, scanner e rearme",
-   "referencia": "NR-12 12.5.13.1 / 12.5.13.2",
-   "exigencia": "Botão de rearme com visão completa da zona; se não for possível, sensoriamento ou duplo rearme.",
-   "especificacao": "Rearme posicionado com visão total da célula; câmera ou espelho não substitui sensoriamento."
-  },
-  "L111": {
-   "categoria": "Cortinas de luz, scanner e rearme",
-   "referencia": "NR-12 12.5.3 / 12.5.3.1",
-   "exigencia": "Rearme manual quando indicado pela apreciação de riscos; condição de parada mantida até o rearme seguro.",
-   "especificacao": "Rearme manual para todos os ESPE de acesso de corpo inteiro."
-  },
-  "L112": {
-   "categoria": "Cortinas de luz, scanner e rearme",
-   "referencia": "ISO 10218-2 (mesa giratória)",
-   "exigencia": "Estação de carga separada da zona de solda por barreira física durante o giro e a solda.",
-   "especificacao": "Anteparo/cortina de solda na mesa giratória e intertravamento da mesa com a presença do operador."
-  },
-  "L113": {
-   "categoria": "Sistemas de comando de segurança - PL e categoria",
-   "referencia": "NR-12 12.1.11",
-   "exigencia": "Sistemas de comando conforme NBR ISO 13849-1 e -2 são considerados conformes com a NR-12.",
-   "especificacao": "Projeto das funções de segurança pela ISO 13849-1 (ou IEC 62061)."
-  },
-  "L114": {
-   "categoria": "Sistemas de comando de segurança - PL e categoria",
-   "referencia": "NR-12 12.5.5",
-   "exigencia": "Estado seguro mantido em flutuação, corte e restabelecimento de energia.",
-   "especificacao": "Teste de queda de energia no FAT/SAT."
-  },
-  "L115": {
-   "categoria": "Sistemas de comando de segurança - PL e categoria",
-   "referencia": "NR-12 12.5.17",
-   "exigencia": "Pode ser exigido projeto/diagrama dos sistemas de segurança em português, por profissional habilitado.",
-   "especificacao": "Diagramas de segurança entregues em português."
-  },
-  "L116": {
-   "categoria": "Sistemas de comando de segurança - PL e categoria",
-   "referencia": "ISO 13849-2",
-   "exigencia": "Validação das funções de segurança (análise, ensaios, injeção de falhas).",
-   "especificacao": "Plano e relatório de validação entregues."
-  },
-  "L117": {
-   "categoria": "Robôs industriais e integração da célula",
-   "referencia": "NR-12 12.1.12",
-   "exigencia": "Sistemas robóticos conforme ISO 10218-1, ISO 10218-2 e ISO/TS 15066 são considerados conformes com a NR-12.",
-   "especificacao": "Declaração de conformidade do robô (ISO 10218-1) e da célula integrada (ISO 10218-2)."
-  },
-  "L118": {
-   "categoria": "Robôs industriais e integração da célula",
-   "referencia": "ISO 10218-1",
-   "exigencia": "Requisitos do robô: velocidade reduzida em modo manual (≤ 250 mm/s no TCP), habilitação de 3 posições no pendant, emergência e parada de proteção, limitação de espaço.",
-   "especificacao": "Robô com funções de segurança certificadas (ex.: zonas seguras, limitação de eixos por software de segurança)."
-  },
-  "L119": {
-   "categoria": "Robôs industriais e integração da célula",
-   "referencia": "ISO 10218-2",
-   "exigencia": "Projeto da célula: espaço restrito e operacional, cercamento, acessos, interfaces de carga, integração de periféricos (posicionadores, fontes, alimentadores de arame).",
-   "especificacao": "Layout com espaço máximo, restrito e operacional do robô; zonas seguras configuradas e validadas."
-  },
-  "L120": {
-   "categoria": "Robôs industriais e integração da célula",
-   "referencia": "ISO/TS 15066",
-   "exigencia": "Aplicações colaborativas: limites de força e pressão por região do corpo.",
-   "especificacao": "Se colaborativo: medições de força/pressão entregues. Solda a arco raramente é colaborativa por causa do arco e dos fumos."
-  },
-  "L121": {
-   "categoria": "Robôs industriais e integração da célula",
-   "referencia": "ISO 11161",
-   "exigencia": "Sistemas integrados de manufatura: zonas de tarefa, paradas por zona, modos de operação de linha.",
-   "especificacao": "Definir zonas independentes (ex.: manutenção de uma estação com as outras operando)."
-  },
-  "L122": {
-   "categoria": "Robôs industriais e integração da célula",
-   "referencia": "NR-12 12.5.13.3",
-   "exigencia": "Emergência e meio de liberar pessoas dentro da zona protegida.",
-   "especificacao": "Emergência interna e trava com liberação de fuga."
-  },
-  "L123": {
-   "categoria": "Robôs industriais e integração da célula",
-   "referencia": "NR-12 12.11.3.1",
-   "exigencia": "Modos especiais de manutenção com velocidade reduzida e ação continuada.",
-   "especificacao": "Programação (teach) somente em T1 (velocidade reduzida)."
-  },
-  "L124": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "IEC 60974-1",
-   "exigencia": "Segurança de fontes de solda a arco: tensão em vazio limitada, marcação “S” para ambientes de risco elevado de choque, proteção térmica, grau IP.",
-   "especificacao": "Fontes certificadas IEC 60974-1 com marcação S; IP23 mínimo (típico da norma)."
-  },
-  "L125": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "IEC 60974-9",
-   "exigencia": "Instalação e uso: circuito de retorno, aterramento da peça, cabos, riscos de choque e de correntes parasitas.",
-   "especificacao": "Instalação e inspeção periódica conforme a norma, com registro."
-  },
-  "L126": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "IEC 60974-10",
-   "exigencia": "Compatibilidade eletromagnética de equipamentos de solda (classe A industrial).",
-   "especificacao": "Declaração EMC da fonte; distância da fonte a equipamentos sensíveis."
-  },
-  "L127": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "IEC 62135-1",
-   "exigencia": "Segurança de equipamentos de solda por resistência.",
-   "especificacao": "Aplicar quando houver pinças ou estações de solda a ponto."
-  },
-  "L128": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "NR-12 12.10.1 e 12.10.2 / NR-9",
-   "exigencia": "Riscos adicionais: agentes químicos (fumos), radiações não ionizantes (UV/IR do arco), ruído, calor, superfícies quentes; controlar com prioridade à eliminação na fonte.",
-   "especificacao": "Captação de fumos na tocha ou coifa com exaustão; informar vazão e eficiência; medições de fumos no comissionamento."
-  },
-  "L129": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "NR-15 e NR-9",
-   "exigencia": "Limites de exposição a agentes químicos (ex.: manganês, cromo) e ruído.",
-   "especificacao": "Informar no manual os níveis de emissão em capacidade máxima (NR-12 12.13.4 h)."
-  },
-  "L130": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "ISO 25980 / ISO 21904-1",
-   "exigencia": "Cortinas e anteparos transparentes para solda; equipamentos de captação e filtragem de fumos.",
-   "especificacao": "Visores e cortinas com filtro adequado; filtros com eficiência declarada."
-  },
-  "L131": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "NR-12 12.10.3 e 12.10.4 / NR-23",
-   "exigencia": "Proteção contra incêndio e queimaduras em superfícies quentes.",
-   "especificacao": "Áreas sem materiais combustíveis; extintor próximo; proteções térmicas e sinalização de superfície quente."
-  },
-  "L132": {
-   "categoria": "Requisitos específicos do processo de solda",
-   "referencia": "NR-12 12.7.6",
-   "exigencia": "Cilindros de gás comprimido conservados, em local ventilado, protegidos contra queda, calor e impacto.",
-   "especificacao": "Suporte com corrente para cilindros; preferência por gás canalizado."
-  },
-  "L133": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "NR-12 12.7.1 / 12.7.2",
-   "exigencia": "Proteger mangueiras e componentes pressurizados contra impactos; ruptura ou vazamento não pode causar acidente.",
-   "especificacao": "Mangueiras protegidas contra respingos de solda (capa); rotas afastadas da tocha."
-  },
-  "L134": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "NR-12 12.7.3",
-   "exigencia": "Mangueiras com indicação da pressão máxima admissível.",
-   "especificacao": "Mangueiras marcadas pelo fabricante."
-  },
-  "L135": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "NR-12 12.7.4",
-   "exigencia": "A pressão máxima não pode ser excedida; queda de pressão ou perda de vácuo não pode gerar perigo.",
-   "especificacao": "Regulador com manômetro, pressostato de mínima e válvulas de retenção nos grampos que não podem abrir."
-  },
-  "L136": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "NR-12 12.7.5",
-   "exigencia": "Pressão residual de reservatórios e acumuladores não pode gerar risco ao isolar as energias.",
-   "especificacao": "Válvula de bloqueio com escape (dump valve) bloqueável por cadeado + partida suave (soft-start)."
-  },
-  "L137": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "NR-12 12.7.8",
-   "exigencia": "Considera-se seguro: força ≤ 150 N, pressão de contato ≤ 50 N/cm² e energia ≤ 10 J, salvo outros valores em normas específicas.",
-   "especificacao": "Grampos acessíveis ao operador com pressão reduzida na aproximação ou proteção."
-  },
-  "L138": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "ISO 4414 / ISO 4413",
-   "exigencia": "Requisitos gerais de segurança de sistemas pneumáticos e hidráulicos.",
-   "especificacao": "Diagramas pneumáticos conforme ISO 1219 entregues."
-  },
-  "L139": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "ISO 14118",
-   "exigencia": "Prevenção de partida inesperada — isolação e dissipação de todas as energias.",
-   "especificacao": "Tabela de fontes de energia por estação com ponto de isolamento (base para LOTO)."
-  },
-  "L140": {
-   "categoria": "Pneumática, hidráulica e energia residual",
-   "referencia": "NR-12 12.11.3 d) e e)",
-   "exigencia": "Medidas adicionais para partes sustentadas por pneumática/hidráulica; travas mecânicas contra retorno de partes articuladas.",
-   "especificacao": "Calços/travas mecânicas para manutenção de posicionadores e dispositivos basculantes."
-  },
-  "L141": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "NR-12 12.12.1 a 12.12.3",
-   "exigencia": "Sinalização de riscos, instruções de operação e manutenção por cores, símbolos, inscrições e sinais luminosos/sonoros, em todas as fases de vida; destacada, visível e fácil de entender; padrões de normas oficiais ou internacionais.",
-   "especificacao": "Pictogramas ISO 7010 e cores ISO 3864 / NBR 7195 em todas as estações."
-  },
-  "L142": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "NR-12 12.12.4 / 12.12.4.1",
-   "exigencia": "Inscrições em português, legíveis, indicando o risco e a parte da máquina; não usar só a palavra “perigo”.",
-   "especificacao": "Ex.: “PERIGO — RADIAÇÃO DO ARCO ELÉTRICO — NÃO OLHE SEM PROTEÇÃO”."
-  },
-  "L143": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "NR-12 12.12.5",
-   "exigencia": "Indicar especificações e limitações técnicas importantes para a segurança.",
-   "especificacao": "Carga máxima de dispositivos e mesas; pressão de trabalho."
-  },
-  "L144": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "NR-12 12.12.7",
-   "exigencia": "Placa indelével com razão social, CNPJ e endereço do fabricante/importador; tipo, modelo e capacidade; nº de série e ano; registro no CREA; peso.",
-   "especificacao": "Placa de identificação conforme 12.12.7 em cada máquina/estação."
-  },
-  "L145": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "IEC 60204-1 cl. 16.2 / 16.4",
-   "exigencia": "Símbolo de perigo elétrico (ISO 7010 W012) nas portas de painéis; placa do equipamento elétrico com tensão, fases, frequência, corrente de plena carga, SCCR e nº do diagrama.",
-   "especificacao": "Placa elétrica no painel principal."
-  },
-  "L146": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "NR-26",
-   "exigencia": "Cores e sinalização de segurança nos locais de trabalho, conforme normas técnicas oficiais; rotulagem de produtos químicos (GHS).",
-   "especificacao": "Demarcação de piso e rotulagem de produtos (arame, gases, anti-respingo)."
-  },
-  "L147": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "NR-12 12.2.1",
-   "exigencia": "Áreas de circulação demarcadas e desobstruídas.",
-   "especificacao": "Faixas no piso ao redor das células e zonas de carga."
-  },
-  "L148": {
-   "categoria": "Sinalização de segurança e marcações",
-   "referencia": "Pictogramas ISO 7010 (exemplos)",
-   "exigencia": "Advertência: W001 geral, W012 eletricidade, W017 superfície quente, W024 esmagamento de mãos. Obrigação: M004 óculos, M003 protetor auricular, M009 luvas, M008 calçado.",
-   "especificacao": "Incluir também advertência de radiação óptica/arco, robô em movimento e partida automática."
-  },
-  "L149": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "NR-12 12.9.1 / NR-17",
-   "exigencia": "Respeitar a NR-17; projeto conforme normas técnicas de ergonomia.",
-   "especificacao": "Altura da bancada de carga, alcance e esforço compatíveis com a população de operadores (análise ergonômica)."
-  },
-  "L150": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "ISO 11228 / EN 1005",
-   "exigencia": "Manuseio manual de cargas e forças recomendadas.",
-   "especificacao": "Dispositivos de auxílio para peças acima do limite definido pelo cliente."
-  },
-  "L151": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "NR-12 12.2.2 e 12.2.3",
-   "exigencia": "Distância entre máquinas que garanta segurança na operação, manutenção e limpeza; circulação segura.",
-   "especificacao": "Espaço mínimo de manutenção ao redor de painéis e células (definir em layout)."
-  },
-  "L152": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "NR-12 12.2.6",
-   "exigencia": "Máquinas estacionárias estáveis, sem tombar ou deslocar.",
-   "especificacao": "Fixação do robô, posicionadores e cercas conforme projeto de fundação/fixação."
-  },
-  "L153": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "NR-12 Anexo III item 7",
-   "exigencia": "Proteção contra quedas: travessão superior entre 1,10 e 1,20 m, intermediário a 0,70 m e rodapé ≥ 0,20 m.",
-   "especificacao": "Plataformas de acesso a alimentadores de arame e equipamentos elevados conforme Anexo III."
-  },
-  "L154": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "NR-12 Anexo III item 10",
-   "exigencia": "Passarelas e plataformas com largura útil mínima de 0,60 m.",
-   "especificacao": "Aplicar em mezaninos de painéis e fontes."
-  },
-  "L155": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "ISO 14122-1 a -4",
-   "exigencia": "Meios de acesso permanentes a máquinas.",
-   "especificacao": "Escadas e plataformas conforme a norma."
-  },
-  "L156": {
-   "categoria": "Ergonomia, arranjo físico e meios de acesso",
-   "referencia": "NR-12 12.15.1.2",
-   "exigencia": "Meios adequados para levantamento, transporte e instalação.",
-   "especificacao": "Olhais de içamento identificados e plano de içamento."
-  },
-  "L157": {
-   "categoria": "Manutenção, bloqueio e etiquetagem (LOTO)",
-   "referencia": "NR-12 12.11.1 / 12.11.2",
-   "exigencia": "Manutenção na forma e periodicidade definidas pelo fabricante; registro com intervenções, datas, peças, condições de segurança e responsável.",
-   "especificacao": "Plano de manutenção preventiva do fornecedor, incluindo os itens de segurança (12.11.2.2)."
-  },
-  "L158": {
-   "categoria": "Manutenção, bloqueio e etiquetagem (LOTO)",
-   "referencia": "NR-12 12.11.3 a) a c)",
-   "exigencia": "Intervenções com a máquina parada: isolar e descarregar todas as energias; bloquear na posição desligada com etiqueta (data, hora, motivo, responsável); garantir que não haja risco a jusante.",
-   "especificacao": "Todos os pontos de isolamento com dispositivo de bloqueio e procedimento LOTO específico por estação."
-  },
-  "L159": {
-   "categoria": "Manutenção, bloqueio e etiquetagem (LOTO)",
-   "referencia": "NR-12 12.11.5",
-   "exigencia": "Peças de segurança defeituosas substituídas por originais ou equivalentes.",
-   "especificacao": "Lista de peças sobressalentes de segurança com especificação."
-  },
-  "L160": {
-   "categoria": "Manutenção, bloqueio e etiquetagem (LOTO)",
-   "referencia": "NR-10 10.5.1",
-   "exigencia": "Desenergização: seccionamento; impedimento de reenergização; constatação da ausência de tensão; aterramento temporário; proteção dos elementos energizados; sinalização de impedimento.",
-   "especificacao": "Pontos de teste de ausência de tensão e de aterramento temporário no painel principal."
-  },
-  "L161": {
-   "categoria": "Manutenção, bloqueio e etiquetagem (LOTO)",
-   "referencia": "NR-10 10.2.9 e 10.8",
-   "exigencia": "Vestimentas adequadas; trabalhos somente por profissionais qualificados, habilitados, capacitados e autorizados.",
-   "especificacao": "Fornecedor apresenta NR-10 e NR-12 dos técnicos que atuarão na instalação."
-  },
-  "L162": {
-   "categoria": "Manutenção, bloqueio e etiquetagem (LOTO)",
-   "referencia": "IEC 60204-1 cl. 5.4 / 5.5",
-   "exigencia": "Dispositivos para remover a energia e isolar o equipamento.",
-   "especificacao": "Seccionadores locais bloqueáveis por zona."
-  },
-  "L163": {
-   "categoria": "Manutenção, bloqueio e etiquetagem (LOTO)",
-   "referencia": "NR-12 12.14.1 e 12.14.2",
-   "exigencia": "Procedimentos de trabalho e segurança específicos, a partir da apreciação de riscos; inspeção rotineira no início de cada turno.",
-   "especificacao": "Checklist de inspeção diária da célula (emergências, portas, cortinas, exaustão)."
-  },
-  "L164": {
-   "categoria": "Compatibilidade eletromagnética e condições ambientais",
-   "referencia": "IEC 60204-1 cl. 4.4.2",
-   "exigencia": "O equipamento não deve gerar perturbações acima do nível do ambiente e deve ter imunidade adequada.",
-   "especificacao": "Conformidade com IEC 61000-6-2 (imunidade) e IEC 61000-6-4 (emissão) em ambiente industrial."
-  },
-  "L165": {
-   "categoria": "Compatibilidade eletromagnética e condições ambientais",
-   "referencia": "IEC 60204-1 cl. 4.4.3 a 4.4.8",
-   "exigencia": "Condições de temperatura ambiente, umidade, altitude, contaminantes, radiações, vibrações.",
-   "especificacao": "Informar no TA: temperatura ambiente (ex.: 5 a 40 °C), umidade, poeira metálica, respingos. Fornecedor dimensiona ventilação/IP."
-  },
-  "L166": {
-   "categoria": "Compatibilidade eletromagnética e condições ambientais",
-   "referencia": "IEC 60974-10",
-   "exigencia": "EMC de fontes de solda, com avaliação da área ao redor.",
-   "especificacao": "Avaliar interferência do arco (alta frequência de ignição, se houver) em redes e sensores."
-  },
-  "L167": {
-   "categoria": "Compatibilidade eletromagnética e condições ambientais",
-   "referencia": "NR-12 12.4.12",
-   "exigencia": "Comandos por radiofrequência protegidos contra interferências.",
-   "especificacao": "Supervisão de comunicação em comandos sem fio."
-  },
-  "L168": {
-   "categoria": "Compatibilidade eletromagnética e condições ambientais",
-   "referencia": "Boas práticas de instalação",
-   "exigencia": "Separação de cabos, blindagens aterradas em 360°, filtros e reatâncias em inversores.",
-   "especificacao": "Cabos de rede industrial certificados (ex.: PROFINET/EtherNet/IP) e separados dos cabos de solda e de motores."
-  },
-  "L169": {
-   "categoria": "Compatibilidade eletromagnética e condições ambientais",
-   "referencia": "IEC 62443 (opcional)",
-   "exigencia": "Segurança cibernética de sistemas de automação industrial.",
-   "especificacao": "Acesso remoto somente por VPN aprovada pelo cliente; senhas por usuário; backup de programas."
-  },
-  "L170": {
-   "categoria": "Documentação técnica e manuais",
-   "referencia": "NR-12 12.13.1 / 12.13.2",
-   "exigencia": "Manual do fabricante com informações de segurança em todas as fases; em português, claro, com avisos realçados e disponível no local.",
-   "especificacao": "Manual em pt-BR, em meio físico e digital."
-  },
-  "L171": {
-   "categoria": "Documentação técnica e manuais",
-   "referencia": "NR-12 12.13.3 e 12.13.4",
-   "exigencia": "Manual conforme normas; conteúdo mínimo: fabricante, modelo, série, normas usadas, descrição, diagramas (inclusive funções de segurança), uso previsto, riscos e emissões, medidas de segurança, limitações, procedimentos de manutenção e de emergência, vida útil dos componentes de segurança.",
-   "especificacao": "Checklist das alíneas a) a p) do 12.13.4 como critério de aceitação do manual."
-  },
-  "L172": {
-   "categoria": "Documentação técnica e manuais",
+  "LEG-01": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
+   "referencia": "NR-10 10.3.8; NR-12 12.5.2 b) | nova NR-10 (01/06/2027): 10.4.8 / 10.4.8.1 | IEC 60204-1 cl. 17; IEC 61082-1",
+   "exigencia": "Carimbo do diagrama com nº do desenho, revisão, data e responsável técnico habilitado (CREA)",
+   "especificacao": "O FORNECEDOR deverá entregar os diagramas elétricos com carimbo contendo número do desenho, revisão, data e descrição da revisão, e nome e registro no CREA do profissional legalmente habilitado responsável pelo projeto, acompanhados da respectiva ART (NR-10 10.3.8 / 10.4.8 da nova redação; NR-12 12.5.2 b))."
+  },
+  "LEG-02": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
+   "referencia": "NR-10 10.3.9 a) | nova NR-10 (01/06/2027): 10.4.9 | IEC 60204-1 cl. 4.3.2, 16.4 e 17; NBR 5410",
+   "exigencia": "Dados de alimentação declarados: tensão nominal, nº de fases e frequência",
+   "especificacao": "Os diagramas e a placa do equipamento elétrico deverão indicar tensão nominal, número de fases e frequência de alimentação (____, 3F+PE, 60 Hz), compatíveis com a rede do CLIENTE. O equipamento deverá operar corretamente com variação de tensão de ±10% e de frequência de ±1% em regime contínuo (±2% em curta duração), conforme ABNT NBR IEC 60204-1, 4.3.2. Caso necessite de estabilizador ou transformador, este deverá integrar o escopo do FORNECEDOR."
+  },
+  "LEG-03": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
+   "referencia": "NR-10 10.2.3 e 10.3.4 | nova NR-10 (01/06/2027): 10.4.4 | NBR 5410 4.2.2.2; IEC 60204-1 cl. 6.3 e 8",
+   "exigencia": "Esquema de aterramento declarado (TN-S, TN-C-S, TT ou IT) e ligação neutro/PE",
+   "especificacao": "O FORNECEDOR deverá indicar na folha de dados gerais e no diagrama unifilar o esquema de aterramento considerado (____, conforme instalação do CLIENTE), a interligação ou não entre neutro e condutor de proteção e o ponto de conexão do PE externo (NR-10 10.2.3 e 10.3.4 / 10.4.4 da nova redação; ABNT NBR 5410)."
+  },
+  "LEG-04": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
+   "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.10 e 16.4; IEC 61439-1",
+   "exigencia": "Corrente nominal de plena carga e corrente suportável de curto-circuito (SCCR) declaradas",
+   "especificacao": "Os diagramas e a placa do painel deverão informar a corrente nominal de plena carga (A) e a corrente suportável de curto-circuito do equipamento (SCCR, kA). O SCCR deverá ser igual ou superior à corrente de curto-circuito presumida no ponto de conexão informada pelo CLIENTE (____) (ABNT NBR IEC 60204-1, 7.10 e 16.4)."
+  },
+  "LEG-05": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
+   "referencia": "NR-10 10.2.4 (prontuário > 75 kW) | nova NR-10 (01/06/2027): 10.15.6 (PIE) | NBR 5410 (alimentador do cliente)",
+   "exigencia": "Potência instalada, demanda e fator de potência declarados (dimensionamento do alimentador pelo cliente)",
+   "especificacao": "O FORNECEDOR deverá informar nos diagramas a potência instalada (kW/kVA), a demanda máxima, a corrente de partida mais severa e o fator de potência previstos, para dimensionamento do alimentador pelo CLIENTE conforme ABNT NBR 5410 e composição do Prontuário das Instalações Elétricas (NR-10 10.2.4 / 10.15.6 da nova redação)."
+  },
+  "LEG-06": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
+   "referencia": "NR-10 10.2.3 | nova NR-10 (01/06/2027): 10.4.7 e 10.4.13 (projeto atualizado) | NBR 5410; IEC 60204-1 cl. 17",
+   "exigencia": "Diagrama unifilar do equipamento com dispositivos de proteção especificados",
+   "especificacao": "O FORNECEDOR deverá entregar diagrama unifilar atualizado (as built) do equipamento, com especificação do sistema de aterramento e de todos os dispositivos de proteção (tipo, corrente nominal, curva, capacidade de interrupção e ajustes) (NR-10 10.2.3; 10.4.7 e 10.4.13 da nova redação)."
+  },
+  "LEG-07": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
+   "referencia": "NR-12 12.5.17 e 12.12.4 a)",
+   "exigencia": "Textos do diagrama e dos circuitos de segurança em língua portuguesa",
+   "especificacao": "Todos os diagramas elétricos, legendas, listas de materiais e textos dos circuitos de segurança deverão ser fornecidos em língua portuguesa (pt-BR). Versões bilíngues (pt-BR/inglês ou pt-BR/chinês) são aceitas desde que o português esteja presente em todos os textos (NR-12 12.5.17 e 12.12.4)."
+  },
+  "LEG-08": {
+   "categoria": "Legenda, carimbo e dados gerais do diagrama",
    "referencia": "IEC 60204-1 cl. 17",
-   "exigencia": "Documentação elétrica: diagramas, lista de componentes, instruções de instalação, operação e manutenção, informações de funções de segurança.",
-   "especificacao": "Diagramas em formato editável (ex.: EPLAN) + PDF; lista de peças com fabricante e código."
+   "exigencia": "Lista de materiais com fabricante, código e dados nominais",
+   "especificacao": "O FORNECEDOR deverá incluir nos diagramas a lista de materiais com tag, descrição, fabricante, código comercial e dados nominais de cada componente, e a lista de peças sobressalentes recomendadas (ABNT NBR IEC 60204-1, cl. 17)."
   },
-  "L173": {
-   "categoria": "Documentação técnica e manuais",
-   "referencia": "NR-10 10.2.3 / 10.2.4",
-   "exigencia": "Esquemas unifilares atualizados; prontuário das instalações para carga instalada acima de 75 kW.",
-   "especificacao": "Unifilar e documentos que alimentam o prontuário do cliente."
+  "ALM-01": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-10 10.3.1; NR-12 12.3.1 | nova NR-10 (01/06/2027): 10.4.1 | IEC 60204-1 cl. 5.3; IEC 60947-3 / 60947-2",
+   "exigencia": "Dispositivo de seccionamento geral manual, apto a seccionamento, para cada fonte de alimentação",
+   "especificacao": "O equipamento deverá possuir dispositivo de seccionamento geral para cada fonte de alimentação — chave seccionadora sob carga (IEC 60947-3) ou disjuntor apto ao seccionamento (IEC 60947-2) —, de operação manual, com posições “O” (desligado) e “I” (ligado) claramente marcadas, interrompendo simultaneamente todos os condutores fase (NR-10 10.3.1 / 10.4.1 da nova redação; ABNT NBR IEC 60204-1, 5.3)."
   },
-  "L174": {
-   "categoria": "Documentação técnica e manuais",
-   "referencia": "NR-10 10.3.8 e 10.3.9",
-   "exigencia": "Projeto assinado por profissional habilitado; memorial descritivo com proteção contra choques, posição dos dispositivos de manobra, identificação de circuitos, restrições de acesso, influências externas e princípios dos dispositivos de proteção.",
-   "especificacao": "Memorial descritivo conforme 10.3.9 e ART."
+  "ALM-02": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-10 10.3.1; NR-12 12.11.3 b) | nova NR-10 (01/06/2027): 10.4.1 | IEC 60204-1 cl. 5.3.3",
+   "exigencia": "Seccionador geral bloqueável na posição desligada (O)",
+   "especificacao": "O seccionador geral e todos os demais dispositivos de isolamento de energia deverão ser bloqueáveis exclusivamente na posição desligada (O), por cadeado(s) de bloqueio, permitindo a aplicação de etiqueta de impedimento de reenergização (NR-10 10.3.1 / 10.4.1; NR-12 12.11.3 b); ABNT NBR IEC 60204-1, 5.3.3)."
   },
-  "L175": {
-   "categoria": "Documentação técnica e manuais",
-   "referencia": "ISO 12100 / ISO 13849",
-   "exigencia": "Apreciação de riscos, cálculo e validação das funções de segurança.",
-   "especificacao": "Relatórios entregues antes do FAT."
+  "ALM-03": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-10 10.3.2 | nova NR-10 (01/06/2027): 10.4.2 | IEC 60204-1 cl. 5.3.2",
+   "exigencia": "Seccionamento de ação simultânea em todos os condutores fase",
+   "especificacao": "O dispositivo de seccionamento geral deverá ser de manobra simultânea em todos os condutores fase (tripolar; tetrapolar quando houver neutro distribuído), permitindo a aplicação de impedimento de reenergização (NR-10 10.3.2 / 10.4.2 da nova redação)."
   },
-  "L176": {
-   "categoria": "Documentação técnica e manuais",
-   "referencia": "Software",
-   "exigencia": "Programas de CLP, robô, IHM e segurança.",
-   "especificacao": "Código-fonte comentado, senhas de acesso e backups entregues ao cliente."
+  "ALM-04": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-10 10.3.1 e 10.3.9 b) | nova NR-10 (01/06/2027): 10.4.1 | IEC 60204-1 cl. 5.3.3 e 10.3",
+   "exigencia": "Indicação da posição/condição operativa dos dispositivos de manobra",
+   "especificacao": "O seccionador geral deverá possuir indicação inequívoca da posição (O/I) e o painel deverá ter sinaleiro de “PAINEL ENERGIZADO”. A indicação de posição dos dispositivos de manobra deverá constar do memorial descritivo, seguindo até 31/05/2027 o código da NR-10 10.3.9 b) — verde “D” (desligado) e vermelho “L” (ligado) — e, a partir de então, a sinalização da condição operativa exigida no item 10.4.1 da nova redação."
   },
-  "L177": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "IEC 60204-1 cl. 18.2",
-   "exigencia": "Continuidade do circuito de proteção e verificação das condições de seccionamento automático (impedância do laço de falta).",
-   "especificacao": "Relatório de medição de continuidade do PE e do laço de falta."
+  "ALM-05": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-12 12.3.8 a) | IEC 60204-1 cl. 9.2",
+   "exigencia": "Partida e parada por comandos próprios — proibido usar a chave geral como partida/parada",
+   "especificacao": "A partida e a parada do equipamento deverão ser realizadas exclusivamente por dispositivos de comando dedicados (botoeiras/IHM). É vedado o uso do seccionador geral como dispositivo de partida e parada (NR-12 12.3.8 a))."
   },
-  "L178": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "IEC 60204-1 cl. 18.3",
-   "exigencia": "Resistência de isolamento: ≥ 1 MΩ com 500 Vcc entre circuitos de potência e o PE.",
-   "especificacao": "Relatório de ensaio de isolamento."
+  "ALM-06": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-12 12.3.8 b) | IEC 60947-3",
+   "exigencia": "Proibição de chaves tipo faca",
+   "especificacao": "É vedada a utilização de chaves tipo faca em qualquer circuito do equipamento; todos os dispositivos de manobra deverão atender à série IEC 60947 (NR-12 12.3.8 b))."
   },
-  "L179": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "IEC 60204-1 cl. 18.4 / 18.5",
-   "exigencia": "Ensaio de tensão aplicada (quando exigido) e proteção contra tensão residual.",
-   "especificacao": "Medição do tempo de descarga dos barramentos CC."
+  "ALM-07": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "IEC 60204-1 cl. 5.1 e 5.2",
+   "exigencia": "Ponto único de alimentação com bornes L1/L2/L3 (N) e PE identificados",
+   "especificacao": "O equipamento deverá possuir, preferencialmente, ponto único de alimentação no painel principal, com bornes de entrada identificados L1, L2, L3, N (somente se o neutro for utilizado) e terminal PE junto aos terminais de fase, dimensionado para o condutor de proteção externo (ABNT NBR IEC 60204-1, 5.1 e 5.2)."
   },
-  "L180": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "IEC 60204-1 cl. 18.6",
-   "exigencia": "Ensaios funcionais, especialmente das funções de segurança.",
-   "especificacao": "Teste de cada emergência, porta, cortina e scanner com registro."
+  "ALM-08": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-12 12.11.3 a) e b) | IEC 60204-1 cl. 5.4 e 5.5; ISO 14118",
+   "exigencia": "Dispositivos de isolamento por zona/estação para manutenção e prevenção de partida inesperada",
+   "especificacao": "O FORNECEDOR deverá prever dispositivos de isolamento bloqueáveis por zona/estação, permitindo intervenções em uma estação sem risco de partida inesperada, conforme tabela de fontes de energia (LOT-01) (ABNT NBR IEC 60204-1, 5.4 e 5.5; ISO 14118; NR-12 12.11.3)."
   },
-  "L181": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "ISO 13849-2",
-   "exigencia": "Validação das funções de segurança, incluindo injeção de falhas.",
-   "especificacao": "Relatório de validação assinado."
+  "ALM-09": {
+   "categoria": "Alimentação e seccionamento",
+   "referencia": "NR-10 10.3.9 d) | nova NR-10 (01/06/2027): 10.4.9 c) | IEC 60204-1 cl. 5.3.5, 13.2.4 e 16.2",
+   "exigencia": "Circuitos não desligados pelo seccionador geral (circuitos de exceção) em laranja e sinalizados",
+   "especificacao": "Circuitos que permaneçam energizados com o seccionador geral aberto (ex.: iluminação, tomada de serviço, alimentação de CLP/UPS) deverão ser identificados com condutores na cor laranja, ter dispositivo de seccionamento próprio e placa de advertência junto ao seccionador geral e no interior do painel (ABNT NBR IEC 60204-1, 5.3.5, 13.2.4 e 16.2)."
   },
-  "L182": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "ISO 13855",
-   "exigencia": "Medição do tempo de parada para confirmar as distâncias de segurança.",
-   "especificacao": "Medição com equipamento de medição de tempo de parada."
+  "PRT-01": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.2; NBR 5410 5.3; IEC 60947-2 / IEC 60898-1",
+   "exigencia": "Proteção contra sobrecorrente com capacidade de interrupção ≥ Icc presumida",
+   "especificacao": "Todos os condutores ativos deverão ser protegidos contra sobrecorrente por disjuntores (IEC 60947-2 na distribuição; IEC 60898-1 em circuitos terminais) ou fusíveis, com capacidade de interrupção igual ou superior à corrente de curto-circuito presumida no ponto de instalação (____ no ponto de conexão), ou coordenação back-up documentada pelo fabricante (NR-12 12.3.7; ABNT NBR IEC 60204-1, 7.2; ABNT NBR 5410, 5.3)."
   },
-  "L183": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "NR-12 12.5.2 b) / 12.5.2.1",
-   "exigencia": "Sistemas de segurança sob responsabilidade de profissional legalmente habilitado.",
-   "especificacao": "Laudo de conformidade NR-12 com ART emitido pelo fornecedor."
+  "PRT-02": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "NR-12 12.3.7 | NBR 5410 5.3.4.1; IEC 60204-1 cl. 7.2 e 12.4 (Tab. 6, Anexo D)",
+   "exigencia": "Coordenação proteção × condutor: Ib ≤ In ≤ Iz e I2 ≤ 1,45 Iz",
+   "especificacao": "O FORNECEDOR deverá entregar memorial de dimensionamento de cada circuito (corrente de projeto Ib, corrente nominal da proteção In, capacidade de condução Iz com método de instalação e fatores de temperatura e agrupamento), atendendo Ib ≤ In ≤ Iz e I2 ≤ 1,45·Iz (ABNT NBR 5410, 5.3.4.1; ABNT NBR IEC 60204-1, 12.4 e Anexo D; NR-12 12.3.7)."
   },
-  "L184": {
-   "categoria": "Ensaios, verificação e aceitação (FAT/SAT)",
-   "referencia": "Critério de aceitação",
-   "exigencia": "A máquina só é aceita com todos os ensaios aprovados e documentação completa.",
-   "especificacao": "Pendências de segurança impedem a assinatura do termo de aceitação."
-  }
+  "PRT-03": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "IEC 60204-1 cl. 7.3",
+   "exigencia": "Proteção de motores contra sobrecarga (motores > 0,5 kW)",
+   "especificacao": "Motores com potência superior a 0,5 kW deverão possuir proteção contra sobrecarga por disjuntor-motor, relé térmico ou função equivalente do inversor/servoacionamento, indicada no diagrama (ABNT NBR IEC 60204-1, 7.3)."
+  },
+  "PRT-04": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "NR-12 12.3.7.2 | IEC 60204-1 cl. 7.8",
+   "exigencia": "Proteção contra falta e inversão de fase quando houver risco",
+   "especificacao": "O FORNECEDOR deverá prever relé de falta e sequência de fase no circuito de entrada sempre que a inversão ou ausência de fase puder gerar risco (sentido de rotação de motores, bombas, ventiladores, posicionadores) (NR-12 12.3.7.2; ABNT NBR IEC 60204-1, 7.8)."
+  },
+  "PRT-05": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "NR-12 12.3.7.1 | NBR 5410 5.4.2 e 6.3.5; NBR 5419-4",
+   "exigencia": "Proteção contra sobretensão (DPS) quando a elevação de tensão puder gerar risco",
+   "especificacao": "O painel principal deverá possuir dispositivo de proteção contra surtos (DPS classe II), coordenado com a proteção da instalação do CLIENTE, conforme ABNT NBR 5410 e ABNT NBR 5419-4 (NR-12 12.3.7.1)."
+  },
+  "PRT-06": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "IEC 60204-1 cl. 15.1; NBR 5410 5.1.3.2.2",
+   "exigencia": "Tomadas de serviço protegidas por DR (IΔn ≤ 30 mA)",
+   "especificacao": "As tomadas de serviço do equipamento deverão ser protegidas por dispositivo diferencial-residual com IΔn ≤ 30 mA (ABNT NBR IEC 60204-1, 15.1; ABNT NBR 5410, 5.1.3.2.2)."
+  },
+  "PRT-07": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "IEC 60204-1 cl. 7.2.4 e 9.1.1",
+   "exigencia": "Alimentação de comando por transformador/fonte isolada, com proteção própria por ramal",
+   "especificacao": "Os circuitos de comando deverão ser alimentados por transformador ou fonte com enrolamentos separados, com proteção contra sobrecorrente em cada ramal (disjuntores ou módulos eletrônicos de proteção) (ABNT NBR IEC 60204-1, 7.2.4 e 9.1.1)."
+  },
+  "PRT-08": {
+   "categoria": "Proteção contra sobrecorrente e sobretensão",
+   "referencia": "IEC 60947-2 Anexo A; boa prática",
+   "exigencia": "Seletividade entre proteção geral e proteções de ramal",
+   "especificacao": "O FORNECEDOR deverá apresentar estudo de seletividade entre o disjuntor geral e os disjuntores de ramal, de modo que uma falha em um circuito não desligue o equipamento inteiro."
+  },
+  "CHQ-01": {
+   "categoria": "Proteção contra choque elétrico",
+   "referencia": "NR-12 12.3.8 c); NR-10 10.2.8 | nova NR-10 (01/06/2027): 10.6 | IEC 60204-1 cl. 6.2.2",
+   "exigencia": "Proteção contra contato direto: invólucros IP2X/IPXXB, sem partes vivas expostas, porta intertravada ou abertura com ferramenta",
+   "especificacao": "Nenhuma parte viva deverá ser acessível sem ferramenta. Invólucros com grau mínimo IP2X/IPXXB (IP4X/IPXXD em superfícies superiores de fácil acesso); portas de painéis com partes vivas intertravadas com o seccionador geral ou abertas somente com chave/ferramenta por pessoa autorizada; bornes que permaneçam energizados com o seccionador aberto protegidos por anteparo isolante e sinalizados (NR-12 12.3.8 c); NR-10 10.2.8; ABNT NBR IEC 60204-1, 6.2.2)."
+  },
+  "CHQ-02": {
+   "categoria": "Proteção contra choque elétrico",
+   "referencia": "IEC 60204-1 cl. 6.2.4 e 18.5",
+   "exigencia": "Tensão residual ≤ 60 V em até 5 s após desligamento, ou advertência com tempo de espera",
+   "especificacao": "Painéis com inversores, servoacionamentos ou bancos de capacitores deverão garantir tensão residual ≤ 60 V em até 5 s após o desligamento ou possuir etiqueta de advertência indicando o tempo de espera necessário antes da abertura (ABNT NBR IEC 60204-1, 6.2.4). O tempo de descarga deverá ser medido no comissionamento (ENS-03)."
+  },
+  "CHQ-03": {
+   "categoria": "Proteção contra choque elétrico",
+   "referencia": "NR-10 10.2.8 | nova NR-10 (01/06/2027): 10.6 | IEC 60204-1 cl. 6.3.3 e 18.2; NBR 5410 5.1.2.2.4",
+   "exigencia": "Proteção contra contato indireto por seccionamento automático (impedância do laço de falta)",
+   "especificacao": "O FORNECEDOR deverá demonstrar, por cálculo e medição, que a impedância do laço de falta garante o seccionamento automático nos tempos exigidos para o esquema ____ (ABNT NBR IEC 60204-1, 6.3.3 e 18.2; ABNT NBR 5410, 5.1.2.2.4)."
+  },
+  "CHQ-04": {
+   "categoria": "Proteção contra choque elétrico",
+   "referencia": "NR-10 10.2.8.2 | nova NR-10 (01/06/2027): 10.6 | IEC 60204-1 cl. 6.4 e 9.4.3.1",
+   "exigencia": "Comando em PELV com 0 V ligado ao PE em ponto único (ou monitoração de isolação)",
+   "especificacao": "Os circuitos de comando em 24 Vcc deverão ser PELV, com o 0 V ligado ao circuito de proteção em um único ponto identificado, de forma que uma falta à terra não provoque partida inesperada nem impeça a parada; alternativamente, sistema isolado com monitoração de isolação (ABNT NBR IEC 60204-1, 6.4 e 9.4.3.1)."
+  },
+  "CHQ-05": {
+   "categoria": "Proteção contra choque elétrico",
+   "referencia": "NR-12 12.4.13 b) | IEC 60204-1 cl. 6.4",
+   "exigencia": "Interface de operação (botões, pedais, IHM, chaves de segurança) em extrabaixa tensão ≤ 25 VCA ou ≤ 60 VCC",
+   "especificacao": "Todos os componentes da interface de operação (botões, seletores, pedais, IHM, chaves e sensores de segurança) deverão operar em extrabaixa tensão — padrão 24 Vcc —, sendo vedado o uso de tensões superiores a 25 VCA ou 60 VCC nesses componentes (NR-12 12.4.13 b))."
+  },
+  "ATR-01": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "NR-12 12.3.2; NR-10 10.2.8.3 | nova NR-10 (01/06/2027): 10.4.4 | IEC 60204-1 cl. 8.2.1; NBR 5410 6.4",
+   "exigencia": "Circuito de proteção (PE) interligando todas as massas, com barramento PE no painel",
+   "especificacao": "Todas as massas do equipamento (carcaças, invólucros, blindagens e partes condutoras que possam ficar sob tensão) deverão ser ligadas ao circuito de proteção por condutor dedicado, convergindo a um barramento PE no painel principal (NR-12 12.3.2; NR-10 10.2.8.3; ABNT NBR IEC 60204-1, 8.2.1)."
+  },
+  "ATR-02": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "IEC 60204-1 cl. 8.2.2 Tab. 1; NBR 5410 6.4.3.1 (Tab. 58)",
+   "exigencia": "Seção mínima do condutor de proteção (S≤16: S; 16<S≤35: 16; S>35: S/2)",
+   "especificacao": "A seção do condutor de proteção deverá atender à Tabela 1 da ABNT NBR IEC 60204-1 (igual à fase até 16 mm²; 16 mm² para fases de 16 a 35 mm²; metade da fase acima de 35 mm²) e à ABNT NBR 5410, 6.4.3.1."
+  },
+  "ATR-03": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "IEC 60204-1 cl. 8.2.6",
+   "exigencia": "Corrente de fuga > 10 mA: PE ≥ 10 mm² Cu, PE duplicado ou monitoração de continuidade",
+   "especificacao": "O FORNECEDOR deverá informar a corrente de fuga total do equipamento (inversores, filtros EMC). Se superior a 10 mA, o condutor de proteção deverá ter seção mínima de 10 mm² Cu, ser duplicado ou ter monitoração de continuidade com seccionamento automático, e o painel deverá ter placa de advertência (ABNT NBR IEC 60204-1, 8.2.6)."
+  },
+  "ATR-04": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "NR-12 12.3.2 | IEC 60204-1 cl. 8.2.1; NBR 5410 6.4.4",
+   "exigencia": "Equipotencialização de estruturas: robô, mesas, posicionadores, cercas e eletrocalhas",
+   "especificacao": "Todas as estruturas metálicas da célula (robô, mesas, posicionadores, cercas, eletrocalhas e bases) deverão ser equipotencializadas e ligadas ao PE, com indicação no diagrama de aterramento (NR-12 12.3.2; ABNT NBR IEC 60204-1, 8.2.1)."
+  },
+  "ATR-05": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "IEC 60204-1 cl. 8.4 e Anexo H",
+   "exigencia": "Terra funcional (EMC) separado do PE e ligado em ponto definido",
+   "especificacao": "Blindagens e referências de sinal deverão ser ligadas a barramento de terra funcional em cobre, interligado ao PE em ponto único definido no diagrama (ABNT NBR IEC 60204-1, 8.4 e Anexo H)."
+  },
+  "ATR-06": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "NR-10 10.3.6 e 10.5.1 d) | nova NR-10 (01/06/2027): 10.4.6 e 10.13.1",
+   "exigencia": "Pontos para aterramento temporário no painel principal",
+   "especificacao": "O painel principal deverá dispor de pontos fixos para instalação de aterramento temporário a jusante do seccionador geral, indicados no diagrama e no painel (NR-10 10.3.6 e 10.5.1 d) / 10.4.6 e 10.13.1 da nova redação)."
+  },
+  "ATR-07": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "NR-10 10.3.5 | nova NR-10 (01/06/2027): 10.4.5",
+   "exigencia": "Seccionamento com recursos fixos de equipotencialização e aterramento, quando viável",
+   "especificacao": "Sempre que técnica e economicamente viável, os dispositivos de seccionamento deverão incorporar recursos fixos de equipotencialização e aterramento do circuito seccionado; a não aplicação deverá ser justificada no memorial descritivo (NR-10 10.3.5 / 10.4.5 da nova redação)."
+  },
+  "ATR-08": {
+   "categoria": "Aterramento e equipotencialização",
+   "referencia": "IEC 60974-9",
+   "exigencia": "Corrente de solda não pode retornar pelo PE, blindagens ou estruturas (cabo de retorno dedicado)",
+   "especificacao": "O circuito de solda deverá possuir cabo de retorno dedicado e dimensionado, conectado junto à peça/dispositivo, com isolação entre o circuito de solda e o PE do robô e do painel, de modo que a corrente de solda não circule por condutores de proteção, blindagens ou estruturas (IEC 60974-9)."
+  },
+  "COR-01": {
+   "categoria": "Cores e identificação de condutores",
+   "referencia": "NR-10 10.3.9 c) | nova NR-10 (01/06/2027): 10.4.9 b) | IEC 60204-1 cl. 13.2.2; NBR 5410 6.1.5.3.2",
+   "exigencia": "Condutor de proteção verde-amarelo",
+   "especificacao": "O condutor de proteção deverá ser identificado exclusivamente pela combinação verde-amarelo em todo o seu comprimento (ABNT NBR IEC 60204-1, 13.2.2; ABNT NBR 5410, 6.1.5.3.2)."
+  },
+  "COR-02": {
+   "categoria": "Cores e identificação de condutores",
+   "referencia": "NR-10 10.3.9 c) | nova NR-10 (01/06/2027): 10.4.9 b) | IEC 60204-1 cl. 13.2.3; NBR 5410 6.1.5.3.1",
+   "exigencia": "Neutro azul-claro",
+   "especificacao": "Quando houver neutro, este deverá ser identificado na cor azul-claro, não podendo essa cor ser usada para outra função se houver risco de confusão (ABNT NBR IEC 60204-1, 13.2.3; ABNT NBR 5410, 6.1.5.3.1)."
+  },
+  "COR-03": {
+   "categoria": "Cores e identificação de condutores",
+   "referencia": "NR-10 10.3.9 c) | nova NR-10 (01/06/2027): 10.4.9 b) | IEC 60204-1 cl. 13.2.4",
+   "exigencia": "Força CA/CC em preto; comando CA em vermelho; comando CC em azul; circuitos de exceção em laranja",
+   "especificacao": "Os condutores deverão seguir a ABNT NBR IEC 60204-1, 13.2.4: preto para circuitos de força CA e CC; vermelho para comando CA; azul (escuro) para comando CC; laranja para circuitos de exceção. O 0 V do comando em 24 Vcc será azul com listra branca. A convenção adotada deverá constar da legenda do diagrama."
+  },
+  "COR-04": {
+   "categoria": "Cores e identificação de condutores",
+   "referencia": "NR-10 10.3.9 c) | nova NR-10 (01/06/2027): 10.4.9 b) | IEC 60204-1 cl. 13.2.1",
+   "exigencia": "Legenda/tabela de cores documentada no diagrama",
+   "especificacao": "O diagrama deverá conter folha de legenda com a convenção de cores e de identificação dos condutores adotada, coerente com a instalação física (ABNT NBR IEC 60204-1, 13.2.1; NR-10 10.3.9 c) / 10.4.9 b))."
+  },
+  "COR-05": {
+   "categoria": "Cores e identificação de condutores",
+   "referencia": "NR-10 10.3.9 c) | nova NR-10 (01/06/2027): 10.4.9 b) | IEC 60204-1 cl. 13.2.1",
+   "exigencia": "Identificação dos condutores nas duas extremidades (anilhas) conforme diagrama",
+   "especificacao": "Cada condutor deverá ser identificado nas duas extremidades com marcador permanente (anilha) com a numeração do diagrama (ABNT NBR IEC 60204-1, 13.2.1; NR-10 10.3.9 c) / 10.4.9 b))."
+  },
+  "CAB-01": {
+   "categoria": "Condutores e dimensionamento",
+   "referencia": "NR-12 12.3.4 a) | IEC 60204-1 cl. 12.2",
+   "exigencia": "Condutores de cobre; flexíveis classe 5 (fixos) e classe 6 em movimento",
+   "especificacao": "Os condutores deverão ser exclusivamente de cobre, flexíveis classe 5 no painel e na máquina e classe 6 (alta flexibilidade) em esteiras porta-cabos e no robô (ABNT NBR IEC 60204-1, 12.2; NR-12 12.3.4 a))."
+  },
+  "CAB-02": {
+   "categoria": "Condutores e dimensionamento",
+   "referencia": "IEC 60204-1 cl. 12.4 Tab. 5; NBR 5410 6.2.6",
+   "exigencia": "Seções mínimas por tipo de circuito",
+   "especificacao": "As seções mínimas deverão atender à Tabela 5 da ABNT NBR IEC 60204-1 e aos critérios do CLIENTE: força ≥ 1,5 mm² fora do painel; comando ≥ 0,75 mm² fora e ≥ 0,5 mm² dentro do painel. Seções em AWG deverão ser convertidas para mm² no diagrama."
+  },
+  "CAB-03": {
+   "categoria": "Condutores e dimensionamento",
+   "referencia": "IEC 60204-1 cl. 12.5; NBR 5410 6.2.7",
+   "exigencia": "Queda de tensão ≤ 5% (máquina) e ≤ 4% em circuitos terminais da instalação",
+   "especificacao": "O memorial de cálculo deverá demonstrar queda de tensão ≤ 5% entre o ponto de alimentação e a carga (ABNT NBR IEC 60204-1, 12.5) e ≤ 4% nos circuitos terminais sob responsabilidade da instalação (ABNT NBR 5410, 6.2.7)."
+  },
+  "CAB-04": {
+   "categoria": "Condutores e dimensionamento",
+   "referencia": "NR-12 12.3.4 b) e c) | IEC 60204-1 cl. 12.6",
+   "exigencia": "Cabos para esteira porta-cabos e torção (robô) certificados",
+   "especificacao": "Cabos sujeitos a movimento deverão ser certificados pelo fabricante para esteira porta-cabos e/ou torção, respeitando raio mínimo de curvatura e esforço de tração (ABNT NBR IEC 60204-1, 12.6; NR-12 12.3.4)."
+  },
+  "CAB-05": {
+   "categoria": "Condutores e dimensionamento",
+   "referencia": "NR-12 12.3.4 a) a f) | IEC 60332-1; IEC 60204-1 cl. 12.1",
+   "exigencia": "Cabos não propagantes de chama, resistentes a óleo/abrasão/calor e afastados de partes móveis",
+   "especificacao": "Os condutores deverão ser não propagantes de chama (IEC 60332-1), resistentes a óleo, abrasão e calor, protegidos contra respingos de solda próximo à tocha e instalados afastados de partes móveis e cantos vivos (NR-12 12.3.4)."
+  },
+  "CAB-06": {
+   "categoria": "Condutores e dimensionamento",
+   "referencia": "IEC 60974-1; IEC 60974-9",
+   "exigencia": "Cabos de solda e de retorno dimensionados para corrente e fator de trabalho",
+   "especificacao": "O FORNECEDOR deverá especificar no memorial a seção dos cabos de solda e de retorno, compatível com a corrente e o fator de trabalho da fonte (IEC 60974-1)."
+  },
+  "ENC-01": {
+   "categoria": "Encaminhamento, separação e identificação",
+   "referencia": "IEC 60204-1 cl. 13.1.1; IEC 60947-7-1",
+   "exigencia": "Conexões seguras: bornes IEC 60947-7-1, ponteiras em cabos flexíveis, 1 condutor por borne",
+   "especificacao": "As conexões deverão ser seguras contra afrouxamento, com bornes conforme IEC 60947-7-1, ponteiras (terminais tubulares) em cabos flexíveis e um condutor por borne, salvo quando o borne for projetado para mais (ABNT NBR IEC 60204-1, 13.1.1)."
+  },
+  "ENC-02": {
+   "categoria": "Encaminhamento, separação e identificação",
+   "referencia": "NR-10 10.3.3.1 | nova NR-10 (01/06/2027): 10.4.3.1 | IEC 60204-1 cl. 13.1.3 e Anexo H",
+   "exigencia": "Circuitos de finalidades diferentes (força, comando, sinal, redes) identificados e separados",
+   "especificacao": "Circuitos com finalidades diferentes (força, comando, sinalização, comunicação/redes industriais) deverão ser identificados e instalados separadamente — eletrocalhas ou septos distintos —, salvo quando a tecnologia permitir compartilhamento, com isolação para a maior tensão presente (NR-10 10.3.3.1 / 10.4.3.1 da nova redação; ABNT NBR IEC 60204-1, 13.1.3)."
+  },
+  "ENC-03": {
+   "categoria": "Encaminhamento, separação e identificação",
+   "referencia": "IEC 60204-1 Anexo H",
+   "exigencia": "Cabos de motor de inversores/servos blindados com aterramento 360°",
+   "especificacao": "Cabos de motor de inversores e servoacionamentos deverão ser blindados, com blindagem aterrada em 360° nas duas extremidades, e fisicamente separados de cabos de sinal e de redes (ABNT NBR IEC 60204-1, Anexo H)."
+  },
+  "ENC-04": {
+   "categoria": "Encaminhamento, separação e identificação",
+   "referencia": "IEC 60204-1 cl. 13.4 e 13.5",
+   "exigencia": "Eletrocalhas fechadas, aterradas, ocupação ≤ 40% e reserva para ampliação",
+   "especificacao": "Cabos externos aos invólucros deverão ser instalados em eletrocalhas metálicas com tampa, aterradas e sem arestas vivas, com ocupação ≤ 40% e reserva de 20% para ampliações (ABNT NBR IEC 60204-1, 13.4 e 13.5; critério do CLIENTE)."
+  },
+  "ENC-05": {
+   "categoria": "Encaminhamento, separação e identificação",
+   "referencia": "NR-12 12.3.5 d); NR-10 10.3.9 c) | nova NR-10 (01/06/2027): 10.4.9 b) | IEC 81346-1/-2; IEC 60445",
+   "exigencia": "Tags de componentes (IEC 81346) coerentes entre diagrama, painel e plaquetas",
+   "especificacao": "Todos os componentes deverão ser designados conforme IEC 81346 (ex.: =A1+CP1-Q1), com as mesmas designações no diagrama, nas plaquetas do painel e na lista de materiais, garantindo proteção e identificação dos circuitos (NR-12 12.3.5 d); NR-10 10.3.9 c) / 10.4.9 b))."
+  },
+  "PNL-01": {
+   "categoria": "Painéis e invólucros",
+   "referencia": "NR-12 12.3.5 e) | IEC 60204-1 cl. 11.3 (mín. IP22); IEC 60529",
+   "exigencia": "Grau de proteção do invólucro adequado ao ambiente",
+   "especificacao": "Os invólucros deverão ter grau de proteção mínimo IP54 (IEC 60529) e IP65 para caixas de campo próximas ao processo de solda, indicados no diagrama e na lista de materiais (NR-12 12.3.5 e); critério do CLIENTE acima do mínimo IP22 da ABNT NBR IEC 60204-1, 11.3)."
+  },
+  "PNL-02": {
+   "categoria": "Painéis e invólucros",
+   "referencia": "NR-12 12.3.5 a) e b); NR-10 10.10.1 | nova NR-10 (01/06/2027): 10.7.7 e 10.7.7.1 | IEC 60204-1 cl. 16.2.1 (ISO 7010 W012)",
+   "exigencia": "Painel com porta mantida fechada, fechadura com chave, advertência de choque e acesso restrito",
+   "especificacao": "Cada porta de painel deverá ter placa de perigo de choque elétrico (ISO 7010 W012), indicação de tensão e de acesso restrito a pessoas autorizadas, fechadura com chave e ser mantida fechada fora das intervenções (NR-12 12.3.5 a) e b); NR-10 10.10.1 / 10.7.7 e 10.7.7.1 da nova redação, que inclui advertência de arco elétrico)."
+  },
+  "PNL-03": {
+   "categoria": "Painéis e invólucros",
+   "referencia": "IEC 60204-1 cl. 11.2.1",
+   "exigencia": "Componentes de comando entre 0,4 m e 2,0 m do piso; bornes ≥ 0,2 m",
+   "especificacao": "Os equipamentos de comando deverão ser montados entre 0,4 m e 2,0 m do nível de serviço e os bornes a pelo menos 0,2 m, com layout aprovado pelo CLIENTE antes da montagem (ABNT NBR IEC 60204-1, 11.2.1)."
+  },
+  "PNL-04": {
+   "categoria": "Painéis e invólucros",
+   "referencia": "IEC 61439-1 e -2",
+   "exigencia": "Conjunto de manobra verificado (elevação de temperatura, curto-circuito, isolamento)",
+   "especificacao": "Os painéis deverão ser conjuntos verificados conforme ABNT NBR IEC 61439-1 e -2, com relatório de verificação de projeto e de rotina (elevação de temperatura, suportabilidade a curto-circuito e distâncias de isolamento)."
+  },
+  "PNL-05": {
+   "categoria": "Painéis e invólucros",
+   "referencia": "IEC 60204-1 cl. 4.4.3; IEC TR 60890",
+   "exigencia": "Gestão térmica do painel e reserva de espaço",
+   "especificacao": "O FORNECEDOR deverá apresentar cálculo térmico do painel (IEC TR 60890) com ventilação ou climatização adequada à temperatura ambiente 5 a 40 °C, filtros acessíveis e reserva mínima de 20% de espaço livre em trilhos."
+  },
+  "PNL-06": {
+   "categoria": "Painéis e invólucros",
+   "referencia": "NR-12 12.3.5 c); NR-10 10.4.4.1 | IEC 60204-1 cl. 11.4 e 11.5",
+   "exigencia": "Arranjo interno: uso exclusivo, sem objetos estranhos, porta-documentos, iluminação e tomada de serviço",
+   "especificacao": "Os invólucros deverão ser de uso exclusivo do equipamento elétrico, sem itens alheios, com porta-documentos contendo o diagrama atualizado, iluminação interna e tomada de serviço protegida por DR (NR-12 12.3.5 c); NR-10 10.4.4.1; ABNT NBR IEC 60204-1, 11.4)."
+  },
+  "PNL-07": {
+   "categoria": "Painéis e invólucros",
+   "referencia": "nova NR-10 (01/06/2027): 10.4.12 e 10.7.7.1 | IEEE 1584; NFPA 70E (referência)",
+   "exigencia": "Estudo de energia incidente (arco elétrico) e etiqueta de advertência",
+   "especificacao": "Para equipamentos comissionados a partir de 01/06/2027, o FORNECEDOR deverá apresentar estudo de energia incidente do painel principal e etiqueta de advertência de arco elétrico com energia incidente e distância segura (NR-10 nova redação, 10.4.12 e 10.7.7.1)."
+  },
+  "CMD-01": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.4.1 | IEC 60204-1 cl. 10.1",
+   "exigencia": "Comandos fora das zonas de perigo, acionáveis por outra pessoa em emergência e protegidos contra acionamento involuntário",
+   "especificacao": "Os dispositivos de partida, acionamento e parada deverão ser instalados fora das zonas de perigo, acionáveis por outra pessoa em situação de emergência, protegidos contra acionamento involuntário e de difícil burla, em posições definidas em layout aprovado pelo CLIENTE (NR-12 12.4.1)."
+  },
+  "CMD-02": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.4.2 e 12.5.5 | IEC 60204-1 cl. 7.5",
+   "exigencia": "Partida somente por comando intencional após energização ou retorno de energia",
+   "especificacao": "O equipamento não poderá partir automaticamente ao ser energizado nem no retorno da energia após falta; a retomada exigirá rearme manual e novo comando de partida (NR-12 12.4.2 e 12.5.5; ABNT NBR IEC 60204-1, 7.5). Deverá ser realizado teste de queda de energia no FAT/SAT."
+  },
+  "CMD-03": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.4.1 | IEC 60204-1 cl. 10.2.1 e 10.7.3; ISO 13850",
+   "exigencia": "Cores de botões: emergência vermelho/fundo amarelo; PARTIR nunca vermelho; rearme azul; parar preto",
+   "especificacao": "Os botões deverão seguir a ABNT NBR IEC 60204-1, 10.2.1: PARTIR/LIGAR em branco (preferencial), verde, cinza ou preto, nunca vermelho, faceados ou com colar contra acionamento acidental; PARAR em preto (preferencial); REARME em azul; emergência em vermelho sobre fundo amarelo (10.7.3; ISO 13850). Botões de ação alternada não podem ser vermelho, amarelo ou verde."
+  },
+  "CMD-04": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.12.1 | IEC 60204-1 cl. 10.3.2",
+   "exigencia": "Sinaleiros e torre luminosa com cores normalizadas e alarme sonoro de pré-partida",
+   "especificacao": "Cada célula deverá possuir torre luminosa com: vermelho – emergência; amarelo – condição anormal; azul – ação obrigatória do operador; verde – operação normal; branco – máquina energizada/neutro (ABNT NBR IEC 60204-1, 10.3.2), e sinal sonoro de pré-partida para ciclo automático e movimento de mesa giratória (NR-12 12.12.1)."
+  },
+  "CMD-05": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.4.8 | IEC 60204-1 cl. 9.2.3",
+   "exigencia": "Seletor de modos com bloqueio, um modo por posição, prioridade e seleção visível",
+   "especificacao": "O seletor de modos de operação deverá ser bloqueável em cada posição (chave ou senha/RFID com nível de acesso), corresponder a um único modo por posição, ter prioridade sobre os demais comandos (exceto emergência) e indicar o modo selecionado na IHM e em sinaleiro (NR-12 12.4.8)."
+  },
+  "CMD-06": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.4.9 | IEC 60204-1 cl. 9.2.3",
+   "exigencia": "Bloqueio dos acionamentos contra uso não autorizado",
+   "especificacao": "O equipamento deverá possuir sistema de bloqueio dos acionamentos contra uso por pessoas não autorizadas (login por usuário na IHM e/ou chave de habilitação) (NR-12 12.4.9)."
+  },
+  "CMD-07": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.11.3.1 | IEC 60204-1 cl. 9.2.3 e 10.9",
+   "exigencia": "Modo de manutenção/ajuste: inibe automático, ação continuada, velocidade reduzida, dispositivo de habilitação de 3 posições",
+   "especificacao": "O modo de manutenção/ajuste deverá inibir o modo automático, permitir movimentos apenas por ação continuada com velocidade reduzida (robô ≤ 250 mm/s no TCP) ou movimento limitado, com dispositivo de habilitação de 3 posições, e ter prioridade sobre os demais comandos, exceto a emergência (NR-12 12.11.3.1; ABNT NBR IEC 60204-1, 10.9)."
+  },
+  "CMD-08": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.4.3 a 12.4.7 | ISO 13851 (tipo IIIC); NBR 14152",
+   "exigencia": "Comando bimanual síncrono e monitorado (quando aplicável)",
+   "especificacao": "Comandos bimanuais deverão ser do tipo IIIC (ISO 13851), com atuação síncrona (≤ 0,5 s), monitorados por relé/CLP de segurança e instalados à distância segura calculada conforme ISO 13855 (NR-12 12.4.3 a 12.4.7)."
+  },
+  "CMD-09": {
+   "categoria": "Comandos, modos de operação e sinalização luminosa",
+   "referencia": "NR-12 12.4.12 | IEC 60204-1 cl. 9.2.7",
+   "exigencia": "Comandos sem fio com supervisão de comunicação e emergência certificada",
+   "especificacao": "Comandos por radiofrequência deverão ter proteção contra interferências, supervisão de comunicação com parada segura na perda do sinal e função de emergência certificada (NR-12 12.4.12; ABNT NBR IEC 60204-1, 9.2.7)."
+  },
+  "EMG-01": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.6.1 | IEC 60204-1 cl. 10.7; ISO 13850",
+   "exigencia": "Existência de dispositivos de parada de emergência (não usados como partida)",
+   "especificacao": "O equipamento deverá possuir dispositivos de parada de emergência em todos os painéis de operação, IHM, teach pendant, acessos da célula e estações de carga, não podendo ser utilizados como dispositivos de partida (NR-12 12.6.1; ISO 13850)."
+  },
+  "EMG-02": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.6.2 | ISO 13850",
+   "exigencia": "Quantidade e localização das emergências (acesso fácil, visível, inclusive interna à zona protegida)",
+   "especificacao": "As emergências deverão estar em locais de fácil acesso e visualização, desobstruídos, com distância máxima de caminhada de 10 m de qualquer ponto de operação, incluindo botão interno à zona protegida quando for possível a permanência de pessoas (NR-12 12.6.2)."
+  },
+  "EMG-03": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.6.3 | IEC 60204-1 cl. 9.4; ISO 13849-1",
+   "exigencia": "Circuito de emergência por relé ou CLP de segurança, independente do CLP padrão e prioritário",
+   "especificacao": "O circuito de parada de emergência deverá ser realizado por relé de segurança ou CLP de segurança certificado, independente do CLP padrão, prevalecendo sobre todos os comandos e disponível em todos os modos de operação (NR-12 12.6.3; ABNT NBR ISO 13849-1)."
+  },
+  "EMG-04": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.6.3 | IEC 60947-5-1 Anexo K; IEC 60947-5-5",
+   "exigencia": "Acionadores com contatos de abertura direta (positiva)",
+   "especificacao": "Os botões de emergência deverão ter contatos de abertura direta conforme IEC 60947-5-1 Anexo K / IEC 60947-5-5, com retenção do acionador e desacionamento apenas por ação manual intencional (giro ou puxar) (NR-12 12.6.3 e 12.6.5)."
+  },
+  "EMG-05": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.6.3 | IEC 60204-1 cl. 9.2.2 e 9.2.3.4.2",
+   "exigencia": "Categoria de parada (0 ou 1) declarada para cada função de parada",
+   "especificacao": "O FORNECEDOR deverá declarar no diagrama e no manual a categoria de parada (0, 1 ou 2, conforme ABNT NBR IEC 60204-1, 9.2.2) de cada função de parada; a emergência será categoria 0 ou 1 conforme apreciação de riscos."
+  },
+  "EMG-06": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.1.11 | ISO 13849-1 (Cat. 3/4)",
+   "exigencia": "Redundância e monitoração: dois canais, contatores em série monitorados ou STO de canal duplo",
+   "especificacao": "As funções de parada de segurança deverão ter arquitetura redundante e monitorada compatível com o PLr (dois contatores em série com monitoração de contatos espelho ou STO de canal duplo certificado), conforme ABNT NBR ISO 13849-1 (NR-12 12.1.11)."
+  },
+  "EMG-07": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.6.5 e 12.6.8 | IEC 60204-1 cl. 9.2.3.4.2",
+   "exigencia": "Rearme manual após correção do evento; rearme não reinicia o ciclo",
+   "especificacao": "A parada de emergência deverá exigir rearme manual, realizado somente após a correção do evento; o rearme não poderá reiniciar o ciclo, exigindo novo comando de partida (sequência: destravar emergência → rearme → partida) (NR-12 12.6.5 e 12.6.8; ABNT NBR IEC 60204-1, 9.2.3.4.2)."
+  },
+  "EMG-08": {
+   "categoria": "Parada de emergência",
+   "referencia": "NR-12 12.6.4 | ISO 13850",
+   "exigencia": "Emergência não pode gerar risco adicional (ex.: grampos não abrem nem soltam peças)",
+   "especificacao": "O acionamento da emergência não poderá prejudicar outros sistemas de segurança nem gerar risco adicional; grampos e atuadores pneumáticos deverão manter a posição (válvulas de centro fechado/retenção) quando a abertura puder soltar peças (NR-12 12.6.4)."
+  },
+  "SEG-01": {
+   "categoria": "Sistemas de comando de segurança (PL/SIL)",
+   "referencia": "NR-12 12.1.11 e 12.5.2 b) | ISO 13849-1; IEC 62061",
+   "exigencia": "Funções de segurança com PLr/SIL definido e indicado no diagrama",
+   "especificacao": "As funções de segurança deverão ser projetadas conforme ABNT NBR ISO 13849-1 (ou IEC 62061), com PLr definido na apreciação de riscos (mínimo PL d em células robotizadas) e indicado no diagrama de segurança (NR-12 12.1.11 e 12.5.2 b))."
+  },
+  "SEG-02": {
+   "categoria": "Sistemas de comando de segurança (PL/SIL)",
+   "referencia": "NR-12 12.5.5 | ISO 13849-1",
+   "exigencia": "Estado seguro mantido em flutuação, corte e restabelecimento de energia",
+   "especificacao": "Os componentes relacionados à segurança deverão manter o estado seguro em caso de flutuação, interrupção e restabelecimento da energia, comprovado por ensaio no FAT/SAT (NR-12 12.5.5)."
+  },
+  "SEG-03": {
+   "categoria": "Sistemas de comando de segurança (PL/SIL)",
+   "referencia": "NR-12 12.5.17 e 12.5.2 b)",
+   "exigencia": "Diagrama dos sistemas de segurança em português, sob responsabilidade de profissional habilitado",
+   "especificacao": "O FORNECEDOR deverá entregar diagramas e especificações dos sistemas de segurança em português, sob responsabilidade técnica de profissional legalmente habilitado com ART (NR-12 12.5.2 b) e 12.5.17)."
+  },
+  "SEG-04": {
+   "categoria": "Sistemas de comando de segurança (PL/SIL)",
+   "referencia": "NR-12 12.1.11 | IEC 61800-5-2; ISO 13849-1",
+   "exigencia": "Inversores e servos usados em funções de segurança com STO certificado (PL/SIL informado)",
+   "especificacao": "Inversores e servoacionamentos que participem de funções de segurança deverão possuir STO certificado (IEC 61800-5-2), com PL/SIL informados pelo fabricante e cabeamento de canal duplo (NR-12 12.1.11)."
+  },
+  "SEG-05": {
+   "categoria": "Sistemas de comando de segurança (PL/SIL)",
+   "referencia": "NR-12 12.1.9 e 12.1.11 | ISO 12100; ISO 13849-2",
+   "exigencia": "Apreciação de riscos e validação das funções de segurança",
+   "especificacao": "O FORNECEDOR deverá entregar, antes do FAT, relatório de apreciação de riscos (ABNT NBR ISO 12100), cálculo de PL de cada função (ex.: relatório SISTEMA) e plano e relatório de validação com injeção de falhas (ABNT NBR ISO 13849-2) (NR-12 12.1.9 e 12.1.11)."
+  },
+  "PRO-01": {
+   "categoria": "Proteções e intertravamentos",
+   "referencia": "NR-12 12.5.1, 12.5.6 e 12.5.7 | ISO 14119; ISO 14120",
+   "exigencia": "Proteções móveis com intertravamento; parada ao abrir; fechamento não reinicia",
+   "especificacao": "As zonas de perigo deverão ter proteções fixas (removíveis só com ferramenta) e proteções móveis de acesso associadas a dispositivos de intertravamento conforme ISO 14119, que parem os movimentos perigosos ao abrir; o fechamento da proteção não poderá reiniciar o equipamento, exigindo rearme e novo comando de partida (NR-12 12.5.1, 12.5.6 e 12.5.7)."
+  },
+  "PRO-02": {
+   "categoria": "Proteções e intertravamentos",
+   "referencia": "NR-12 12.5.6 b) e 12.5.8 | ISO 14119",
+   "exigencia": "Intertravamento com bloqueio (guard locking) onde o risco persiste após a parada (inércia)",
+   "especificacao": "Portas de acesso a zonas com movimentos de inércia (robô, mesa giratória, posicionadores) deverão ter intertravamento com bloqueio (guard locking), liberado apenas após confirmação de parada segura (NR-12 12.5.6 b) e 12.5.8; ISO 14119)."
+  },
+  "PRO-03": {
+   "categoria": "Proteções e intertravamentos",
+   "referencia": "NR-12 12.5.6.1 | ISO/TR 24119",
+   "exigencia": "Ligação em série de intertravamentos avaliada quanto a mascaramento de falhas",
+   "especificacao": "Intertravamentos ligados em série deverão ter diagnóstico individual (OSSD/RFID) ou análise de mascaramento de falhas conforme ISO/TR 24119 compatível com o PLr (NR-12 12.5.6.1)."
+  },
+  "PRO-04": {
+   "categoria": "Proteções e intertravamentos",
+   "referencia": "NR-12 12.5.11 | ISO 14119",
+   "exigencia": "Dispositivos de intertravamento com codificação adequada (ISO 14119)",
+   "especificacao": "As chaves de intertravamento deverão ter nível de codificação conforme ISO 14119 (preferência RFID de alta codificação), de difícil burla (NR-12 12.5.11)."
+  },
+  "PRO-05": {
+   "categoria": "Proteções e intertravamentos",
+   "referencia": "NR-12 12.5.1 | ISO 13857; ISO 14120",
+   "exigencia": "Cercamento com alturas e distâncias de segurança (ISO 13857)",
+   "especificacao": "O cercamento perimetral deverá respeitar alturas e aberturas da ISO 13857 em função da distância à zona de perigo (ex.: cerca ≥ 1,8 m), com painéis fixados por parafusos imperdíveis (NR-12 12.5.1; ISO 14120)."
+  },
+  "PRO-06": {
+   "categoria": "Proteções e intertravamentos",
+   "referencia": "NR-12 12.5.13.3 | ISO 14119",
+   "exigencia": "Liberação de fuga pelo lado interno e emergência interna à célula",
+   "especificacao": "Portas com bloqueio deverão possuir liberação de fuga (escape release) acionável pelo lado interno, e a zona protegida deverá ter botão de emergência interno (NR-12 12.5.13.3)."
+  },
+  "ESP-01": {
+   "categoria": "Dispositivos optoeletrônicos (ESPE)",
+   "referencia": "NR-12 12.5.1 | IEC 61496-1/-2/-3; IEC 62046",
+   "exigencia": "ESPE tipo 4 (cortinas) / tipo 3 (scanners)",
+   "especificacao": "Cortinas de luz deverão ser tipo 4 e scanners de área tipo 3 (IEC 61496), aplicados conforme IEC 62046; muting somente com análise de riscos e sinalização luminosa (NR-12 12.5.1)."
+  },
+  "ESP-02": {
+   "categoria": "Dispositivos optoeletrônicos (ESPE)",
+   "referencia": "NR-12 Anexo I | ISO 13855",
+   "exigencia": "Distância mínima S = K·T + C calculada com tempo de parada medido",
+   "especificacao": "O FORNECEDOR deverá entregar memorial de cálculo da distância mínima de cada ESPE conforme ISO 13855: S = K·T + C, com K = 2000 mm/s (S ≤ 500 mm) ou 1600 mm/s (S > 500 mm) e, para detecção vertical, C = 8·(d − 14) mm para d ≤ 40 mm ou 850 mm para d > 40 mm, usando o tempo de parada medido no comissionamento (NR-12 Anexo I)."
+  },
+  "ESP-03": {
+   "categoria": "Dispositivos optoeletrônicos (ESPE)",
+   "referencia": "NR-12 12.5.3 | ISO 13855; IEC 62046",
+   "exigencia": "Rearme manual fora da zona, com visão completa; sem zona morta",
+   "especificacao": "ESPE de acesso de corpo inteiro deverão exigir rearme manual, com botão posicionado fora da zona protegida e com visão completa dela; onde houver espaço para uma pessoa entre o feixe e o perigo, deverá ser instalada detecção de presença (scanner ou cortina adicional) (NR-12 12.5.3)."
+  },
+  "ROB-01": {
+   "categoria": "Robôs e integração da célula",
+   "referencia": "NR-12 12.1.12 | ISO 10218-1/-2; ISO/TS 15066; ISO 11161",
+   "exigencia": "Robô conforme ISO 10218-1 e célula integrada conforme ISO 10218-2",
+   "especificacao": "O FORNECEDOR deverá entregar declaração de conformidade do robô (ABNT ISO 10218-1) e da célula integrada (ABNT ISO 10218-2), e, se colaborativa, medições de força/pressão conforme ISO/TS 15066 (NR-12 12.1.12)."
+  },
+  "ROB-02": {
+   "categoria": "Robôs e integração da célula",
+   "referencia": "NR-12 12.1.12 | ISO 10218-1/-2",
+   "exigencia": "Sinais de segurança do robô integrados à célula (emergência externa, parada de proteção, zonas seguras)",
+   "especificacao": "A interface de segurança entre robô e célula (emergência externa, parada de proteção, habilitação e zonas seguras configuradas por software de segurança do robô) deverá constar do diagrama e ser validada no comissionamento (ABNT ISO 10218-2)."
+  },
+  "ROB-03": {
+   "categoria": "Robôs e integração da célula",
+   "referencia": "NR-12 12.11.3.1 | ISO 10218-1",
+   "exigencia": "Programação somente em T1 (≤ 250 mm/s) com teach pendant com habilitação e emergência",
+   "especificacao": "A programação do robô deverá ocorrer somente em modo T1 (velocidade reduzida ≤ 250 mm/s no TCP), com teach pendant dotado de dispositivo de habilitação de 3 posições e botão de emergência (ABNT ISO 10218-1)."
+  },
+  "SLD-01": {
+   "categoria": "Processo de solda",
+   "referencia": "NR-12 12.3.1 | IEC 60974-1; IEC 60974-10",
+   "exigencia": "Fontes de solda a arco certificadas IEC 60974-1 (marcação S, tensão em vazio limitada)",
+   "especificacao": "As fontes de solda a arco deverão ser certificadas conforme IEC 60974-1, com marcação “S”, grau de proteção mínimo IP23 e declaração EMC conforme IEC 60974-10 (classe A)."
+  },
+  "SLD-02": {
+   "categoria": "Processo de solda",
+   "referencia": "NR-12 12.3.1 | IEC 62135-1",
+   "exigencia": "Solda por resistência conforme IEC 62135-1",
+   "especificacao": "Equipamentos de solda por resistência (pinças e estações de solda a ponto) deverão atender à IEC 62135-1 quanto a transformadores, circuito secundário e pinças."
+  },
+  "SLD-03": {
+   "categoria": "Processo de solda",
+   "referencia": "NR-12 12.10; NR-9; NR-15; NR-23 | ISO 21904-1; ISO 25980",
+   "exigencia": "Riscos adicionais: captação de fumos, radiação do arco, incêndio, superfícies quentes, gases",
+   "especificacao": "O FORNECEDOR deverá prever captação de fumos na tocha ou coifa com exaustão (vazão e eficiência declaradas), visores e cortinas com filtro para radiação do arco (ISO 25980), áreas sem materiais combustíveis, suporte com corrente para cilindros de gás e sinalização de superfície quente; os níveis de emissão deverão constar do manual (NR-12 12.10 e 12.13.4)."
+  },
+  "PNE-01": {
+   "categoria": "Pneumática e energia residual",
+   "referencia": "NR-12 12.7.5 e 12.11.3 a) | ISO 4414; ISO 14118",
+   "exigencia": "Válvula de bloqueio com escape, bloqueável, e partida suave (soft-start)",
+   "especificacao": "A alimentação pneumática deverá ter válvula de bloqueio com escape, bloqueável por cadeado, que despressurize o sistema ao isolar a energia, e válvula de partida suave (NR-12 12.7.5 e 12.11.3 a); ISO 4414)."
+  },
+  "PNE-02": {
+   "categoria": "Pneumática e energia residual",
+   "referencia": "NR-12 12.7.4 | ISO 4414",
+   "exigencia": "Pressostato de mínima e retenção nos atuadores que não podem abrir na perda de pressão",
+   "especificacao": "O sistema pneumático deverá possuir regulador com manômetro, pressostato de mínima monitorado pelo comando e válvulas de retenção nos grampos que não possam abrir na perda de pressão (NR-12 12.7.4)."
+  },
+  "PNE-03": {
+   "categoria": "Pneumática e energia residual",
+   "referencia": "NR-12 12.7.1 a 12.7.3, 12.7.8 e 12.11.3 d) e e) | ISO 1219; ISO 4414",
+   "exigencia": "Diagrama pneumático ISO 1219, mangueiras protegidas e marcadas, forças de contato seguras, travas mecânicas",
+   "especificacao": "O FORNECEDOR deverá entregar diagrama pneumático conforme ISO 1219; mangueiras com pressão máxima marcada e protegidas contra respingos de solda; grampos acessíveis ao operador com força ≤ 150 N, pressão de contato ≤ 50 N/cm² e energia ≤ 10 J ou proteção; e travas mecânicas para manutenção de partes sustentadas por pneumática (NR-12 12.7 e 12.11.3 d) e e))."
+  },
+  "SIN-01": {
+   "categoria": "Sinalização e marcações",
+   "referencia": "IEC 60204-1 cl. 16.4",
+   "exigencia": "Placa do equipamento elétrico (tensão, fases, frequência, corrente de plena carga, SCCR, nº do diagrama)",
+   "especificacao": "O painel principal deverá possuir placa com fornecedor, tensão, número de fases, frequência, corrente de plena carga, SCCR e número do diagrama (ABNT NBR IEC 60204-1, 16.4)."
+  },
+  "SIN-02": {
+   "categoria": "Sinalização e marcações",
+   "referencia": "NR-12 12.12.7",
+   "exigencia": "Placa de identificação da máquina (razão social, CNPJ, modelo, série, ano, registro CREA, peso)",
+   "especificacao": "Cada máquina/estação deverá possuir placa indelével com razão social, CNPJ e endereço do fabricante ou importador; tipo, modelo e capacidade; número de série e ano de fabricação; número de registro no CREA; e peso (NR-12 12.12.7)."
+  },
+  "SIN-03": {
+   "categoria": "Sinalização e marcações",
+   "referencia": "NR-12 12.12.1 e 12.12.4 | ISO 7010; ISO 3864; NBR 7195; NR-26",
+   "exigencia": "Sinalização de segurança em português (ISO 7010 / ISO 3864 / NBR 7195; NR-26)",
+   "especificacao": "A sinalização de segurança deverá usar pictogramas ISO 7010 e cores ISO 3864/NBR 7195, com inscrições em português que indiquem o risco e a parte da máquina (não apenas a palavra “perigo”), incluindo radiação do arco, robô em movimento e partida automática (NR-12 12.12.1 e 12.12.4; NR-26)."
+  },
+  "LOT-01": {
+   "categoria": "Manutenção e bloqueio (LOTO)",
+   "referencia": "NR-12 12.11.3; NR-10 10.5.1 | nova NR-10 (01/06/2027): 10.13.1 | ISO 14118",
+   "exigencia": "Tabela de fontes de energia e pontos de isolamento por estação (base para LOTO)",
+   "especificacao": "O FORNECEDOR deverá entregar tabela de fontes de energia (elétrica, pneumática, gravitacional, térmica) por estação, com ponto de isolamento, meio de bloqueio e verificação de energia zero, e procedimento LOTO específico (NR-12 12.11.3; NR-10 10.5.1 / 10.13.1 da nova redação; ISO 14118)."
+  },
+  "LOT-02": {
+   "categoria": "Manutenção e bloqueio (LOTO)",
+   "referencia": "NR-10 10.5.1 c) | nova NR-10 (01/06/2027): 10.13.1",
+   "exigencia": "Pontos de teste de ausência de tensão no painel principal",
+   "especificacao": "O painel principal deverá dispor de pontos de teste para constatação de ausência de tensão a jusante do seccionador geral (NR-10 10.5.1 c) / 10.13.1 da nova redação)."
+  },
+  "LOT-03": {
+   "categoria": "Manutenção e bloqueio (LOTO)",
+   "referencia": "NR-12 12.11.1, 12.11.2 e 12.16; NR-10 10.8",
+   "exigencia": "Plano de manutenção, lista de peças de segurança e qualificação dos técnicos (NR-10/NR-12)",
+   "especificacao": "O FORNECEDOR deverá entregar plano de manutenção preventiva incluindo os itens de segurança, lista de peças sobressalentes de segurança com especificação, e apresentar certificados NR-10 e NR-12 dos técnicos que atuarão na instalação e comissionamento (NR-12 12.11 e 12.16; NR-10 10.8)."
+  },
+  "EMC-01": {
+   "categoria": "EMC e condições ambientais",
+   "referencia": "IEC 60204-1 cl. 4.4.2; IEC 61000-6-2/-6-4; IEC 60974-10",
+   "exigencia": "Compatibilidade eletromagnética em ambiente industrial",
+   "especificacao": "O equipamento deverá atender à IEC 61000-6-2 (imunidade) e IEC 61000-6-4 (emissão); o FORNECEDOR deverá avaliar a interferência do arco de solda em redes e sensores (IEC 60974-10) (ABNT NBR IEC 60204-1, 4.4.2)."
+  },
+  "EMC-02": {
+   "categoria": "EMC e condições ambientais",
+   "referencia": "NR-10 10.3.9 e) | nova NR-10 (01/06/2027): 10.4.9 d) | IEC 60204-1 cl. 4.4.3 a 4.4.8",
+   "exigencia": "Condições ambientais de projeto declaradas (temperatura, umidade, altitude, contaminantes)",
+   "especificacao": "O diagrama/memorial deverá declarar as condições ambientais de projeto: temperatura ambiente 5 a 40 °C, umidade, altitude e contaminantes (poeira metálica, respingos de solda), justificando grau de proteção e ventilação (NR-10 10.3.9 e) / 10.4.9 d); ABNT NBR IEC 60204-1, 4.4)."
+  },
+  "ERG-01": {
+   "categoria": "Ergonomia, arranjo físico e acessos",
+   "referencia": "NR-12 12.2, 12.9, Anexo III; NR-17 | ISO 14122-1 a -4; ISO 11228",
+   "exigencia": "Ergonomia, arranjo físico, acessos e içamento",
+   "especificacao": "O FORNECEDOR deverá apresentar layout com áreas de circulação demarcadas, espaço de manutenção ao redor de painéis e células, análise ergonômica dos postos de carga (NR-17), meios de acesso conforme Anexo III da NR-12 e ISO 14122 (guarda-corpo 1,10–1,20 m, rodapé ≥ 0,20 m, largura útil ≥ 0,60 m), fixação estável dos equipamentos e olhais de içamento identificados (NR-12 12.2, 12.9 e Anexo III)."
+  },
+  "DOC-01": {
+   "categoria": "Documentação técnica e laudos",
+   "referencia": "NR-10 10.3.9 a) a g) | nova NR-10 (01/06/2027): 10.4.9 a) a f)",
+   "exigencia": "Memorial descritivo do projeto elétrico com todas as alíneas da NR-10",
+   "especificacao": "O FORNECEDOR deverá entregar memorial descritivo do projeto elétrico contendo: proteção contra choques, queimaduras e riscos adicionais; indicação de posição dos dispositivos de manobra; sistema de identificação de circuitos e equipamentos e como é aplicado fisicamente; restrições e advertências de acesso; precauções frente a influências externas; princípio funcional dos dispositivos de proteção destinados à segurança das pessoas; e compatibilidade dos dispositivos de proteção com a instalação (NR-10 10.3.9 / 10.4.9 da nova redação)."
+  },
+  "DOC-02": {
+   "categoria": "Documentação técnica e laudos",
+   "referencia": "NR-10 10.2.4 | nova NR-10 (01/06/2027): 10.15.6",
+   "exigencia": "Dados para o Prontuário das Instalações Elétricas (carga instalada > 75 kW)",
+   "especificacao": "O FORNECEDOR deverá entregar os documentos necessários à atualização do Prontuário das Instalações Elétricas do CLIENTE: diagramas atualizados, especificação dos dispositivos de proteção e do aterramento, relatórios de ensaios e certificações (NR-10 10.2.4 / 10.15.6 da nova redação)."
+  },
+  "DOC-03": {
+   "categoria": "Documentação técnica e laudos",
+   "referencia": "NR-10 10.3.7 | nova NR-10 (01/06/2027): 10.4.7 e 10.4.13 | IEC 60204-1 cl. 17",
+   "exigencia": "Documentação elétrica completa e editável (as built)",
+   "especificacao": "O FORNECEDOR deverá entregar diagramas em formato editável (ex.: EPLAN) e PDF, atualizados conforme executado (as built), lista de peças com fabricante e código, instruções de instalação, operação e manutenção, e programas de CLP, robô, IHM e segurança com código-fonte comentado, senhas e backups (NR-10 10.3.7 / 10.4.7 e 10.4.13; ABNT NBR IEC 60204-1, cl. 17)."
+  },
+  "DOC-04": {
+   "categoria": "Documentação técnica e laudos",
+   "referencia": "NR-12 12.13.1 e 12.13.4 a) a p) | ISO 20607",
+   "exigencia": "Manual de instruções em português com conteúdo mínimo da NR-12",
+   "especificacao": "O manual deverá ser fornecido em português (meio físico e digital), contendo todas as alíneas a) a p) do item 12.13.4 da NR-12, que serão usadas como critério de aceitação do manual (NR-12 12.13.1 e 12.13.4)."
+  },
+  "DOC-05": {
+   "categoria": "Documentação técnica e laudos",
+   "referencia": "NR-12 12.5.2 b); NR-10 10.3.8 | nova NR-10 (01/06/2027): 10.4.8",
+   "exigencia": "Laudo de conformidade NR-12 e laudo/atestado de conformidade NR-10 com ART",
+   "especificacao": "O FORNECEDOR deverá emitir, antes do aceite final, laudo de conformidade NR-12 e laudo de conformidade do projeto e da instalação elétrica à NR-10, ambos com ART de profissional legalmente habilitado (NR-12 12.5.2 b); NR-10 10.3.8 / 10.4.8 da nova redação)."
+  },
+  "ENS-01": {
+   "categoria": "Ensaios, verificação e aceitação",
+   "referencia": "NR-10 10.2.8 | IEC 60204-1 cl. 18.2; NBR 5410 7.3",
+   "exigencia": "Continuidade do circuito de proteção e impedância do laço de falta",
+   "especificacao": "O FORNECEDOR deverá apresentar relatório de medição de continuidade do circuito de proteção e de impedância do laço de falta (ABNT NBR IEC 60204-1, 18.2)."
+  },
+  "ENS-02": {
+   "categoria": "Ensaios, verificação e aceitação",
+   "referencia": "IEC 60204-1 cl. 18.3 a 18.5",
+   "exigencia": "Resistência de isolamento ≥ 1 MΩ (500 Vcc) e tensão residual",
+   "especificacao": "O FORNECEDOR deverá apresentar relatório de ensaio de resistência de isolamento (≥ 1 MΩ a 500 Vcc entre circuitos de potência e o PE), ensaio de tensão aplicada quando exigido e medição do tempo de descarga de barramentos CC (ABNT NBR IEC 60204-1, 18.3 a 18.5)."
+  },
+  "ENS-03": {
+   "categoria": "Ensaios, verificação e aceitação",
+   "referencia": "NR-12 12.5.2 b) | IEC 60204-1 cl. 18.6; ISO 13849-2; ISO 13855",
+   "exigencia": "Ensaios funcionais de cada função de segurança e medição do tempo de parada",
+   "especificacao": "Cada emergência, porta, cortina e scanner deverá ser testado individualmente no FAT/SAT com registro, incluindo injeção de falhas (ABNT NBR ISO 13849-2) e medição do tempo de parada com instrumento dedicado para confirmar as distâncias de segurança (ISO 13855) (ABNT NBR IEC 60204-1, 18.6)."
+  },
+  "_clausulas": [
+   {
+    "id": "TA-G01",
+    "tema": "Base normativa e hierarquia",
+    "texto": "O equipamento deverá atender integralmente à NR-12 e à NR-10 (obrigações legais), às normas técnicas ABNT/IEC/ISO aplicáveis — em especial ABNT NBR IEC 60204-1 (equipamento elétrico da máquina) e ABNT NBR 5410 (interface com a instalação do CLIENTE) — e às especificações deste Technical Agreement. Em caso de conflito, prevalecerá o requisito mais restritivo."
+   },
+   {
+    "id": "TA-G02",
+    "tema": "Edições aplicáveis e transição da NR-10",
+    "texto": "Aplicam-se as edições vigentes na data de assinatura deste TA. Equipamentos comissionados a partir de 01/06/2027 deverão atender à nova redação da NR-10 aprovada pela Portaria MTE nº 737/2026; o FORNECEDOR deverá considerar essa redação desde o projeto."
+   },
+   {
+    "id": "TA-G03",
+    "tema": "Escopo dos laudos",
+    "texto": "O FORNECEDOR emitirá laudo de conformidade NR-12 e laudo de conformidade NR-10 do projeto e da instalação elétrica do equipamento, ambos com ART de profissional legalmente habilitado, como condição para o aceite final."
+   },
+   {
+    "id": "TA-G04",
+    "tema": "Limite de fornecimento elétrico",
+    "texto": "O escopo do FORNECEDOR inicia nos bornes de entrada do seccionador geral do equipamento. O alimentador, sua proteção a montante e o aterramento da instalação são do CLIENTE, dimensionados conforme ABNT NBR 5410 a partir dos dados informados pelo FORNECEDOR (LEG-02, LEG-04 e LEG-05)."
+   },
+   {
+    "id": "TA-G05",
+    "tema": "Idioma",
+    "texto": "Diagramas, manuais, sinalização, telas de IHM e mensagens de alarme deverão ser fornecidos em português (pt-BR); versões bilíngues são aceitas desde que o português esteja presente."
+   },
+   {
+    "id": "TA-G06",
+    "tema": "Segurança não opcional",
+    "texto": "Proteções e dispositivos de segurança são partes integrantes do equipamento e não poderão ser ofertados como itens opcionais."
+   },
+   {
+    "id": "TA-G07",
+    "tema": "Análise do diagrama pelo CLIENTE",
+    "texto": "O CLIENTE analisará os diagramas elétricos frente a esta base normativa. Itens classificados como não conformes ou ausentes deverão ser corrigidos e reapresentados pelo FORNECEDOR sem ônus e sem impacto no prazo contratual."
+   },
+   {
+    "id": "TA-G08",
+    "tema": "Critério de aceitação",
+    "texto": "O equipamento somente será aceito com todos os ensaios aprovados e a documentação completa. Pendências de severidade Crítica ou Alta impedem a assinatura do termo de aceitação."
+   }
+  ]
  },
  "zh": {
-  "L003": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "IEC 60204-1 cl. 4.3",
-   "exigencia": "电源波动时机器必须正常运行（通常额定条件下电压 ±10%，频率 ±1%）。",
-   "especificacao": "注明可承受的电压/频率范围；说明是否需要稳压器或变压器。"
+  "LEG-01": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "NR-10 10.3.8; NR-12 12.5.2 b) | 新版 NR-10（2027-06-01）: 10.4.8 / 10.4.8.1 | IEC 60204-1 cl. 17; IEC 61082-1",
+   "exigencia": "图纸图框含图号、版本、日期及具备资质的负责工程师（CREA）",
+   "especificacao": "供应商交付的电气图纸图框须包含图号、版本、日期及版本说明，以及负责设计的合法资质专业人员姓名和 CREA 注册号，并附相应的 ART（NR-10 10.3.8 / 新版 10.4.8；NR-12 12.5.2 b)）。"
   },
-  "L004": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "IEC 60204-1 cl. 5.1",
-   "exigencia": "优先采用单一电源进线点；进线端子须标识；仅在使用时设置中性线，并标识为 N。",
-   "especificacao": "主电柜单一电源进线点，L1/L2/L3/PE 端子有标识。"
+  "LEG-02": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "NR-10 10.3.9 a) | 新版 NR-10（2027-06-01）: 10.4.9 | IEC 60204-1 cl. 4.3.2, 16.4 和 17; NBR 5410",
+   "exigencia": "注明电源数据：额定电压、相数和频率",
+   "especificacao": "图纸及电气设备铭牌须注明额定电压、相数和电源频率（____，3P+PE，60 Hz），并与客户电网兼容。设备在连续运行时须能承受 ±10% 电压和 ±1% 频率波动（短时 ±2%），符合 ABNT NBR IEC 60204-1 第 4.3.2 条。如需稳压器或变压器，须包含在供应商范围内。"
   },
-  "L005": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "IEC 60204-1 cl. 5.2",
-   "exigencia": "外部保护导体端子须紧邻相线端子，并标识为 PE。",
-   "especificacao": "PE 母排截面积符合标准表 1。"
+  "LEG-03": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "NR-10 10.2.3 和 10.3.4 | 新版 NR-10（2027-06-01）: 10.4.4 | NBR 5410 4.2.2.2; IEC 60204-1 cl. 6.3 和 8",
+   "exigencia": "注明接地系统（TN-S、TN-C-S、TT 或 IT）及中性线/PE 连接",
+   "especificacao": "供应商须在总数据页和单线图上注明所采用的接地系统（____，依客户安装）、中性线与保护导体是否互连，以及外部 PE 的连接点（NR-10 10.2.3 和 10.3.4 / 新版 10.4.4；ABNT NBR 5410）。"
   },
-  "L006": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "IEC 60204-1 cl. 5.3",
-   "exigencia": "每路电源设总隔离开关：手动操作，ON/OFF 位置标识清晰，可在断开位置上锁，便于操作（手柄距地面 0.6 m 至 1.9 m）。",
-   "especificacao": "适用于隔离的隔离开关或断路器（IEC 60947-3 / 60947-2）。"
+  "LEG-04": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.10 和 16.4; IEC 61439-1",
+   "exigencia": "注明满载电流和短路电流额定值（SCCR）",
+   "especificacao": "图纸及电柜铭牌须注明设备满载电流（A）和短路电流额定值（SCCR，kA）。SCCR 须大于或等于客户提供的连接点预期短路电流（____）（ABNT NBR IEC 60204-1 第 7.10 和 16.4 条）。"
   },
-  "L007": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "IEC 60204-1 cl. 5.4 和 5.5",
-   "exigencia": "切断电源以防止意外启动、并在维护时隔离设备的措施。",
-   "especificacao": "按区域/工位设置可上锁的就地隔离开关，用于 LOTO。"
+  "LEG-05": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "NR-10 10.2.4 （电气设施档案 > 75 kW） | 新版 NR-10（2027-06-01）: 10.15.6 (PIE) | NBR 5410 (alimentador do cliente)",
+   "exigencia": "注明装机功率、需用功率和功率因数（客户据此选择进线）",
+   "especificacao": "供应商须在图纸中注明装机功率（kW/kVA）、最大需用功率、最严重的启动电流及预计功率因数，供客户按 ABNT NBR 5410 选择进线并更新电气设施档案（NR-10 10.2.4 / 新版 10.15.6）。"
   },
-  "L008": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "NR-12 12.3.8 a)",
-   "exigencia": "不得将总开关用作启动/停止装置。",
-   "especificacao": "启动/停止仅通过 HMI 或按钮盒操作。"
+  "LEG-06": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "NR-10 10.2.3 | 新版 NR-10（2027-06-01）: 10.4.7 和 10.4.13 （更新的设计） | NBR 5410; IEC 60204-1 cl. 17",
+   "exigencia": "设备单线图，并注明保护器件规格",
+   "especificacao": "供应商须交付更新的（竣工）设备单线图，注明接地系统及所有保护器件（类型、额定电流、曲线、分断能力和整定值）（NR-10 10.2.3；新版 10.4.7 和 10.4.13）。"
   },
-  "L009": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "NR-12 12.3.8 b)",
-   "exigencia": "禁止使用刀闸开关。",
-   "especificacao": "仅使用符合 IEC 60947 的器件。"
+  "LEG-07": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "NR-12 12.5.17 和 12.12.4 a)",
+   "exigencia": "图纸及安全回路文字使用葡萄牙语",
+   "especificacao": "所有电气图纸、图例、材料清单及安全回路文字须使用葡萄牙语（pt-BR）。可接受双语版本（葡/英或葡/中），但所有文字中必须有葡萄牙语（NR-12 12.5.17 和 12.12.4）。"
   },
-  "L010": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "NR-10 10.3.1 和 10.3.2",
-   "exigencia": "设计须具备带锁定的断电功能以防重新通电，并指示运行状态；各极同时分断。",
-   "especificacao": "三极同时动作的开关，带联锁和位置指示。"
+  "LEG-08": {
+   "categoria": "图框、图例及图纸基本数据",
+   "referencia": "IEC 60204-1 cl. 17",
+   "exigencia": "材料清单含制造商、型号和额定参数",
+   "especificacao": "供应商须在图纸中包含材料清单，列出每个元件的位号、描述、制造商、商品型号和额定参数，以及推荐备件清单（ABNT NBR IEC 60204-1 第 17 条）。"
   },
-  "L011": {
-   "categoria": "电源与总隔离开关",
-   "referencia": "NR-12 12.11.3 b)",
-   "exigencia": "所有隔离装置在“断开”位置须有机械和电气锁定，并贴有锁定标签。",
-   "especificacao": "所有隔离点（电气、气动）均须可上锁并有标识。"
+  "ALM-01": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-10 10.3.1; NR-12 12.3.1 | 新版 NR-10（2027-06-01）: 10.4.1 | IEC 60204-1 cl. 5.3; IEC 60947-3 / 60947-2",
+   "exigencia": "每路电源设手动、适用于隔离的总隔离装置",
+   "especificacao": "设备每路电源须设总隔离装置——负荷隔离开关（IEC 60947-3）或适用于隔离的断路器（IEC 60947-2）——手动操作，“O”（断开）和“I”（闭合）位置标识清晰，同时分断所有相线（NR-10 10.3.1 / 新版 10.4.1；ABNT NBR IEC 60204-1 第 5.3 条）。"
   },
-  "L012": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "IEC 60204-1 cl. 7.2",
-   "exigencia": "所有带电导体均须有过电流保护；器件分断能力 ≥ 该点的预期短路电流。",
-   "especificacao": "符合 IEC 60947-2（配电）或 IEC 60898（末端回路）的断路器；分断能力 ≥ 客户规定的 Icc。"
+  "ALM-02": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-10 10.3.1; NR-12 12.11.3 b) | 新版 NR-10（2027-06-01）: 10.4.1 | IEC 60204-1 cl. 5.3.3",
+   "exigencia": "总隔离开关可在断开（O）位置上锁",
+   "especificacao": "总隔离开关及所有其他能量隔离装置须仅能在断开（O）位置用挂锁上锁，并可挂禁止合闸标签（NR-10 10.3.1 / 10.4.1；NR-12 12.11.3 b)；ABNT NBR IEC 60204-1 第 5.3.3 条）。"
   },
-  "L013": {
-   "categoria": "断路器与过电流保护",
+  "ALM-03": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-10 10.3.2 | 新版 NR-10（2027-06-01）: 10.4.2 | IEC 60204-1 cl. 5.3.2",
+   "exigencia": "所有相线同时动作分断",
+   "especificacao": "总隔离装置须对所有相线同时动作（三极；中性线引出时为四极），并可防止重新通电（NR-10 10.3.2 / 新版 10.4.2）。"
+  },
+  "ALM-04": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-10 10.3.1 和 10.3.9 b) | 新版 NR-10（2027-06-01）: 10.4.1 | IEC 60204-1 cl. 5.3.3 和 10.3",
+   "exigencia": "开关器件位置/运行状态指示",
+   "especificacao": "总隔离开关须有明确的位置指示（O/I），电柜须有“电柜带电”指示灯。开关器件的位置指示须在设计说明中描述：2027 年 5 月 31 日前遵循 NR-10 10.3.9 b) 规定——绿色“D”（断开）、红色“L”（闭合）——此后遵循新版 10.4.1 要求的运行状态信号。"
+  },
+  "ALM-05": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-12 12.3.8 a) | IEC 60204-1 cl. 9.2",
+   "exigencia": "通过专用控制装置启动和停止——不得用总开关启停",
+   "especificacao": "设备的启动和停止只能通过专用控制装置（按钮/HMI）进行。禁止将总隔离开关用作启停装置（NR-12 12.3.8 a)）。"
+  },
+  "ALM-06": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-12 12.3.8 b) | IEC 60947-3",
+   "exigencia": "禁止使用刀闸开关",
+   "especificacao": "设备任何回路均不得使用刀闸开关；所有开关器件须符合 IEC 60947 系列（NR-12 12.3.8 b)）。"
+  },
+  "ALM-07": {
+   "categoria": "电源与隔离",
+   "referencia": "IEC 60204-1 cl. 5.1 和 5.2",
+   "exigencia": "单一电源进线点，L1/L2/L3（N）和 PE 端子有标识",
+   "especificacao": "设备宜在主电柜设单一电源进线点，进线端子标识为 L1、L2、L3、N（仅在使用中性线时）及紧邻相线端子的 PE 端子，并按外部保护导体规格选型（ABNT NBR IEC 60204-1 第 5.1 和 5.2 条）。"
+  },
+  "ALM-08": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-12 12.11.3 a) 和 b) | IEC 60204-1 cl. 5.4 和 5.5; ISO 14118",
+   "exigencia": "按区域/工位设隔离装置，用于维护和防止意外启动",
+   "especificacao": "供应商须按区域/工位设置可上锁的隔离装置，使某一工位可在无意外启动风险的情况下作业，并与能源表（LOT-01）一致（ABNT NBR IEC 60204-1 第 5.4 和 5.5 条；ISO 14118；NR-12 12.11.3）。"
+  },
+  "ALM-09": {
+   "categoria": "电源与隔离",
+   "referencia": "NR-10 10.3.9 d) | 新版 NR-10（2027-06-01）: 10.4.9 c) | IEC 60204-1 cl. 5.3.5, 13.2.4 和 16.2",
+   "exigencia": "不受总隔离开关控制的回路（例外回路）使用橙色并设标识",
+   "especificacao": "总隔离开关断开后仍带电的回路（如照明、维修插座、PLC/UPS 电源）须使用橙色导线标识，设置独立的隔离装置，并在总隔离开关旁及电柜内部设警告标牌（ABNT NBR IEC 60204-1 第 5.3.5、13.2.4 和 16.2 条）。"
+  },
+  "PRT-01": {
+   "categoria": "过电流与过电压保护",
+   "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.2; NBR 5410 5.3; IEC 60947-2 / IEC 60898-1",
+   "exigencia": "过电流保护的分断能力 ≥ 预期短路电流",
+   "especificacao": "所有带电导体须由断路器（配电用 IEC 60947-2；末端回路用 IEC 60898-1）或熔断器提供过电流保护，其分断能力须大于或等于安装点的预期短路电流（连接点为 ____），或采用制造商文件证明的后备保护配合（NR-12 12.3.7；ABNT NBR IEC 60204-1 第 7.2 条；ABNT NBR 5410 第 5.3 条）。"
+  },
+  "PRT-02": {
+   "categoria": "过电流与过电压保护",
+   "referencia": "NR-12 12.3.7 | NBR 5410 5.3.4.1; IEC 60204-1 cl. 7.2 和 12.4 (Tab. 6, 附录 D)",
+   "exigencia": "保护器件与导线配合：Ib ≤ In ≤ Iz 且 I2 ≤ 1.45 Iz",
+   "especificacao": "供应商须交付每个回路的选型计算书（设计电流 Ib、保护器件额定电流 In、按敷设方式及温度和成组系数确定的载流量 Iz），满足 Ib ≤ In ≤ Iz 和 I2 ≤ 1.45·Iz（ABNT NBR 5410 第 5.3.4.1 条；ABNT NBR IEC 60204-1 第 12.4 条及附录 D；NR-12 12.3.7）。"
+  },
+  "PRT-03": {
+   "categoria": "过电流与过电压保护",
    "referencia": "IEC 60204-1 cl. 7.3",
-   "exigencia": "额定功率大于 0.5 kW 的电机须有过载保护。",
-   "especificacao": "电机保护断路器或热继电器；或由变频器/伺服内置保护。"
+   "exigencia": "电机过载保护（电机 > 0.5 kW）",
+   "especificacao": "额定功率大于 0.5 kW 的电机须通过电机保护断路器、热继电器或变频器/伺服驱动器的等效功能提供过载保护，并在图纸中注明（ABNT NBR IEC 60204-1 第 7.3 条）。"
   },
-  "L014": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "IEC 60204-1 cl. 7.5",
-   "exigencia": "断电后恢复供电时，机器不得自行启动。",
-   "especificacao": "断电后须手动复位（另见 NR-12 12.4.2 和 12.5.5）。"
+  "PRT-04": {
+   "categoria": "过电流与过电压保护",
+   "referencia": "NR-12 12.3.7.2 | IEC 60204-1 cl. 7.8",
+   "exigencia": "存在风险时的缺相和相序保护",
+   "especificacao": "当相序反转或缺相可能产生危险时（电机、泵、风机、变位机的旋转方向），供应商须在进线回路设置缺相及相序继电器（NR-12 12.3.7.2；ABNT NBR IEC 60204-1 第 7.8 条）。"
   },
-  "L015": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "IEC 60204-1 cl. 7.8",
-   "exigencia": "存在风险时须有相序错误保护。",
-   "especificacao": "缺相及相序继电器（另见 NR-12 12.3.7.2）。"
+  "PRT-05": {
+   "categoria": "过电流与过电压保护",
+   "referencia": "NR-12 12.3.7.1 | NBR 5410 5.4.2 和 6.3.5; NBR 5419-4",
+   "exigencia": "电压升高可能产生危险时的过电压保护（SPD）",
+   "especificacao": "主电柜须设电涌保护器（II 级 SPD），并按 ABNT NBR 5410 和 ABNT NBR 5419-4 与客户设施的保护相配合（NR-12 12.3.7.1）。"
   },
-  "L016": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "IEC 60204-1 cl. 7.10 和 16.4",
-   "exigencia": "在电柜上标明设备的短路电流额定值（SCCR）。",
-   "especificacao": "铭牌标明 SCCR（kA）和额定满载电流。"
+  "PRT-06": {
+   "categoria": "过电流与过电压保护",
+   "referencia": "IEC 60204-1 cl. 15.1; NBR 5410 5.1.3.2.2",
+   "exigencia": "维修插座由剩余电流保护器保护（IΔn ≤ 30 mA）",
+   "especificacao": "设备的维修插座须由 IΔn ≤ 30 mA 的剩余电流保护器保护（ABNT NBR IEC 60204-1 第 15.1 条；ABNT NBR 5410 第 5.1.3.2.2 条）。"
   },
-  "L017": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "NR-12 12.3.7",
-   "exigencia": "过电流保护器件须按回路负载选型。",
-   "especificacao": "断路器与电缆选型计算（Ib ≤ In ≤ Iz）。"
+  "PRT-07": {
+   "categoria": "过电流与过电压保护",
+   "referencia": "IEC 60204-1 cl. 7.2.4 和 9.1.1",
+   "exigencia": "控制电源由隔离变压器/电源供电，各支路独立保护",
+   "especificacao": "控制回路须由具有分离绕组的变压器或电源供电，每条支路均设过电流保护（断路器或电子保护模块）（ABNT NBR IEC 60204-1 第 7.2.4 和 9.1.1 条）。"
   },
-  "L018": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "NR-12 12.3.7.1",
-   "exigencia": "当过电压可能造成风险时须有浪涌保护。",
-   "especificacao": "主电柜安装 II 级 SPD（符合 NBR 5419-4）。"
+  "PRT-08": {
+   "categoria": "过电流与过电压保护",
+   "referencia": "IEC 60947-2 附录 A; 良好实践",
+   "exigencia": "总保护与支路保护之间的选择性",
+   "especificacao": "供应商须提供总断路器与支路断路器之间的选择性研究，确保某一回路故障不会使整台设备停机。"
   },
-  "L019": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "IEC 60204-1 cl. 15.1",
-   "exigencia": "机器上的通用插座须由剩余电流保护器（RCD）保护。",
-   "especificacao": "电柜检修插座配 30 mA 剩余电流保护器（RCD）。"
-  },
-  "L020": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "选择性（良好实践）",
-   "exigencia": "避免单个回路故障导致整台机器停机。",
-   "especificacao": "总断路器与分支断路器之间的选择性分析。"
-  },
-  "L021": {
-   "categoria": "断路器与过电流保护",
-   "referencia": "控制回路（IEC 60204-1 第 9.1 条）",
-   "exigencia": "由变压器或带内置保护的电源供电。",
-   "especificacao": "24 Vdc 电源，输出带保护（电子式分路保护模块）。"
-  },
-  "L022": {
+  "CHQ-01": {
    "categoria": "电击防护",
-   "referencia": "IEC 60204-1 cl. 6.2.2",
-   "exigencia": "外壳防护：最低 IP2X / IPXXB；易触及的顶面 IP4X / IPXXD。有带电部件的柜门须与隔离开关联锁，或仅能由合格人员用钥匙/工具打开。",
-   "especificacao": "柜门与总隔离开关联锁或用钥匙开启；隔离开关断开时仍带电的端子加装亚克力/聚碳酸酯防护罩。"
+   "referencia": "NR-12 12.3.8 c); NR-10 10.2.8 | 新版 NR-10（2027-06-01）: 10.6 | IEC 60204-1 cl. 6.2.2",
+   "exigencia": "直接接触防护：IP2X/IPXXB 外壳、无裸露带电部件、门联锁或用工具打开",
+   "especificacao": "不得在无工具的情况下触及任何带电部件。外壳至少 IP2X/IPXXB（易接近的顶面为 IP4X/IPXXD）；含带电部件的电柜门须与总隔离开关联锁，或仅能由授权人员用钥匙/工具打开；总隔离开关断开后仍带电的端子须加绝缘挡板并设标识（NR-12 12.3.8 c)；NR-10 10.2.8；ABNT NBR IEC 60204-1 第 6.2.2 条）。"
   },
-  "L023": {
+  "CHQ-02": {
    "categoria": "电击防护",
-   "referencia": "IEC 60204-1 cl. 6.2.4",
-   "exigencia": "断电后 5 秒内残余电压（如变频器电容）≤ 60 V，否则须有提示等待时间的警告标志。",
-   "especificacao": "带变频器/伺服的电柜张贴放电时间标签。"
+   "referencia": "IEC 60204-1 cl. 6.2.4 和 18.5",
+   "exigencia": "断电后 5 s 内残余电压 ≤ 60 V，或设注明等待时间的警告",
+   "especificacao": "装有变频器、伺服驱动器或电容器组的电柜，须在断电后 5 s 内使残余电压 ≤ 60 V，或贴有注明开门前所需等待时间的警告标签（ABNT NBR IEC 60204-1 第 6.2.4 条）。放电时间须在调试时测量（ENS-03）。"
   },
-  "L024": {
+  "CHQ-03": {
    "categoria": "电击防护",
-   "referencia": "IEC 60204-1 cl. 6.3",
-   "exigencia": "通过自动切断电源实现间接接触防护。",
-   "especificacao": "按客户 TN 系统核算故障回路阻抗（第 18.2 条）。"
+   "referencia": "NR-10 10.2.8 | 新版 NR-10（2027-06-01）: 10.6 | IEC 60204-1 cl. 6.3.3 和 18.2; NBR 5410 5.1.2.2.4",
+   "exigencia": "通过自动切断电源进行间接接触防护（故障回路阻抗）",
+   "especificacao": "供应商须通过计算和测量证明，故障回路阻抗可确保在 ____ 系统要求的时间内自动切断电源（ABNT NBR IEC 60204-1 第 6.3.3 和 18.2 条；ABNT NBR 5410 第 5.1.2.2.4 条）。"
   },
-  "L025": {
+  "CHQ-04": {
    "categoria": "电击防护",
-   "referencia": "IEC 60204-1 cl. 6.4",
-   "exigencia": "控制回路采用 PELV。",
-   "especificacao": "24 Vdc PELV，0 V 单点接地。"
+   "referencia": "NR-10 10.2.8.2 | 新版 NR-10（2027-06-01）: 10.6 | IEC 60204-1 cl. 6.4 和 9.4.3.1",
+   "exigencia": "PELV 控制回路，0 V 单点接 PE（或绝缘监测）",
+   "especificacao": "24 Vdc 控制回路须为 PELV，0 V 在一个有标识的单点连接到保护联结回路，使接地故障既不会引起意外启动，也不会妨碍停机；或采用带绝缘监测的不接地系统（ABNT NBR IEC 60204-1 第 6.4 和 9.4.3.1 条）。"
   },
-  "L026": {
+  "CHQ-05": {
    "categoria": "电击防护",
-   "referencia": "NR-12 12.4.13 b)",
-   "exigencia": "2012 年 3 月 24 日及以后制造的机器，操作界面元件（按钮、脚踏开关、HMI）须采用特低电压：交流不超过 25 V 或直流不超过 60 V。",
-   "especificacao": "整个操作界面采用 24 Vdc。按钮盒和安全开关不得使用 220 Vac。"
+   "referencia": "NR-12 12.4.13 b) | IEC 60204-1 cl. 6.4",
+   "exigencia": "操作界面（按钮、踏板、HMI、安全开关）采用 ≤ 25 VAC 或 ≤ 60 VDC 的特低电压",
+   "especificacao": "所有操作界面元件（按钮、选择开关、踏板、HMI、安全开关和传感器）须采用特低电压——标准为 24 Vdc——这些元件禁止使用高于 25 VAC 或 60 VDC 的电压（NR-12 12.4.13 b)）。"
   },
-  "L027": {
-   "categoria": "电击防护",
-   "referencia": "NR-12 12.3.2",
-   "exigencia": "可能带电的外壳、罩壳、屏蔽及导电部件须接地。",
-   "especificacao": "所有结构、机器人、工作台、金属围栏和桥架做等电位联结。"
+  "ATR-01": {
+   "categoria": "接地与等电位联结",
+   "referencia": "NR-12 12.3.2; NR-10 10.2.8.3 | 新版 NR-10（2027-06-01）: 10.4.4 | IEC 60204-1 cl. 8.2.1; NBR 5410 6.4",
+   "exigencia": "保护联结回路（PE）连接所有外露可导电部分，电柜内设 PE 母排",
+   "especificacao": "设备所有外露可导电部分（机架、外壳、屏蔽层及可能带电的导电部件）须通过专用导体连接至保护回路，汇集到主电柜的 PE 母排（NR-12 12.3.2；NR-10 10.2.8.3；ABNT NBR IEC 60204-1 第 8.2.1 条）。"
   },
-  "L028": {
-   "categoria": "电击防护",
-   "referencia": "NR-12 12.3.8 c)",
-   "exigencia": "禁止裸露带电部件。",
-   "especificacao": "不使用工具不得触及任何带电部件。"
+  "ATR-02": {
+   "categoria": "接地与等电位联结",
+   "referencia": "IEC 60204-1 cl. 8.2.2 Tab. 1; NBR 5410 6.4.3.1 (Tab. 58)",
+   "exigencia": "保护导体最小截面积（S≤16：S；16<S≤35：16；S>35：S/2）",
+   "especificacao": "保护导体截面积须符合 ABNT NBR IEC 60204-1 表 1（相线不超过 16 mm² 时与相线相同；相线 16 至 35 mm² 时为 16 mm²；相线超过 35 mm² 时为相线的一半）及 ABNT NBR 5410 第 6.4.3.1 条。"
   },
-  "L029": {
-   "categoria": "电击防护",
-   "referencia": "NR-10 10.2.8",
-   "exigencia": "优先采用集体防护措施：断电、特低电压、隔离、屏障、自动切断。",
-   "especificacao": "适用于整个项目。"
-  },
-  "L030": {
-   "categoria": "接地、等电位联结与焊接电流",
-   "referencia": "IEC 60204-1 cl. 8.2.1",
-   "exigencia": "保护接地（PE）回路连接机器所有接地点。",
-   "especificacao": "电柜设 PE 母排；每个接地点用专用导线连接。"
-  },
-  "L031": {
-   "categoria": "接地、等电位联结与焊接电流",
-   "referencia": "IEC 60204-1 cl. 8.2.2 / 表 1",
-   "exigencia": "PE 最小截面积：相线 ≤ 16 mm² 时与相线相同；相线 16 至 35 mm² 时为 16 mm²；相线 > 35 mm² 时为相线的一半。",
-   "especificacao": "按表 1 选取；PE 不得小于规定值。"
-  },
-  "L032": {
-   "categoria": "接地、等电位联结与焊接电流",
+  "ATR-03": {
+   "categoria": "接地与等电位联结",
    "referencia": "IEC 60204-1 cl. 8.2.6",
-   "exigencia": "泄漏电流 > 10 mA：PE 连续性须满足附加要求（铜导线最小 10 mm² 或进行监测）。",
-   "especificacao": "核查变频器和 EMC 滤波器的泄漏电流。"
-  },
-  "L033": {
-   "categoria": "接地、等电位联结与焊接电流",
-   "referencia": "IEC 60204-1 cl. 8.4",
-   "exigencia": "必要时功能接地（EMC）与保护接地分开。",
-   "especificacao": "屏蔽层用铜质功能接地排，在指定点与 PE 连接。"
-  },
-  "L034": {
-   "categoria": "接地、等电位联结与焊接电流",
-   "referencia": "IEC 60974-9（电弧焊）",
-   "exigencia": "焊接电流不得经由 PE 导体、屏蔽层或设施结构返回。回流夹须夹在工件上。",
-   "especificacao": "专用且截面合适的回流电缆；焊接回路与机器人/电柜 PE 之间绝缘；检查回流电缆。"
-  },
-  "L035": {
-   "categoria": "接地、等电位联结与焊接电流",
-   "referencia": "IEC 62135-1（电阻焊）",
-   "exigencia": "电阻焊设备安全要求（变压器、二次回路、焊钳）。",
-   "especificacao": "注明工艺为电弧焊还是电阻焊，并执行相应标准。"
-  },
-  "L036": {
-   "categoria": "接地、等电位联结与焊接电流",
-   "referencia": "NR-10 10.3.4 / 10.3.6",
-   "exigencia": "接地系统须符合标准；设计须为临时接地提供条件。",
-   "especificacao": "主电柜母排设临时接地连接点。"
-  },
-  "L037": {
-   "categoria": "导线颜色",
-   "referencia": "IEC 60204-1 cl. 13.2.2; NBR 5410 6.1.5.3",
-   "exigencia": "保护接地导体（PE）：黄绿色",
-   "especificacao": ""
-  },
-  "L038": {
-   "categoria": "导线颜色",
-   "referencia": "IEC 60204-1 cl. 13.2.3; NBR 5410 6.1.5.3",
-   "exigencia": "中性导体（N）：浅蓝色",
-   "especificacao": ""
-  },
-  "L039": {
-   "categoria": "导线颜色",
-   "referencia": "IEC 60204-1 cl. 13.2.4",
-   "exigencia": "交流/直流动力回路：黑色",
-   "especificacao": ""
-  },
-  "L040": {
-   "categoria": "导线颜色",
-   "referencia": "IEC 60204-1 cl. 13.2.4",
-   "exigencia": "交流控制回路：红色",
-   "especificacao": ""
-  },
-  "L041": {
-   "categoria": "导线颜色",
-   "referencia": "IEC 60204-1 cl. 13.2.4",
-   "exigencia": "直流控制回路：深蓝色",
-   "especificacao": ""
-  },
-  "L042": {
-   "categoria": "导线颜色",
-   "referencia": "IEC 60204-1 cl. 13.2.4 和 5.3.5",
-   "exigencia": "由外部电源供电的联锁回路：橙色",
-   "especificacao": ""
-  },
-  "L043": {
-   "categoria": "导线颜色",
-   "referencia": "客户约定（在图纸图例中说明）",
-   "exigencia": "客户约定：蓝色带白色条纹 / 白色（建议）",
-   "especificacao": ""
-  },
-  "L044": {
-   "categoria": "导线截面积与类型",
-   "referencia": "IEC 60204-1 cl. 12.2",
-   "exigencia": "铜导线。承受运动或振动的导线须为软导线（5 类或 6 类）。",
-   "especificacao": "仅用铜导线。电柜和机器内用 5 类；拖链和机器人上用 6 类（高柔性）。"
-  },
-  "L045": {
-   "categoria": "导线截面积与类型",
-   "referencia": "IEC 60204-1 cl. 12.4 和 表 5",
-   "exigencia": "按回路类型和位置（外壳内/外）规定的最小截面积。",
-   "especificacao": "动力：柜外 ≥ 1.5 mm²（技术协议常用值）。控制：柜外 ≥ 0.75 mm²，柜内 ≥ 0.5 mm²。按表 5 核对。"
-  },
-  "L046": {
-   "categoria": "导线截面积与类型",
-   "referencia": "IEC 60204-1 cl. 12.4, 表 6 和 附录 D",
-   "exigencia": "按敷设方式确定载流量，并考虑温度和成组系数。",
-   "especificacao": "各回路计算书（敷设方式、温度系数、成组系数、断路器电流）。"
-  },
-  "L047": {
-   "categoria": "导线截面积与类型",
-   "referencia": "IEC 60204-1 cl. 12.5",
-   "exigencia": "正常条件下，从电源到负载的电压降 ≤ 额定电压的 5%。",
-   "especificacao": "设计书中 ΔV ≤ 5%；末端动力回路按 NBR 5410 ≤ 4%。"
-  },
-  "L048": {
-   "categoria": "导线截面积与类型",
-   "referencia": "IEC 60204-1 cl. 12.6",
-   "exigencia": "软电缆和扁电缆：弯曲半径、抗拉强度、耐油和耐磨性能。",
-   "especificacao": "按制造商规定，使用适用于拖链及机器人扭转的认证电缆。"
-  },
-  "L049": {
-   "categoria": "导线截面积与类型",
-   "referencia": "NBR 5410",
-   "exigencia": "由客户配电柜向机器供电。",
-   "especificacao": "根据供应商提供的装机功率，由客户确定进线截面。"
-  },
-  "L050": {
-   "categoria": "导线截面积与类型",
-   "referencia": "NR-12 12.3.4",
-   "exigencia": "导线须具备机械强度，防断裂、磨损、油污和高温，远离运动部件和锐边，材料不得助燃。",
-   "especificacao": "阻燃电缆（IEC 60332-1）；防焊枪火焰和飞溅（耐飞溅护套）。"
-  },
-  "L051": {
-   "categoria": "导线截面积与类型",
-   "referencia": "焊接电缆",
-   "exigencia": "截面积须与焊接电源的电流和负载持续率相匹配（IEC 60974-1）。",
-   "especificacao": "在规格书中注明焊接电缆和回流电缆的截面积。"
-  },
-  "L052": {
-   "categoria": "电缆敷设、分隔与标识",
-   "referencia": "IEC 60204-1 cl. 13.1",
-   "exigencia": "连接须防松；除端子允许外，每个端子只接一根导线；使用合适的端子；不同电压的回路导线仅在按最高电压绝缘时才可同路敷设。",
-   "especificacao": "软导线使用管型端子（针形冷压端子）；弹簧式或螺钉式端子符合 IEC 60947-7-1。"
-  },
-  "L053": {
-   "categoria": "电缆敷设、分隔与标识",
-   "referencia": "IEC 60204-1 cl. 13.2.1",
-   "exigencia": "每根导线两端均按技术文件进行标识。",
-   "especificacao": "线号管标注图纸中的端子号/线号。"
-  },
-  "L054": {
-   "categoria": "电缆敷设、分隔与标识",
-   "referencia": "IEC 60204-1 cl. 13.4 和 13.5",
-   "exigencia": "非护套电缆须敷设于桥架、导管或线槽内；有机械防护；线槽带盖且无锐边。",
-   "especificacao": "金属桥架接地；填充率 ≤ 40%；预留 20% 扩展余量。"
-  },
-  "L055": {
-   "categoria": "电缆敷设、分隔与标识",
-   "referencia": "IEC 60204-1 附录 H",
-   "exigencia": "降低电磁干扰的措施：动力与信号电缆分开、屏蔽、接地。",
-   "especificacao": "变频器/伺服电缆与信号、动力电缆物理分隔；电机使用屏蔽电缆，屏蔽层 360° 接地。"
-  },
-  "L056": {
-   "categoria": "电缆敷设、分隔与标识",
-   "referencia": "NR-10 10.3.3.1",
-   "exigencia": "不同用途的回路（通信、信号、控制、动力）须标识并分开敷设，除非技术上允许共用。",
-   "especificacao": "动力、控制、信号和工业网络使用独立的线槽或隔板。"
-  },
-  "L057": {
-   "categoria": "电缆敷设、分隔与标识",
-   "referencia": "NR-12 12.3.5 d)",
-   "exigencia": "电柜内回路的保护与标识。",
-   "especificacao": "断路器、端子和元件贴标识牌。"
-  },
-  "L058": {
-   "categoria": "电缆敷设、分隔与标识",
-   "referencia": "IEC 81346 / IEC 60445",
-   "exigencia": "元件参照代号和端子标识。",
-   "especificacao": "元件标签（如 =A1+CP1-Q1）在图纸与电柜中保持一致。"
-  },
-  "L059": {
-   "categoria": "电气柜（外壳与开关设备组件）",
-   "referencia": "IEC 60204-1 cl. 11.2",
-   "exigencia": "控制设备便于维护：安装在距地面 0.4 m 至 2.0 m 之间；端子距地面至少 0.2 m。",
-   "especificacao": "装配前布局须经客户批准。"
-  },
-  "L060": {
-   "categoria": "电气柜（外壳与开关设备组件）",
-   "referencia": "IEC 60204-1 cl. 11.3",
-   "exigencia": "外壳最低防护等级 IP54（有理由的例外除外）。",
-   "especificacao": "至少 IP54；焊接工艺附近的现场箱为 IP65。"
-  },
-  "L061": {
-   "categoria": "电气柜（外壳与开关设备组件）",
-   "referencia": "IEC 60204-1 cl. 11.4 / 11.5",
-   "exigencia": "柜门带铰链和锁；柜前有操作空间；柜内不得放置与电柜无关的设备。",
-   "especificacao": "图纸文件袋；柜内照明；电源插座。"
-  },
-  "L062": {
-   "categoria": "电气柜（外壳与开关设备组件）",
-   "referencia": "IEC 61439-1 和 -2",
-   "exigencia": "开关设备组件须经验证：温升、短路耐受能力、绝缘间隙。",
-   "especificacao": "电柜设计验证和例行验证报告。"
-  },
-  "L063": {
-   "categoria": "电气柜（外壳与开关设备组件）",
-   "referencia": "NR-12 12.3.5",
-   "exigencia": "除维护外柜门保持关闭；有电击危险和限制进入的警示标志；电柜整洁、无杂物；回路有保护和标识；防护等级适合环境。",
-   "especificacao": "每扇柜门贴电击警示标志；仅限授权人员进入（钥匙锁）。"
-  },
-  "L064": {
-   "categoria": "电气柜（外壳与开关设备组件）",
-   "referencia": "NR-10 10.3.9 b)",
-   "exigencia": "标明操作装置的位置：绿色“D”= 断开；红色“L”= 接通。",
-   "especificacao": "总隔离开关带状态指示。"
-  },
-  "L065": {
-   "categoria": "电气柜（外壳与开关设备组件）",
-   "referencia": "热管理（良好实践）",
-   "exigencia": "柜内温度须与元件相适应。",
-   "especificacao": "包含通风/空调的热计算；过滤器便于更换；导轨预留 ≥ 20% 空间。"
-  },
-  "L066": {
-   "categoria": "按钮盒：颜色与功能",
-   "referencia": "IEC 60204-1 cl. 10.2.1, 表 2; ISO 13850",
-   "exigencia": "急停按钮颜色：红色",
-   "especificacao": "急停（黄色底座）。"
-  },
-  "L067": {
-   "categoria": "按钮盒：颜色与功能",
-   "referencia": "IEC 60204-1 表 2",
-   "exigencia": "异常情况干预按钮颜色：黄色",
-   "especificacao": "用于纠正异常情况或防止不期望的变化。"
-  },
-  "L068": {
-   "categoria": "按钮盒：颜色与功能",
-   "referencia": "IEC 60204-1 表 2",
-   "exigencia": "启动/接通按钮颜色：绿色",
-   "especificacao": "接通/断开（也允许白色、灰色和黑色）。"
-  },
-  "L069": {
-   "categoria": "按钮盒：颜色与功能",
-   "referencia": "IEC 60204-1 表 2",
-   "exigencia": "复位按钮颜色：蓝色",
-   "especificacao": "需要操作的动作——通常为复位。"
-  },
-  "L070": {
-   "categoria": "按钮盒：颜色与功能",
-   "referencia": "IEC 60204-1 表 2",
-   "exigencia": "启动/接通按钮颜色（备选）：白色",
-   "especificacao": "接通（优先）；保持型。"
-  },
-  "L071": {
-   "categoria": "按钮盒：颜色与功能",
-   "referencia": "IEC 60204-1 表 2",
-   "exigencia": "启动/停止按钮颜色（备选）：灰色",
-   "especificacao": "接通或断开。"
-  },
-  "L072": {
-   "categoria": "按钮盒：颜色与功能",
-   "referencia": "IEC 60204-1 表 2",
-   "exigencia": "停止/断开按钮颜色：黑色",
-   "especificacao": "断开/停止（优先）；点动保持。"
-  },
-  "L073": {
-   "categoria": "信号灯、HMI 与三色灯塔",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "急停时的灯塔颜色：红色（紧急）",
-   "especificacao": "发生紧急情况时，灯塔红灯须点亮。"
-  },
-  "L074": {
-   "categoria": "信号灯、HMI 与三色灯塔",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "异常状态时的灯塔颜色：黄色（异常）",
-   "especificacao": "出现异常或临界状态时，灯塔黄灯须点亮。"
-  },
-  "L075": {
-   "categoria": "信号灯、HMI 与三色灯塔",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "需要操作员动作时的指示颜色：蓝色（强制）",
-   "especificacao": "用于提示操作员动作。"
-  },
-  "L076": {
-   "categoria": "信号灯、HMI 与三色灯塔",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "正常运行时的灯塔颜色：绿色（正常）",
-   "especificacao": "正常运行状态下，绿灯须点亮。"
-  },
-  "L077": {
-   "categoria": "信号灯、HMI 与三色灯塔",
-   "referencia": "IEC 60204-1 cl. 10.3",
-   "exigencia": "其他状态的指示颜色：白色（中性）",
-   "especificacao": "其他状态（如机器已通电）使用白色。"
-  },
-  "L078": {
-   "categoria": "急停",
-   "referencia": "NR-12 12.6.1 / 12.6.1.1",
-   "exigencia": "机器须配备一个或多个急停装置；急停不得用作启动按钮。",
-   "especificacao": "每个操作盒、HMI、示教器、单元入口和上下料工位均设急停按钮。"
-  },
-  "L079": {
-   "categoria": "急停",
-   "referencia": "NR-12 12.6.2",
-   "exigencia": "设置在易于触及、明显可见且视线无遮挡的位置。",
-   "especificacao": "确定最大步行距离（例如任何操作点距急停不超过 10 m）。"
-  },
-  "L080": {
-   "categoria": "急停",
-   "referencia": "NR-12 12.6.3",
-   "exigencia": "能承受环境条件；属于辅助措施（不能替代防护措施）；优先于所有指令；在不产生额外风险的前提下尽快停机；在任何模式下均可用。",
-   "especificacao": "急停回路独立于普通 PLC（安全继电器或安全 PLC）。"
-  },
-  "L081": {
-   "categoria": "急停",
-   "referencia": "NR-12 12.6.4",
-   "exigencia": "不得影响其他安全系统或人员救援；不得产生额外风险。",
-   "especificacao": "急停时气动夹具不得打开而使工件掉落（逐案分析）。"
-  },
-  "L082": {
-   "categoria": "急停",
-   "referencia": "NR-12 12.6.5 / 12.6.5.1",
-   "exigencia": "执行机构自锁；只能通过有意的手动操作解除。",
-   "especificacao": "蘑菇头按钮，带自锁，旋转或拉出复位。"
-  },
-  "L083": {
-   "categoria": "急停",
-   "referencia": "NR-12 12.6.8",
-   "exigencia": "仅在消除触发原因后才能手动复位。",
-   "especificacao": "蓝色复位按钮；复位不得重新启动循环。"
-  },
-  "L084": {
-   "categoria": "急停",
-   "referencia": "NR-12 12.5.13.3",
-   "exigencia": "防护区内也须设急停，并有解救被困人员的措施。",
-   "especificacao": "单元内设急停按钮，门锁可从内部手动解锁（逃生解锁）。"
-  },
-  "L085": {
-   "categoria": "急停",
-   "referencia": "ISO 13850 和 IEC 60204-1 cl. 10.7",
-   "exigencia": "红色执行机构配黄色底座；直接断开触点（IEC 60947-5-1 附录 K / IEC 60947-5-5）；0 类或 1 类停止。",
-   "especificacao": "按分析确定 0 类或 1 类急停；机器人单元最低 PLr = d（ISO 10218-2）。"
-  },
-  "L086": {
-   "categoria": "急停",
-   "referencia": "IEC 60204-1 cl. 9.2.3.4.2",
-   "exigencia": "急停复位不得使机器重新启动；重新启动须发出新的指令。",
-   "especificacao": "顺序：释放急停 → 复位 → 启动。"
-  },
-  "L087": {
-   "categoria": "急停",
-   "referencia": "0 类",
-   "exigencia": "立即切断执行机构电源的停止（非受控停止）。",
-   "especificacao": "在手册中注明每个停止功能的类别。变频器和伺服具备认证的 STO（注明 PL 和/或 SIL）。按 PLr 采用两个受监控的串联接触器或双通道 STO。调试时实测停止时间并记录。"
-  },
-  "L088": {
-   "categoria": "急停",
-   "referencia": "1 类",
-   "exigencia": "受控停止，制动时保持供能，停止后切断能量。",
-   "especificacao": ""
-  },
-  "L089": {
-   "categoria": "急停",
-   "referencia": "2 类",
-   "exigencia": "受控停止，执行机构保持供电。",
-   "especificacao": ""
-  },
-  "L090": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "NR-12 12.4.13 b)",
-   "exigencia": "操作装置位于危险区外；紧急时他人可操作；无意外触发风险；不产生额外风险；难以被规避。",
-   "especificacao": "操作盒位置按客户批准的布局确定。"
-  },
-  "L091": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "NR-12 12.4.2",
-   "exigencia": "机器通电时不得自动运行。",
-   "especificacao": "通电后仅在发出启动指令时才开始循环。"
-  },
-  "L092": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "NR-12 12.4.3 至 12.4.7",
-   "exigencia": "双手控制：同步操作（≤ 0.5 s）、受监控、松开任一按钮即中断信号、安全距离（ISO 13851 / NBR 14152）。",
-   "especificacao": "仅在适用时（如操作员在工位时夹具闭合）；按 ISO 13851 为 IIIC 型。"
-  },
-  "L093": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "NR-12 12.4.8",
-   "exigencia": "模式选择器每个位置可锁定，每个位置对应一种模式，优先于其他指令（急停除外），所选模式可见。",
-   "especificacao": "钥匙选择开关，或在 HMI 上通过密码/RFID 按权限选择。"
-  },
-  "L094": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "NR-12 12.4.9",
-   "exigencia": "设有锁定操作装置的系统，防止未授权人员使用。",
-   "especificacao": "HMI 用户登录；授权钥匙。"
-  },
-  "L095": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "NR-12 12.11.3.1",
-   "exigencia": "维护/调整模式：禁止自动运行；低速连续运动或限位运动；优先于其他指令。",
-   "especificacao": "手动模式低速运行（机器人 ≤ 250 mm/s），配三位使能开关。"
-  },
-  "L096": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "IEC 60204-1 cl. 9.2.3 和 10.9",
-   "exigencia": "启动、停止、运行模式和使能功能（三位：松开–使能–完全按下）。",
-   "especificacao": "示教器带三位使能和急停功能。"
-  },
-  "L097": {
-   "categoria": "启动与操作装置及运行模式",
-   "referencia": "NR-12 12.4.12",
-   "exigencia": "无线控制须防干扰。",
-   "especificacao": "无线示教器仅带认证的急停功能和通信监控。"
-  },
-  "L098": {
-   "categoria": "物理防护与联锁",
-   "referencia": "NR-12 12.5.1 / 12.5.1.1",
-   "exigencia": "危险区设固定和活动防护装置及安全装置；最小距离符合标准。",
-   "especificacao": "单元周边设围栏；高度和开口符合 ISO 13857（例如围栏 ≥ 1.8 m，并与危险区保持适当距离）。"
-  },
-  "L099": {
-   "categoria": "物理防护与联锁",
-   "referencia": "NR-12 12.5.4",
-   "exigencia": "固定防护：只能用工具拆卸。活动防护：无需工具即可打开，且带联锁。",
-   "especificacao": "围栏板用防脱螺钉固定；出入门带联锁。"
-  },
-  "L100": {
-   "categoria": "物理防护与联锁",
-   "referencia": "NR-12 12.5.6 a) 和 b)",
-   "exigencia": "每班进入超过一次 → 活动防护。若进入前危险已停止，采用普通联锁；若危险停止前即可进入，采用带锁定的联锁。",
-   "especificacao": "焊接单元门带锁定（防护锁定）——机器人和转台有惯性。"
-  },
-  "L101": {
-   "categoria": "物理防护与联锁",
-   "referencia": "NR-12 12.5.6.1",
-   "exigencia": "联锁装置串联连接须符合 ISO/TR 24119（故障屏蔽）。",
-   "especificacao": "优先采用带独立诊断（OSSD）的开关，或按 ISO/TR 24119 进行分析。"
-  },
-  "L102": {
-   "categoria": "物理防护与联锁",
-   "referencia": "NR-12 12.5.7 / 12.5.8",
-   "exigencia": "仅在防护关闭（并锁定）时运行；打开即停止；仅关闭防护不得重新启动机器。",
-   "especificacao": "关门后复位；通过新的指令重新启动。"
-  },
-  "L103": {
-   "categoria": "物理防护与联锁",
-   "referencia": "NR-12 12.5.11",
-   "exigencia": "防护坚固、无夹点、无锐边、耐环境、难以规避、能阻止进入、正向作用。",
-   "especificacao": "喷涂金属网；带滤光的观察窗以阻挡焊接辐射。"
-  },
-  "L104": {
-   "categoria": "物理防护与联锁",
-   "referencia": "ISO 14119 / ISO 14120",
-   "exigencia": "联锁装置的选择（1 至 4 型、编码）和防护措施设计。",
-   "especificacao": "高编码或 RFID 开关；安全等级符合 ISO 14119。"
-  },
-  "L105": {
-   "categoria": "物理防护与联锁",
-   "referencia": "NR-12 12.5.16",
-   "exigencia": "防护装置和安全装置是机器的组成部分，不是选配项。",
-   "especificacao": "报价中不得将任何安全功能列为选配。"
-  },
-  "L106": {
-   "categoria": "光幕、扫描仪与复位",
-   "referencia": "NR-12 附录 I 和 ISO 13855",
-   "exigencia": "最小距离 S = K × T + C。垂直光幕：K = 2000 mm/s（S ≤ 500 mm）或 1600 mm/s（S > 500 mm）；C 按光幕分辨率（14 mm 为 0 mm；20 mm 为 80 mm；30 mm 为 130 mm；40 mm 为 240 mm；40 mm 以上为 850 mm）。",
-   "especificacao": "按实测停止时间提交每个光幕/扫描仪的 S 计算书。"
-  },
-  "L107": {
-   "categoria": "光幕、扫描仪与复位",
-   "referencia": "NR-12 附录 I 1.2",
-   "exigencia": "光幕与机器之间不得有盲区。",
-   "especificacao": "光束与危险点之间有容纳人员的空间时，增设水平扫描仪或附加光幕。"
-  },
-  "L108": {
-   "categoria": "光幕、扫描仪与复位",
-   "referencia": "IEC 61496-1/-2/-3 和 IEC 62046",
-   "exigencia": "ESPE 4 型（光幕）/ 3 型（扫描仪）；应用与屏蔽（muting）。",
-   "especificacao": "人工上下料工位使用 4 型光幕；仅在经分析并有信号提示时才允许屏蔽。"
-  },
-  "L109": {
-   "categoria": "光幕、扫描仪与复位",
-   "referencia": "NR-12 12.5.13.3",
-   "exigencia": "若允许人员停留在防护区内：须有人员检测，或入口处设安全传感器并手动复位。",
-   "especificacao": "单元入口设区域扫描仪，或在单元外手动复位。"
-  },
-  "L110": {
-   "categoria": "光幕、扫描仪与复位",
-   "referencia": "NR-12 12.5.13.1 / 12.5.13.2",
-   "exigencia": "复位按钮须能看清整个区域；否则须有传感器检测或双重复位。",
-   "especificacao": "复位按钮设在可看清整个单元的位置；摄像头或镜子不能替代传感器。"
-  },
-  "L111": {
-   "categoria": "光幕、扫描仪与复位",
-   "referencia": "NR-12 12.5.3 / 12.5.3.1",
-   "exigencia": "风险评估要求时须手动复位；在安全复位前保持停机状态。",
-   "especificacao": "所有可全身进入的 ESPE 均须手动复位。"
-  },
-  "L112": {
-   "categoria": "光幕、扫描仪与复位",
-   "referencia": "ISO 10218-2（转台）",
-   "exigencia": "转台旋转和焊接时，上下料工位与焊接区须有物理隔离。",
-   "especificacao": "转台上设焊接挡板/帘，操作员在场时转台联锁。"
-  },
-  "L113": {
-   "categoria": "安全控制系统 - PL 与类别",
-   "referencia": "NR-12 12.1.11",
-   "exigencia": "符合 NBR ISO 13849-1 和 -2 的控制系统视为符合 NR-12。",
-   "especificacao": "按 ISO 13849-1（或 IEC 62061）设计安全功能。"
-  },
-  "L114": {
-   "categoria": "安全控制系统 - PL 与类别",
-   "referencia": "NR-12 12.5.5",
-   "exigencia": "电源波动、断电和恢复供电时保持安全状态。",
-   "especificacao": "FAT/SAT 中进行断电测试。"
-  },
-  "L115": {
-   "categoria": "安全控制系统 - PL 与类别",
-   "referencia": "NR-12 12.5.17",
-   "exigencia": "可要求提供由合格专业人员编制的葡萄牙语安全系统设计或图纸。",
-   "especificacao": "提供葡萄牙语安全电路图。"
-  },
-  "L116": {
-   "categoria": "安全控制系统 - PL 与类别",
-   "referencia": "ISO 13849-2",
-   "exigencia": "安全功能验证（分析、测试、故障注入）。",
-   "especificacao": "提交验证计划和报告。"
-  },
-  "L117": {
-   "categoria": "工业机器人与单元集成",
-   "referencia": "NR-12 12.1.12",
-   "exigencia": "符合 ISO 10218-1、ISO 10218-2 和 ISO/TS 15066 的机器人系统视为符合 NR-12。",
-   "especificacao": "机器人（ISO 10218-1）和集成单元（ISO 10218-2）的符合性声明。"
-  },
-  "L118": {
-   "categoria": "工业机器人与单元集成",
-   "referencia": "ISO 10218-1",
-   "exigencia": "机器人要求：手动模式降速（TCP ≤ 250 mm/s）、示教器三位使能装置、急停与保护性停止、空间限制。",
-   "especificacao": "机器人具备认证的安全功能（如安全区域、安全软件轴限位）。"
-  },
-  "L119": {
-   "categoria": "工业机器人与单元集成",
-   "referencia": "ISO 10218-2",
-   "exigencia": "单元设计：限制空间与操作空间、围护、出入口、上下料接口、外围设备（变位机、焊接电源、送丝机）集成。",
-   "especificacao": "布局图标出机器人的最大、限制和操作空间；安全区域已配置并验证。"
-  },
-  "L120": {
-   "categoria": "工业机器人与单元集成",
-   "referencia": "ISO/TS 15066",
-   "exigencia": "协作应用：按身体部位的力和压力限值。",
-   "especificacao": "如为协作应用：提供力/压力测量数据。由于电弧和烟尘，电弧焊很少采用协作方式。"
-  },
-  "L121": {
-   "categoria": "工业机器人与单元集成",
-   "referencia": "ISO 11161",
-   "exigencia": "集成制造系统：任务区域、分区停止、产线运行模式。",
-   "especificacao": "划分独立区域（如一个工位维护时其他工位继续运行）。"
-  },
-  "L122": {
-   "categoria": "工业机器人与单元集成",
-   "referencia": "NR-12 12.5.13.3",
-   "exigencia": "防护区内设急停及解救人员的措施。",
-   "especificacao": "内部急停及带逃生解锁的门锁。"
-  },
-  "L123": {
-   "categoria": "工业机器人与单元集成",
-   "referencia": "NR-12 12.11.3.1",
-   "exigencia": "特殊维护模式：低速、连续操作。",
-   "especificacao": "仅在 T1（降速）模式下示教编程。"
-  },
-  "L124": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "IEC 60974-1",
-   "exigencia": "电弧焊电源安全：限制空载电压、高电击风险环境用“S”标志、热保护、防护等级。",
-   "especificacao": "焊接电源经 IEC 60974-1 认证并带“S”标志；最低 IP23（标准典型值）。"
-  },
-  "L125": {
-   "categoria": "焊接工艺专项要求",
+   "exigencia": "泄漏电流 > 10 mA：PE ≥ 10 mm² 铜、双 PE 或连续性监测",
+   "especificacao": "供应商须提供设备的总泄漏电流（变频器、EMC 滤波器）。若超过 10 mA，保护导体须至少 10 mm² 铜、双重设置或设连续性监测并自动切断，电柜须贴警告标签（ABNT NBR IEC 60204-1 第 8.2.6 条）。"
+  },
+  "ATR-04": {
+   "categoria": "接地与等电位联结",
+   "referencia": "NR-12 12.3.2 | IEC 60204-1 cl. 8.2.1; NBR 5410 6.4.4",
+   "exigencia": "结构等电位联结：机器人、工作台、变位机、围栏和桥架",
+   "especificacao": "单元的所有金属结构（机器人、工作台、变位机、围栏、桥架和底座）须等电位联结并连接到 PE，并在接地图中注明（NR-12 12.3.2；ABNT NBR IEC 60204-1 第 8.2.1 条）。"
+  },
+  "ATR-05": {
+   "categoria": "接地与等电位联结",
+   "referencia": "IEC 60204-1 cl. 8.4 和 附录 H",
+   "exigencia": "功能接地（EMC）与 PE 分开，并在规定点连接",
+   "especificacao": "屏蔽层和信号参考须连接到铜质功能接地母排，并在图纸规定的单点与 PE 相连（ABNT NBR IEC 60204-1 第 8.4 条及附录 H）。"
+  },
+  "ATR-06": {
+   "categoria": "接地与等电位联结",
+   "referencia": "NR-10 10.3.6 和 10.5.1 d) | 新版 NR-10（2027-06-01）: 10.4.6 和 10.13.1",
+   "exigencia": "主电柜内的临时接地点",
+   "especificacao": "主电柜须在总隔离开关下游设置固定的临时接地点，并在图纸和电柜上标明（NR-10 10.3.6 和 10.5.1 d) / 新版 10.4.6 和 10.13.1）。"
+  },
+  "ATR-07": {
+   "categoria": "接地与等电位联结",
+   "referencia": "NR-10 10.3.5 | 新版 NR-10（2027-06-01）: 10.4.5",
+   "exigencia": "在可行时，隔离装置带固定的等电位联结和接地装置",
+   "especificacao": "在技术和经济可行时，隔离装置须集成被隔离回路的固定等电位联结和接地装置；如未采用，须在设计说明中说明理由（NR-10 10.3.5 / 新版 10.4.5）。"
+  },
+  "ATR-08": {
+   "categoria": "接地与等电位联结",
    "referencia": "IEC 60974-9",
-   "exigencia": "安装与使用：回流回路、工件接地、电缆、电击和杂散电流危险。",
-   "especificacao": "按标准安装并定期检查，保留记录。"
+   "exigencia": "焊接电流不得经 PE、屏蔽层或结构返回（专用回路线）",
+   "especificacao": "焊接回路须有专用且尺寸合适的回路线，在工件/夹具附近连接，并使焊接回路与机器人及电柜的 PE 绝缘，确保焊接电流不经保护导体、屏蔽层或结构流动（IEC 60974-9）。"
   },
-  "L126": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "IEC 60974-10",
-   "exigencia": "焊接设备电磁兼容（工业 A 类）。",
-   "especificacao": "焊接电源 EMC 声明；电源与敏感设备的距离。"
+  "COR-01": {
+   "categoria": "导线颜色与标识",
+   "referencia": "NR-10 10.3.9 c) | 新版 NR-10（2027-06-01）: 10.4.9 b) | IEC 60204-1 cl. 13.2.2; NBR 5410 6.1.5.3.2",
+   "exigencia": "保护导体为黄绿色",
+   "especificacao": "保护导体须在全长上仅用黄绿双色标识（ABNT NBR IEC 60204-1 第 13.2.2 条；ABNT NBR 5410 第 6.1.5.3.2 条）。"
   },
-  "L127": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "IEC 62135-1",
-   "exigencia": "电阻焊设备安全。",
-   "especificacao": "使用点焊钳或点焊工位时适用。"
+  "COR-02": {
+   "categoria": "导线颜色与标识",
+   "referencia": "NR-10 10.3.9 c) | 新版 NR-10（2027-06-01）: 10.4.9 b) | IEC 60204-1 cl. 13.2.3; NBR 5410 6.1.5.3.1",
+   "exigencia": "中性线为浅蓝色",
+   "especificacao": "如有中性线，须用浅蓝色标识，存在混淆可能时该颜色不得用于其他功能（ABNT NBR IEC 60204-1 第 13.2.3 条；ABNT NBR 5410 第 6.1.5.3.1 条）。"
   },
-  "L128": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "NR-12 12.10.1 和 12.10.2 / NR-9",
-   "exigencia": "附加危险：化学因素（烟尘）、非电离辐射（电弧紫外/红外）、噪声、高温、热表面；优先采取从源头消除的控制措施。",
-   "especificacao": "焊枪处或排烟罩除尘；提供风量和效率；调试时测量烟尘。"
+  "COR-03": {
+   "categoria": "导线颜色与标识",
+   "referencia": "NR-10 10.3.9 c) | 新版 NR-10（2027-06-01）: 10.4.9 b) | IEC 60204-1 cl. 13.2.4",
+   "exigencia": "交直流动力为黑色；交流控制为红色；直流控制为蓝色；例外回路为橙色",
+   "especificacao": "导线颜色须符合 ABNT NBR IEC 60204-1 第 13.2.4 条：交流和直流动力回路为黑色；交流控制为红色；直流控制为（深）蓝色；例外回路为橙色。24 Vdc 控制的 0 V 为 蓝色带白色条纹。所采用的约定须在图纸图例中说明。"
   },
-  "L129": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "NR-15 和 NR-9",
-   "exigencia": "化学因素（如锰、铬）和噪声的接触限值。",
-   "especificacao": "在手册中注明满负荷时的排放水平（NR-12 12.13.4 h）。"
+  "COR-04": {
+   "categoria": "导线颜色与标识",
+   "referencia": "NR-10 10.3.9 c) | 新版 NR-10（2027-06-01）: 10.4.9 b) | IEC 60204-1 cl. 13.2.1",
+   "exigencia": "图纸中有颜色图例/颜色表",
+   "especificacao": "图纸须包含图例页，说明所采用的导线颜色和标识约定，并与实际安装一致（ABNT NBR IEC 60204-1 第 13.2.1 条；NR-10 10.3.9 c) / 10.4.9 b)）。"
   },
-  "L130": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "ISO 25980 / ISO 21904-1",
-   "exigencia": "透明焊接帘和屏；焊接烟尘收集和过滤设备。",
-   "especificacao": "配合适滤光的屏和帘；过滤器标明效率。"
+  "COR-05": {
+   "categoria": "导线颜色与标识",
+   "referencia": "NR-10 10.3.9 c) | 新版 NR-10（2027-06-01）: 10.4.9 b) | IEC 60204-1 cl. 13.2.1",
+   "exigencia": "导线两端按图纸标识（线号）",
+   "especificacao": "每根导线两端须用永久性标记（号码管）标注图纸线号（ABNT NBR IEC 60204-1 第 13.2.1 条；NR-10 10.3.9 c) / 10.4.9 b)）。"
   },
-  "L131": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "NR-12 12.10.3 和 12.10.4 / NR-23",
-   "exigencia": "防火及防热表面烫伤。",
-   "especificacao": "区域内无可燃物；附近配灭火器；热防护和热表面警示标志。"
+  "CAB-01": {
+   "categoria": "导线与选型",
+   "referencia": "NR-12 12.3.4 a) | IEC 60204-1 cl. 12.2",
+   "exigencia": "铜导线；固定敷设用 5 类软线，运动部位用 6 类",
+   "especificacao": "导线须全部为铜质，电柜和机器上使用 5 类软导线，拖链和机器人上使用 6 类（高柔性）导线（ABNT NBR IEC 60204-1 第 12.2 条；NR-12 12.3.4 a)）。"
   },
-  "L132": {
-   "categoria": "焊接工艺专项要求",
-   "referencia": "NR-12 12.7.6",
-   "exigencia": "压缩气瓶存放于通风良好处，防倾倒、防热、防撞击。",
-   "especificacao": "带链条的气瓶架；优先采用管道供气。"
+  "CAB-02": {
+   "categoria": "导线与选型",
+   "referencia": "IEC 60204-1 cl. 12.4 Tab. 5; NBR 5410 6.2.6",
+   "exigencia": "各类回路的最小截面积",
+   "especificacao": "最小截面积须符合 ABNT NBR IEC 60204-1 表 5 及客户标准：电柜外动力 ≥ 1.5 mm²；控制电柜外 ≥ 0.75 mm²、电柜内 ≥ 0.5 mm²。AWG 规格须在图纸中换算为 mm²。"
   },
-  "L133": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "NR-12 12.7.1 / 12.7.2",
-   "exigencia": "保护软管和承压部件免受撞击；破裂或泄漏不得导致事故。",
-   "especificacao": "软管防焊接飞溅（护套）；远离焊枪敷设。"
+  "CAB-03": {
+   "categoria": "导线与选型",
+   "referencia": "IEC 60204-1 cl. 12.5; NBR 5410 6.2.7",
+   "exigencia": "压降 ≤ 5%（机器）及设施末端回路 ≤ 4%",
+   "especificacao": "计算书须证明从电源点到负载的压降 ≤ 5%（ABNT NBR IEC 60204-1 第 12.5 条），设施负责的末端回路压降 ≤ 4%（ABNT NBR 5410 第 6.2.7 条）。"
   },
-  "L134": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "NR-12 12.7.3",
-   "exigencia": "软管标明最大允许压力。",
-   "especificacao": "软管带制造商标识。"
+  "CAB-04": {
+   "categoria": "导线与选型",
+   "referencia": "NR-12 12.3.4 b) 和 c) | IEC 60204-1 cl. 12.6",
+   "exigencia": "拖链及扭转（机器人）用认证电缆",
+   "especificacao": "运动电缆须经制造商认证适用于拖链和/或扭转工况，并满足最小弯曲半径和拉力要求（ABNT NBR IEC 60204-1 第 12.6 条；NR-12 12.3.4）。"
   },
-  "L135": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "NR-12 12.7.4",
-   "exigencia": "不得超过最大压力；压力下降或真空丧失不得造成危险。",
-   "especificacao": "带压力表的调压阀、低压开关，夹具上的单向阀确保不会打开。"
+  "CAB-05": {
+   "categoria": "导线与选型",
+   "referencia": "NR-12 12.3.4 a) 至 f) | IEC 60332-1; IEC 60204-1 cl. 12.1",
+   "exigencia": "阻燃、耐油/耐磨/耐热电缆，远离运动部件",
+   "especificacao": "导线须阻燃（IEC 60332-1）、耐油、耐磨、耐热，在焊枪附近有防飞溅保护，并远离运动部件和锐边敷设（NR-12 12.3.4）。"
   },
-  "L136": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "NR-12 12.7.5",
-   "exigencia": "断开能源时，储罐和蓄能器内的残余压力不得造成风险。",
-   "especificacao": "可挂锁的截止阀带排气阀 + 软启动。"
+  "CAB-06": {
+   "categoria": "导线与选型",
+   "referencia": "IEC 60974-1; IEC 60974-9",
+   "exigencia": "焊接电缆及回路线按电流和负载持续率选型",
+   "especificacao": "供应商须在计算书中注明焊接电缆和回路线截面积，并与焊接电源的电流和负载持续率相匹配（IEC 60974-1）。"
   },
-  "L137": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "NR-12 12.7.8",
-   "exigencia": "除特定标准另有规定外，以下视为安全：力 ≤ 150 N、接触压力 ≤ 50 N/cm²、能量 ≤ 10 J。",
-   "especificacao": "操作员可触及的夹具在靠近阶段降压或加防护。"
+  "ENC-01": {
+   "categoria": "敷设、分隔与标识",
+   "referencia": "IEC 60204-1 cl. 13.1.1; IEC 60947-7-1",
+   "exigencia": "可靠连接：IEC 60947-7-1 端子、软线加管型端子、每端子一根导线",
+   "especificacao": "连接须防松动，端子符合 IEC 60947-7-1，软导线加管型端子，每个端子一根导线，除非端子设计允许多根（ABNT NBR IEC 60204-1 第 13.1.1 条）。"
   },
-  "L138": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "ISO 4414 / ISO 4413",
-   "exigencia": "气动和液压系统的通用安全要求。",
-   "especificacao": "提供符合 ISO 1219 的气动原理图。"
+  "ENC-02": {
+   "categoria": "敷设、分隔与标识",
+   "referencia": "NR-10 10.3.3.1 | 新版 NR-10（2027-06-01）: 10.4.3.1 | IEC 60204-1 cl. 13.1.3 和 附录 H",
+   "exigencia": "不同用途回路（动力、控制、信号、网络）须标识并分开",
+   "especificacao": "不同用途的回路（动力、控制、信号、通讯/工业网络）须标识并分开敷设——使用不同桥架或隔板——除非技术允许共用，且绝缘按最高电压选取（NR-10 10.3.3.1 / 新版 10.4.3.1；ABNT NBR IEC 60204-1 第 13.1.3 条）。"
   },
-  "L139": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "ISO 14118",
-   "exigencia": "防止意外启动——隔离并释放所有能量。",
-   "especificacao": "按工位列出能源及隔离点（LOTO 依据）。"
+  "ENC-03": {
+   "categoria": "敷设、分隔与标识",
+   "referencia": "IEC 60204-1 附录 H",
+   "exigencia": "变频器/伺服电机电缆屏蔽并 360° 接地",
+   "especificacao": "变频器和伺服驱动器的电机电缆须屏蔽，屏蔽层两端 360° 接地，并与信号和网络电缆物理分开（ABNT NBR IEC 60204-1 附录 H）。"
   },
-  "L140": {
-   "categoria": "气动、液压与残余能量",
-   "referencia": "NR-12 12.11.3 d) 和 e)",
-   "exigencia": "对由气动或液压支撑的部件采取附加措施；用机械锁防止铰接部件回落。",
-   "especificacao": "变位机和翻转装置维护时使用垫块/机械锁。"
+  "ENC-04": {
+   "categoria": "敷设、分隔与标识",
+   "referencia": "IEC 60204-1 cl. 13.4 和 13.5",
+   "exigencia": "桥架封闭、接地，填充率 ≤ 40% 并留余量",
+   "especificacao": "外壳外的电缆须敷设在带盖、接地、无锐边的金属桥架中，填充率 ≤ 40%，预留 20% 扩展余量（ABNT NBR IEC 60204-1 第 13.4 和 13.5 条；客户标准）。"
   },
-  "L141": {
+  "ENC-05": {
+   "categoria": "敷设、分隔与标识",
+   "referencia": "NR-12 12.3.5 d); NR-10 10.3.9 c) | 新版 NR-10（2027-06-01）: 10.4.9 b) | IEC 81346-1/-2; IEC 60445",
+   "exigencia": "元件位号（IEC 81346）在图纸、电柜和标牌间一致",
+   "especificacao": "所有元件须按 IEC 81346 命名（例：=A1+CP1-Q1），图纸、电柜标牌和材料清单中的位号一致，确保回路的保护和标识（NR-12 12.3.5 d)；NR-10 10.3.9 c) / 10.4.9 b)）。"
+  },
+  "PNL-01": {
+   "categoria": "电气柜与外壳",
+   "referencia": "NR-12 12.3.5 e) | IEC 60204-1 cl. 11.3 (最低 IP22); IEC 60529",
+   "exigencia": "外壳防护等级与环境相适应",
+   "especificacao": "外壳最低防护等级须为 IP54（IEC 60529），焊接工艺附近的现场接线盒为 IP65，并在图纸和材料清单中注明（NR-12 12.3.5 e)；客户标准高于 ABNT NBR IEC 60204-1 第 11.3 条的 IP22 最低要求）。"
+  },
+  "PNL-02": {
+   "categoria": "电气柜与外壳",
+   "referencia": "NR-12 12.3.5 a) 和 b); NR-10 10.10.1 | 新版 NR-10（2027-06-01）: 10.7.7 和 10.7.7.1 | IEC 60204-1 cl. 16.2.1 (ISO 7010 W012)",
+   "exigencia": "电柜门保持关闭、带钥匙锁、触电警告及限制进入",
+   "especificacao": "每扇电柜门须贴触电危险标志（ISO 7010 W012）、电压及仅限授权人员进入的标识，配钥匙锁，非作业时保持关闭（NR-12 12.3.5 a) 和 b)；NR-10 10.10.1 / 新版 10.7.7 和 10.7.7.1，新版增加了电弧警告）。"
+  },
+  "PNL-03": {
+   "categoria": "电气柜与外壳",
+   "referencia": "IEC 60204-1 cl. 11.2.1",
+   "exigencia": "控制元件安装高度 0.4 m 至 2.0 m；端子 ≥ 0.2 m",
+   "especificacao": "控制设备须安装在维护地面以上 0.4 m 至 2.0 m，端子至少高于 0.2 m，布局须在装配前经客户批准（ABNT NBR IEC 60204-1 第 11.2.1 条）。"
+  },
+  "PNL-04": {
+   "categoria": "电气柜与外壳",
+   "referencia": "IEC 61439-1 和 -2",
+   "exigencia": "经验证的开关设备组件（温升、短路、电气间隙）",
+   "especificacao": "电柜须为按 ABNT NBR IEC 61439-1 和 -2 验证的成套设备，并提供设计验证和例行验证报告（温升、短路耐受能力和绝缘距离）。"
+  },
+  "PNL-05": {
+   "categoria": "电气柜与外壳",
+   "referencia": "IEC 60204-1 cl. 4.4.3; IEC TR 60890",
+   "exigencia": "电柜热管理及空间余量",
+   "especificacao": "供应商须提供电柜热计算（IEC TR 60890），配置适合环境温度 5 至 40 °C 的通风或空调，滤网便于维护，导轨至少预留 20% 空间。"
+  },
+  "PNL-06": {
+   "categoria": "电气柜与外壳",
+   "referencia": "NR-12 12.3.5 c); NR-10 10.4.4.1 | IEC 60204-1 cl. 11.4 和 11.5",
+   "exigencia": "内部布置：专用、无杂物、图纸袋、照明和维修插座",
+   "especificacao": "外壳须专用于电气设备，不得放置无关物品，配有存放最新图纸的图纸袋、内部照明和带剩余电流保护的维修插座（NR-12 12.3.5 c)；NR-10 10.4.4.1；ABNT NBR IEC 60204-1 第 11.4 条）。"
+  },
+  "PNL-07": {
+   "categoria": "电气柜与外壳",
+   "referencia": "新版 NR-10（2027-06-01）: 10.4.12 和 10.7.7.1 | IEEE 1584; NFPA 70E （参考）",
+   "exigencia": "入射能量（电弧闪络）研究及警告标签",
+   "especificacao": "对于 2027 年 6 月 1 日起调试的设备，供应商须提供主电柜的入射能量研究，并张贴注明入射能量和安全距离的电弧警告标签（NR-10 新版 10.4.12 和 10.7.7.1）。"
+  },
+  "CMD-01": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.4.1 | IEC 60204-1 cl. 10.1",
+   "exigencia": "控制装置位于危险区外、紧急时可由他人操作并防误操作",
+   "especificacao": "启动、操作和停止装置须安装在危险区外，紧急时可由他人操作，防止误操作且难以规避，位置按客户批准的布局确定（NR-12 12.4.1）。"
+  },
+  "CMD-02": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.4.2 和 12.5.5 | IEC 60204-1 cl. 7.5",
+   "exigencia": "通电或恢复供电后仅能通过有意命令启动",
+   "especificacao": "设备通电或断电后恢复供电时不得自动启动；重新运行须手动复位并发出新的启动命令（NR-12 12.4.2 和 12.5.5；ABNT NBR IEC 60204-1 第 7.5 条）。须在 FAT/SAT 中进行断电测试。"
+  },
+  "CMD-03": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.4.1 | IEC 60204-1 cl. 10.2.1 和 10.7.3; ISO 13850",
+   "exigencia": "按钮颜色：急停红底黄；启动不得为红色；复位蓝色；停止黑色",
+   "especificacao": "按钮须符合 ABNT NBR IEC 60204-1 第 10.2.1 条：启动/接通为白色（优先）、绿色、灰色或黑色，不得为红色，并为平头或带护圈以防误触；停止为黑色（优先）；复位为蓝色；急停为黄底红色（10.7.3；ISO 13850）。交替动作按钮不得为红色、黄色或绿色。"
+  },
+  "CMD-04": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.12.1 | IEC 60204-1 cl. 10.3.2",
+   "exigencia": "指示灯和三色灯塔采用标准颜色，并设启动前声响报警",
+   "especificacao": "每个单元须设灯塔：红色——急停；黄色——异常；蓝色——操作员必须操作；绿色——正常运行；白色——设备带电/中性（ABNT NBR IEC 60204-1 第 10.3.2 条），并对自动循环和转台运动设启动前声响信号（NR-12 12.12.1）。"
+  },
+  "CMD-05": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.4.8 | IEC 60204-1 cl. 9.2.3",
+   "exigencia": "模式选择开关可锁定、每个位置一种模式、具有优先权且选择可见",
+   "especificacao": "运行模式选择开关须在每个位置均可锁定（钥匙或带权限等级的密码/RFID），每个位置对应单一模式，优先于其他控制（急停除外），并在 HMI 和指示灯上显示所选模式（NR-12 12.4.8）。"
+  },
+  "CMD-06": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.4.9 | IEC 60204-1 cl. 9.2.3",
+   "exigencia": "操作装置防止未经授权使用",
+   "especificacao": "设备须具备防止未经授权人员使用的锁定手段（HMI 用户登录和/或使能钥匙开关）（NR-12 12.4.9）。"
+  },
+  "CMD-07": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.11.3.1 | IEC 60204-1 cl. 9.2.3 和 10.9",
+   "exigencia": "维护/调整模式：禁用自动、点动、低速、三位使能装置",
+   "especificacao": "维护/调整模式须禁用自动模式，仅允许以点动方式低速（机器人 TCP ≤ 250 mm/s）或有限运动，配三位使能装置，并优先于除急停外的其他控制（NR-12 12.11.3.1；ABNT NBR IEC 60204-1 第 10.9 条）。"
+  },
+  "CMD-08": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.4.3 至 12.4.7 | ISO 13851 (tipo IIIC); NBR 14152",
+   "exigencia": "同步并受监控的双手控制（适用时）",
+   "especificacao": "双手控制须为 IIIC 型（ISO 13851），同步动作（≤ 0.5 s），由安全继电器/安全 PLC 监控，并按 ISO 13855 计算的安全距离安装（NR-12 12.4.3 至 12.4.7）。"
+  },
+  "CMD-09": {
+   "categoria": "控制、运行模式与指示灯",
+   "referencia": "NR-12 12.4.12 | IEC 60204-1 cl. 9.2.7",
+   "exigencia": "无线控制具备通讯监控和经认证的急停",
+   "especificacao": "无线电控制须防干扰，监控通讯并在信号丢失时安全停机，具备经认证的急停功能（NR-12 12.4.12；ABNT NBR IEC 60204-1 第 9.2.7 条）。"
+  },
+  "EMG-01": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.6.1 | IEC 60204-1 cl. 10.7; ISO 13850",
+   "exigencia": "设有急停装置（不得用作启动）",
+   "especificacao": "设备须在每个操作面板、HMI、示教器、单元入口和上料工位设急停装置，且不得用作启动装置（NR-12 12.6.1；ISO 13850）。"
+  },
+  "EMG-02": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.6.2 | ISO 13850",
+   "exigencia": "急停数量及位置（易于接近、可见，受保护区内亦须设置）",
+   "especificacao": "急停须易于接近和看见、无遮挡，任何操作点到急停的最大步行距离为 10 m；人员可能停留在受保护区内时，区内亦须设急停按钮（NR-12 12.6.2）。"
+  },
+  "EMG-03": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.6.3 | IEC 60204-1 cl. 9.4; ISO 13849-1",
+   "exigencia": "急停回路采用安全继电器或安全 PLC，独立于标准 PLC 并具有优先权",
+   "especificacao": "急停回路须由经认证的安全继电器或安全 PLC 实现，独立于标准 PLC，优先于所有控制，并在所有运行模式下有效（NR-12 12.6.3；ABNT NBR ISO 13849-1）。"
+  },
+  "EMG-04": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.6.3 | IEC 60947-5-1 附录 K; IEC 60947-5-5",
+   "exigencia": "执行器采用直接（强制）断开触点",
+   "especificacao": "急停按钮须具有符合 IEC 60947-5-1 附录 K / IEC 60947-5-5 的直接断开触点，执行器自锁，仅能通过有意的手动操作（旋转或拉出）解除（NR-12 12.6.3 和 12.6.5）。"
+  },
+  "EMG-05": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.6.3 | IEC 60204-1 cl. 9.2.2 和 9.2.3.4.2",
+   "exigencia": "每个停止功能注明停止类别（0 或 1）",
+   "especificacao": "供应商须在图纸和手册中注明每个停止功能的停止类别（0、1 或 2，依 ABNT NBR IEC 60204-1 第 9.2.2 条）；急停根据风险评估为 0 类或 1 类。"
+  },
+  "EMG-06": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.1.11 | ISO 13849-1 (Cat. 3/4)",
+   "exigencia": "冗余与监控：双通道、串联受监控接触器或双通道 STO",
+   "especificacao": "安全停止功能须具有与 PLr 相适应的冗余受监控架构（两个串联接触器并监控镜像触点，或经认证的双通道 STO），符合 ABNT NBR ISO 13849-1（NR-12 12.1.11）。"
+  },
+  "EMG-07": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.6.5 和 12.6.8 | IEC 60204-1 cl. 9.2.3.4.2",
+   "exigencia": "排除原因后手动复位；复位不重新启动循环",
+   "especificacao": "急停须手动复位，且仅在排除原因后进行；复位不得重新启动循环，须发出新的启动命令（顺序：解除急停 → 复位 → 启动）（NR-12 12.6.5 和 12.6.8；ABNT NBR IEC 60204-1 第 9.2.3.4.2 条）。"
+  },
+  "EMG-08": {
+   "categoria": "急停",
+   "referencia": "NR-12 12.6.4 | ISO 13850",
+   "exigencia": "急停不得产生额外危险（如夹具不得打开而掉落工件）",
+   "especificacao": "触发急停不得影响其他安全系统或产生额外危险；如夹具打开可能使工件脱落，气动夹具和执行器须保持位置（中封阀/单向阀）（NR-12 12.6.4）。"
+  },
+  "SEG-01": {
+   "categoria": "安全相关控制系统（PL/SIL）",
+   "referencia": "NR-12 12.1.11 和 12.5.2 b) | ISO 13849-1; IEC 62061",
+   "exigencia": "安全功能确定 PLr/SIL 并在图纸中注明",
+   "especificacao": "安全功能须按 ABNT NBR ISO 13849-1（或 IEC 62061）设计，PLr 由风险评估确定（机器人单元最低 PL d），并在安全回路图中注明（NR-12 12.1.11 和 12.5.2 b)）。"
+  },
+  "SEG-02": {
+   "categoria": "安全相关控制系统（PL/SIL）",
+   "referencia": "NR-12 12.5.5 | ISO 13849-1",
+   "exigencia": "电源波动、中断和恢复时保持安全状态",
+   "especificacao": "安全相关元件在电源波动、中断和恢复时须保持安全状态，并在 FAT/SAT 中通过测试证明（NR-12 12.5.5）。"
+  },
+  "SEG-03": {
+   "categoria": "安全相关控制系统（PL/SIL）",
+   "referencia": "NR-12 12.5.17 和 12.5.2 b)",
+   "exigencia": "安全系统图纸为葡萄牙语，由具备资质的工程师负责",
+   "especificacao": "供应商须交付葡萄牙语的安全系统图纸和规格，由合法资质专业人员承担技术责任并附 ART（NR-12 12.5.2 b) 和 12.5.17）。"
+  },
+  "SEG-04": {
+   "categoria": "安全相关控制系统（PL/SIL）",
+   "referencia": "NR-12 12.1.11 | IEC 61800-5-2; ISO 13849-1",
+   "exigencia": "用于安全功能的变频器和伺服具备经认证的 STO（注明 PL/SIL）",
+   "especificacao": "参与安全功能的变频器和伺服驱动器须具备经认证的 STO（IEC 61800-5-2），由制造商注明 PL/SIL，并采用双通道接线（NR-12 12.1.11）。"
+  },
+  "SEG-05": {
+   "categoria": "安全相关控制系统（PL/SIL）",
+   "referencia": "NR-12 12.1.9 和 12.1.11 | ISO 12100; ISO 13849-2",
+   "exigencia": "风险评估及安全功能验证",
+   "especificacao": "供应商须在 FAT 前交付风险评估报告（ABNT NBR ISO 12100）、各功能的 PL 计算（如 SISTEMA 报告）以及含故障注入的验证计划和报告（ABNT NBR ISO 13849-2）（NR-12 12.1.9 和 12.1.11）。"
+  },
+  "PRO-01": {
+   "categoria": "防护装置与联锁",
+   "referencia": "NR-12 12.5.1, 12.5.6 和 12.5.7 | ISO 14119; ISO 14120",
+   "exigencia": "活动防护装置联锁；打开即停止；关闭不重新启动",
+   "especificacao": "危险区须设固定防护装置（仅能用工具拆卸）及带 ISO 14119 联锁装置的活动防护门，打开时停止危险运动；关闭防护门不得重新启动设备，须复位并发出新的启动命令（NR-12 12.5.1、12.5.6 和 12.5.7）。"
+  },
+  "PRO-02": {
+   "categoria": "防护装置与联锁",
+   "referencia": "NR-12 12.5.6 b) 和 12.5.8 | ISO 14119",
+   "exigencia": "停机后危险仍存在（惯性）时采用带锁定的联锁",
+   "especificacao": "通往有惯性运动区域（机器人、转台、变位机）的门须采用带防护锁定的联锁，仅在确认安全停止后解锁（NR-12 12.5.6 b) 和 12.5.8；ISO 14119）。"
+  },
+  "PRO-03": {
+   "categoria": "防护装置与联锁",
+   "referencia": "NR-12 12.5.6.1 | ISO/TR 24119",
+   "exigencia": "串联联锁须评估故障屏蔽",
+   "especificacao": "串联连接的联锁须具备单独诊断（OSSD/RFID），或按 ISO/TR 24119 进行与 PLr 相适应的故障屏蔽分析（NR-12 12.5.6.1）。"
+  },
+  "PRO-04": {
+   "categoria": "防护装置与联锁",
+   "referencia": "NR-12 12.5.11 | ISO 14119",
+   "exigencia": "联锁装置具备适当编码（ISO 14119）",
+   "especificacao": "联锁开关须具有符合 ISO 14119 的编码等级（优先采用高编码 RFID），难以规避（NR-12 12.5.11）。"
+  },
+  "PRO-05": {
+   "categoria": "防护装置与联锁",
+   "referencia": "NR-12 12.5.1 | ISO 13857; ISO 14120",
+   "exigencia": "围栏符合安全高度和距离（ISO 13857）",
+   "especificacao": "周边围栏须根据与危险区的距离满足 ISO 13857 的高度和开口要求（如围栏 ≥ 1.8 m），面板用防脱螺钉固定（NR-12 12.5.1；ISO 14120）。"
+  },
+  "PRO-06": {
+   "categoria": "防护装置与联锁",
+   "referencia": "NR-12 12.5.13.3 | ISO 14119",
+   "exigencia": "内侧逃生释放及单元内急停",
+   "especificacao": "带锁定的门须设可从内侧操作的逃生释放装置，受保护区内须设急停按钮（NR-12 12.5.13.3）。"
+  },
+  "ESP-01": {
+   "categoria": "电敏防护设备（ESPE）",
+   "referencia": "NR-12 12.5.1 | IEC 61496-1/-2/-3; IEC 62046",
+   "exigencia": "ESPE：光幕 4 型 / 扫描仪 3 型",
+   "especificacao": "光幕须为 4 型，区域扫描仪须为 3 型（IEC 61496），按 IEC 62046 应用；屏蔽（muting）功能须经风险分析并配指示灯（NR-12 12.5.1）。"
+  },
+  "ESP-02": {
+   "categoria": "电敏防护设备（ESPE）",
+   "referencia": "NR-12 附录 I | ISO 13855",
+   "exigencia": "按实测停机时间计算最小距离 S = K·T + C",
+   "especificacao": "供应商须按 ISO 13855 交付每个 ESPE 的最小距离计算：S = K·T + C，其中 K = 2000 mm/s（S ≤ 500 mm）或 1600 mm/s（S > 500 mm）；垂直检测时，d ≤ 40 mm 取 C = 8·(d − 14) mm，d > 40 mm 取 850 mm，并采用调试时实测的停机时间（NR-12 附录 I）。"
+  },
+  "ESP-03": {
+   "categoria": "电敏防护设备（ESPE）",
+   "referencia": "NR-12 12.5.3 | ISO 13855; IEC 62046",
+   "exigencia": "在区外手动复位并可看清全区；无盲区",
+   "especificacao": "全身进入的 ESPE 须手动复位，复位按钮位于受保护区外并可看清整个区域；光束与危险点之间可容纳人员时，须设存在检测（扫描仪或附加光幕）（NR-12 12.5.3）。"
+  },
+  "ROB-01": {
+   "categoria": "机器人与单元集成",
+   "referencia": "NR-12 12.1.12 | ISO 10218-1/-2; ISO/TS 15066; ISO 11161",
+   "exigencia": "机器人符合 ISO 10218-1，集成单元符合 ISO 10218-2",
+   "especificacao": "供应商须交付机器人（ABNT ISO 10218-1）及集成单元（ABNT ISO 10218-2）的符合性声明；如为协作应用，须按 ISO/TS 15066 提供力/压力测量（NR-12 12.1.12）。"
+  },
+  "ROB-02": {
+   "categoria": "机器人与单元集成",
+   "referencia": "NR-12 12.1.12 | ISO 10218-1/-2",
+   "exigencia": "机器人安全信号与单元集成（外部急停、保护性停止、安全区域）",
+   "especificacao": "机器人与单元之间的安全接口（外部急停、保护性停止、使能及机器人安全软件配置的安全区域）须在图纸中注明并在调试时验证（ABNT ISO 10218-2）。"
+  },
+  "ROB-03": {
+   "categoria": "机器人与单元集成",
+   "referencia": "NR-12 12.11.3.1 | ISO 10218-1",
+   "exigencia": "仅在 T1（≤ 250 mm/s）下编程，示教器带使能装置和急停",
+   "especificacao": "机器人编程只能在 T1 模式（TCP 低速 ≤ 250 mm/s）下进行，示教器须配三位使能装置和急停按钮（ABNT ISO 10218-1）。"
+  },
+  "SLD-01": {
+   "categoria": "焊接工艺",
+   "referencia": "NR-12 12.3.1 | IEC 60974-1; IEC 60974-10",
+   "exigencia": "弧焊电源通过 IEC 60974-1 认证（S 标志、空载电压受限）",
+   "especificacao": "弧焊电源须通过 IEC 60974-1 认证，带“S”标志，防护等级至少 IP23，并按 IEC 60974-10 提供 EMC 声明（A 类）。"
+  },
+  "SLD-02": {
+   "categoria": "焊接工艺",
+   "referencia": "NR-12 12.3.1 | IEC 62135-1",
+   "exigencia": "电阻焊符合 IEC 62135-1",
+   "especificacao": "电阻焊设备（焊钳和点焊工位）的变压器、次级回路和焊钳须符合 IEC 62135-1。"
+  },
+  "SLD-03": {
+   "categoria": "焊接工艺",
+   "referencia": "NR-12 12.10; NR-9; NR-15; NR-23 | ISO 21904-1; ISO 25980",
+   "exigencia": "附加危险：烟尘收集、弧光辐射、火灾、高温表面、气体",
+   "especificacao": "供应商须在焊枪处设烟尘收集或设带排风的集烟罩（注明风量和效率），设置可过滤弧光辐射的观察窗和挡光帘（ISO 25980），区域内无可燃物，气瓶用链条固定，并设高温表面标识；排放水平须在手册中注明（NR-12 12.10 和 12.13.4）。"
+  },
+  "PNE-01": {
+   "categoria": "气动与残余能量",
+   "referencia": "NR-12 12.7.5 和 12.11.3 a) | ISO 4414; ISO 14118",
+   "exigencia": "带排气的可锁定截止阀及软启动阀",
+   "especificacao": "气源须设带排气、可用挂锁锁定的截止阀，隔离能量时使系统泄压，并设软启动阀（NR-12 12.7.5 和 12.11.3 a)；ISO 4414）。"
+  },
+  "PNE-02": {
+   "categoria": "气动与残余能量",
+   "referencia": "NR-12 12.7.4 | ISO 4414",
+   "exigencia": "最低压力开关，失压时不得打开的执行器设单向阀",
+   "especificacao": "气动系统须设带压力表的调压阀、由控制系统监控的最低压力开关，以及失压时不得打开的夹具上的单向阀（NR-12 12.7.4）。"
+  },
+  "PNE-03": {
+   "categoria": "气动与残余能量",
+   "referencia": "NR-12 12.7.1 至 12.7.3, 12.7.8 和 12.11.3 d) 和 e) | ISO 1219; ISO 4414",
+   "exigencia": "ISO 1219 气动图、软管受保护并标识、接触力安全、机械锁",
+   "especificacao": "供应商须交付符合 ISO 1219 的气动图；软管标注最高压力并防焊接飞溅；操作员可接触的夹具须满足力 ≤ 150 N、接触压力 ≤ 50 N/cm² 和能量 ≤ 10 J，否则须加防护；由气动支撑的部件在维护时须设机械锁（NR-12 12.7 和 12.11.3 d) 和 e)）。"
+  },
+  "SIN-01": {
    "categoria": "安全标志与标识",
-   "referencia": "NR-12 12.12.1 至 12.12.3",
-   "exigencia": "在产品整个生命周期内，用颜色、符号、标签及灯光或声音信号提示危险、操作和维护说明；醒目、可见、易懂；符合官方或国际标准。",
-   "especificacao": "所有工位使用 ISO 7010 图形符号及 ISO 3864 / NBR 7195 颜色。"
+   "referencia": "IEC 60204-1 cl. 16.4",
+   "exigencia": "电气设备铭牌（电压、相数、频率、满载电流、SCCR、图号）",
+   "especificacao": "主电柜须有铭牌，注明供应商、电压、相数、频率、满载电流、SCCR 和图号（ABNT NBR IEC 60204-1 第 16.4 条）。"
   },
-  "L142": {
-   "categoria": "安全标志与标识",
-   "referencia": "NR-12 12.12.4 / 12.12.4.1",
-   "exigencia": "标签须使用葡萄牙语且清晰易读，注明危险及机器部位；不得只写“危险”一词。",
-   "especificacao": "例如：“危险——电弧辐射——无防护勿直视”。"
-  },
-  "L143": {
-   "categoria": "安全标志与标识",
-   "referencia": "NR-12 12.12.5",
-   "exigencia": "列明与安全相关的重要技术规格和限制。",
-   "especificacao": "装置和工作台的最大载荷；工作压力。"
-  },
-  "L144": {
+  "SIN-02": {
    "categoria": "安全标志与标识",
    "referencia": "NR-12 12.12.7",
-   "exigencia": "永久性铭牌：制造商/进口商名称、CNPJ 和地址；型号、规格和能力；序列号和年份；CREA 注册号；重量。",
-   "especificacao": "每台机器/工位按 12.12.7 设置铭牌。"
+   "exigencia": "机器铭牌（公司名称、CNPJ、型号、序列号、年份、CREA 注册号、重量）",
+   "especificacao": "每台机器/工位须有不易磨灭的铭牌，注明制造商或进口商的公司名称、CNPJ 和地址；类型、型号和能力；序列号和制造年份；CREA 注册号；以及重量（NR-12 12.12.7）。"
   },
-  "L145": {
+  "SIN-03": {
    "categoria": "安全标志与标识",
-   "referencia": "IEC 60204-1 cl. 16.2 / 16.4",
-   "exigencia": "柜门上贴电气危险符号（ISO 7010 W012）；电气设备铭牌标明电压、相数、频率、满载电流、SCCR 和图纸号。",
-   "especificacao": "主电柜上的电气铭牌。"
+   "referencia": "NR-12 12.12.1 和 12.12.4 | ISO 7010; ISO 3864; NBR 7195; NR-26",
+   "exigencia": "葡萄牙语安全标志（ISO 7010 / ISO 3864 / NBR 7195；NR-26）",
+   "especificacao": "安全标志须采用 ISO 7010 图形符号和 ISO 3864/NBR 7195 颜色，葡萄牙语文字须说明危险及机器部位（不能只写“危险”），包括弧光辐射、机器人运动和自动启动（NR-12 12.12.1 和 12.12.4；NR-26）。"
   },
-  "L146": {
-   "categoria": "安全标志与标识",
-   "referencia": "NR-26",
-   "exigencia": "工作场所安全颜色和标志，符合官方技术标准；化学品标签（GHS）。",
-   "especificacao": "地面标线和产品标签（焊丝、气体、防飞溅剂）。"
+  "LOT-01": {
+   "categoria": "维护与上锁挂牌（LOTO）",
+   "referencia": "NR-12 12.11.3; NR-10 10.5.1 | 新版 NR-10（2027-06-01）: 10.13.1 | ISO 14118",
+   "exigencia": "各工位能源及隔离点表（LOTO 依据）",
+   "especificacao": "供应商须交付各工位的能源表（电气、气动、重力、热能），注明隔离点、锁定方式和零能量验证方法，以及专用 LOTO 程序（NR-12 12.11.3；NR-10 10.5.1 / 新版 10.13.1；ISO 14118）。"
   },
-  "L147": {
-   "categoria": "安全标志与标识",
-   "referencia": "NR-12 12.2.1",
-   "exigencia": "通道有标识且畅通。",
-   "especificacao": "单元和上下料区周围的地面标线。"
+  "LOT-02": {
+   "categoria": "维护与上锁挂牌（LOTO）",
+   "referencia": "NR-10 10.5.1 c) | 新版 NR-10（2027-06-01）: 10.13.1",
+   "exigencia": "主电柜内的无电压检测点",
+   "especificacao": "主电柜须在总隔离开关下游设置用于验证无电压的检测点（NR-10 10.5.1 c) / 新版 10.13.1）。"
   },
-  "L148": {
-   "categoria": "安全标志与标识",
-   "referencia": "ISO 7010 图形符号（示例）",
-   "exigencia": "警告：W001 一般警告、W012 电气、W017 热表面、W024 手部挤压。指令：M004 护目镜、M003 护耳、M009 手套、M008 安全鞋。",
-   "especificacao": "另加光辐射/电弧、机器人运动和自动启动警示。"
+  "LOT-03": {
+   "categoria": "维护与上锁挂牌（LOTO）",
+   "referencia": "NR-12 12.11.1, 12.11.2 和 12.16; NR-10 10.8",
+   "exigencia": "维护计划、安全备件清单及技术人员资质（NR-10/NR-12）",
+   "especificacao": "供应商须交付包含安全项目的预防性维护计划和带规格的安全备件清单，并提供负责安装和调试的技术人员的 NR-10 和 NR-12 证书（NR-12 12.11 和 12.16；NR-10 10.8）。"
   },
-  "L149": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "NR-12 12.9.1 / NR-17",
-   "exigencia": "符合 NR-17；按人机工程技术标准设计。",
-   "especificacao": "上料平台高度、可达范围和作业力与操作人员相适应（人机工程分析）。"
-  },
-  "L150": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "ISO 11228 / EN 1005",
-   "exigencia": "人工搬运重物和推荐作用力。",
-   "especificacao": "超过客户规定限值的工件配助力装置。"
-  },
-  "L151": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "NR-12 12.2.2 和 12.2.3",
-   "exigencia": "机器之间的间距须保证运行、维护和清洁时的安全；通行安全。",
-   "especificacao": "电柜和单元周围的最小维护空间（在布局中确定）。"
-  },
-  "L152": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "NR-12 12.2.6",
-   "exigencia": "固定式机器须稳固，不倾覆、不移位。",
-   "especificacao": "机器人、变位机和围栏按基础/安装设计固定。"
-  },
-  "L153": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "NR-12 附录 III 第 7 项",
-   "exigencia": "防坠落：上护栏 1.10 至 1.20 m，中间护栏 0.70 m，踢脚板 ≥ 0.20 m。",
-   "especificacao": "送丝机和高处设备的检修平台，按附录 III 执行。"
-  },
-  "L154": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "NR-12 附录 III 第 10 项",
-   "exigencia": "通道和平台的最小净宽为 0.60 m。",
-   "especificacao": "适用于电柜夹层平台等。"
-  },
-  "L155": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "ISO 14122-1 至 -4",
-   "exigencia": "进入机械的固定式通道。",
-   "especificacao": "楼梯和平台符合标准。"
-  },
-  "L156": {
-   "categoria": "人机工程、布局与通道",
-   "referencia": "NR-12 12.15.1.2",
-   "exigencia": "适合吊装、运输和安装的设备。",
-   "especificacao": "吊点有标识并有吊装方案。"
-  },
-  "L157": {
-   "categoria": "维护、上锁挂牌（LOTO）",
-   "referencia": "NR-12 12.11.1 / 12.11.2",
-   "exigencia": "按制造商规定的方式和周期进行维护；记录维护内容，包括日期、零件、安全条件和负责人。",
-   "especificacao": "供应商预防性维护计划，包括安全项目（12.11.2.2）。"
-  },
-  "L158": {
-   "categoria": "维护、上锁挂牌（LOTO）",
-   "referencia": "NR-12 12.11.3 a) 至 c)",
-   "exigencia": "停机作业：隔离并释放所有能源；在断开位置上锁并挂牌（日期、时间、原因、负责人）；确保下游无风险。",
-   "especificacao": "所有隔离点配锁定装置，并有按工位的 LOTO 程序。"
-  },
-  "L159": {
-   "categoria": "维护、上锁挂牌（LOTO）",
-   "referencia": "NR-12 12.11.5",
-   "exigencia": "有缺陷的安全零件须用原厂或等效零件更换。",
-   "especificacao": "安全备件清单及规格。"
-  },
-  "L160": {
-   "categoria": "维护、上锁挂牌（LOTO）",
-   "referencia": "NR-10 10.5.1",
-   "exigencia": "断电：隔离；防止重新通电；验证无电压；临时接地；带电部件防护；悬挂“禁止合闸”标志。",
-   "especificacao": "主电柜设验电点和临时接地点。"
-  },
-  "L161": {
-   "categoria": "维护、上锁挂牌（LOTO）",
-   "referencia": "NR-10 10.2.9 和 10.8",
-   "exigencia": "合适的服装；作业仅由合格、认证、培训并授权的专业人员进行。",
-   "especificacao": "供应商须提供安装技术人员的 NR-10 和 NR-12 证书。"
-  },
-  "L162": {
-   "categoria": "维护、上锁挂牌（LOTO）",
-   "referencia": "IEC 60204-1 cl. 5.4 / 5.5",
-   "exigencia": "切断电源和隔离设备的装置。",
-   "especificacao": "按区域设置可上锁的就地隔离开关。"
-  },
-  "L163": {
-   "categoria": "维护、上锁挂牌（LOTO）",
-   "referencia": "NR-12 12.14.1 和 12.14.2",
-   "exigencia": "基于风险评估的专项作业和安全程序；每班开始时进行例行检查。",
-   "especificacao": "单元日常点检表（急停、门、光幕、通风）。"
-  },
-  "L164": {
+  "EMC-01": {
    "categoria": "电磁兼容与环境条件",
-   "referencia": "IEC 60204-1 cl. 4.4.2",
-   "exigencia": "设备产生的干扰不得超过环境水平，并须具备足够的抗扰度。",
-   "especificacao": "在工业环境中符合 IEC 61000-6-2（抗扰度）和 IEC 61000-6-4（发射）。"
+   "referencia": "IEC 60204-1 cl. 4.4.2; IEC 61000-6-2/-6-4; IEC 60974-10",
+   "exigencia": "工业环境下的电磁兼容",
+   "especificacao": "设备须符合 IEC 61000-6-2（抗扰度）和 IEC 61000-6-4（发射）；供应商须评估焊接电弧对网络和传感器的干扰（IEC 60974-10）（ABNT NBR IEC 60204-1 第 4.4.2 条）。"
   },
-  "L165": {
+  "EMC-02": {
    "categoria": "电磁兼容与环境条件",
-   "referencia": "IEC 60204-1 cl. 4.4.3 至 4.4.8",
-   "exigencia": "环境温度、湿度、海拔、污染物、辐射和振动。",
-   "especificacao": "在技术规格中注明：环境温度（如 5 至 40 °C）、湿度、金属粉尘和飞溅。由供应商确定通风和防护等级。"
+   "referencia": "NR-10 10.3.9 e) | 新版 NR-10（2027-06-01）: 10.4.9 d) | IEC 60204-1 cl. 4.4.3 至 4.4.8",
+   "exigencia": "注明设计环境条件（温度、湿度、海拔、污染物）",
+   "especificacao": "图纸/设计说明须注明设计环境条件：环境温度 5 至 40 °C、湿度、海拔及污染物（金属粉尘、焊接飞溅），并据此说明防护等级和通风的合理性（NR-10 10.3.9 e) / 10.4.9 d)；ABNT NBR IEC 60204-1 第 4.4 条）。"
   },
-  "L166": {
-   "categoria": "电磁兼容与环境条件",
-   "referencia": "IEC 60974-10",
-   "exigencia": "焊接电源的 EMC 测试，包括对周围环境的评估。",
-   "especificacao": "评估电弧干扰（如有高频引弧）对网络和传感器的影响。"
+  "ERG-01": {
+   "categoria": "人机工程、布局与通道",
+   "referencia": "NR-12 12.2, 12.9, 附录 III; NR-17 | ISO 14122-1 至 -4; ISO 11228",
+   "exigencia": "人机工程、布局、通道及吊装",
+   "especificacao": "供应商须提供布局图，包括标示的通道、电柜和单元周围的维护空间、上料工位人机工程分析（NR-17）、符合 NR-12 附录 III 和 ISO 14122 的通道设施（护栏 1.10–1.20 m、踢脚板 ≥ 0.20 m、净宽 ≥ 0.60 m）、设备稳固固定及有标识的吊环（NR-12 12.2、12.9 及附录 III）。"
   },
-  "L167": {
-   "categoria": "电磁兼容与环境条件",
-   "referencia": "NR-12 12.4.12",
-   "exigencia": "无线控制须防干扰。",
-   "especificacao": "无线控制系统具备通信监控。"
+  "DOC-01": {
+   "categoria": "技术文件与合规报告",
+   "referencia": "NR-10 10.3.9 a) 至 g) | 新版 NR-10（2027-06-01）: 10.4.9 a) 至 f)",
+   "exigencia": "电气设计说明涵盖 NR-10 全部条目",
+   "especificacao": "供应商须交付电气设计说明，内容包括：电击、灼伤及附加风险防护；开关器件位置指示；回路和设备标识系统及其实际应用方式；进入限制和警告；外部影响的预防措施；用于人身安全的保护器件工作原理；以及保护器件与设施的兼容性（NR-10 10.3.9 / 新版 10.4.9）。"
   },
-  "L168": {
-   "categoria": "电磁兼容与环境条件",
-   "referencia": "安装良好实践",
-   "exigencia": "电缆分隔、屏蔽层 360° 接地、变频器配滤波器和电抗器。",
-   "especificacao": "认证的工业网络电缆（如 PROFINET/EtherNet/IP），与焊接和电机电缆分开。"
+  "DOC-02": {
+   "categoria": "技术文件与合规报告",
+   "referencia": "NR-10 10.2.4 | 新版 NR-10（2027-06-01）: 10.15.6",
+   "exigencia": "电气设施档案所需数据（装机负荷 > 75 kW）",
+   "especificacao": "供应商须交付更新客户电气设施档案所需的文件：最新图纸、保护器件和接地规格、测试报告及认证（NR-10 10.2.4 / 新版 10.15.6）。"
   },
-  "L169": {
-   "categoria": "电磁兼容与环境条件",
-   "referencia": "IEC 62443（可选）",
-   "exigencia": "工业自动化系统网络安全。",
-   "especificacao": "仅通过客户批准的 VPN 远程访问；每个用户独立密码；软件备份。"
+  "DOC-03": {
+   "categoria": "技术文件与合规报告",
+   "referencia": "NR-10 10.3.7 | 新版 NR-10（2027-06-01）: 10.4.7 和 10.4.13 | IEC 60204-1 cl. 17",
+   "exigencia": "完整、可编辑的电气文件（竣工）",
+   "especificacao": "供应商须交付可编辑格式（如 EPLAN）及 PDF 格式的竣工图纸、含制造商和型号的材料清单、安装/操作/维护说明，以及带注释源代码、密码和备份的 PLC、机器人、HMI 和安全程序（NR-10 10.3.7 / 10.4.7 和 10.4.13；ABNT NBR IEC 60204-1 第 17 条）。"
   },
-  "L170": {
-   "categoria": "技术文件与手册",
-   "referencia": "NR-12 12.13.1 / 12.13.2",
-   "exigencia": "制造商手册须包含各阶段的安全信息；使用葡萄牙语，警告醒目，并在现场可取用。",
-   "especificacao": "巴西葡萄牙语手册，纸质版和电子版。"
+  "DOC-04": {
+   "categoria": "技术文件与合规报告",
+   "referencia": "NR-12 12.13.1 和 12.13.4 a) 至 p) | ISO 20607",
+   "exigencia": "符合 NR-12 最低内容要求的葡萄牙语说明书",
+   "especificacao": "说明书须为葡萄牙语（纸质和电子版），包含 NR-12 第 12.13.4 条 a) 至 p) 的全部内容，并以此作为说明书的验收标准（NR-12 12.13.1 和 12.13.4）。"
   },
-  "L171": {
-   "categoria": "技术文件与手册",
-   "referencia": "NR-12 12.13.3 和 12.13.4",
-   "exigencia": "手册符合标准；最低内容：制造商、型号、序列号、适用标准、描述、图纸（含安全功能）、预期用途、危险和排放、安全措施、限制、维护和应急程序、安全部件使用寿命。",
-   "especificacao": "以 12.13.4 第 a) 至 p) 项清单作为手册验收标准。"
+  "DOC-05": {
+   "categoria": "技术文件与合规报告",
+   "referencia": "NR-12 12.5.2 b); NR-10 10.3.8 | 新版 NR-10（2027-06-01）: 10.4.8",
+   "exigencia": "附 ART 的 NR-12 合规报告和 NR-10 合规报告",
+   "especificacao": "最终验收前，供应商须出具 NR-12 合规报告以及电气设计和安装符合 NR-10 的报告，两者均须附合法资质专业人员的 ART（NR-12 12.5.2 b)；NR-10 10.3.8 / 新版 10.4.8）。"
   },
-  "L172": {
-   "categoria": "技术文件与手册",
-   "referencia": "IEC 60204-1 cl. 17",
-   "exigencia": "电气文件：图纸、零件清单、安装、操作和维护说明，以及安全功能信息。",
-   "especificacao": "可编辑格式图纸（如 EPLAN）+ PDF；零件清单含制造商和订货号。"
+  "ENS-01": {
+   "categoria": "测试、验证与验收",
+   "referencia": "NR-10 10.2.8 | IEC 60204-1 cl. 18.2; NBR 5410 7.3",
+   "exigencia": "保护联结回路连续性及故障回路阻抗",
+   "especificacao": "供应商须提供保护联结回路连续性及故障回路阻抗测量报告（ABNT NBR IEC 60204-1 第 18.2 条）。"
   },
-  "L173": {
-   "categoria": "技术文件与手册",
-   "referencia": "NR-10 10.2.3 / 10.2.4",
-   "exigencia": "最新的单线图；额定功率超过 75 kW 的设施须建立设施档案。",
-   "especificacao": "单线图及文件纳入客户的电气设施档案。"
+  "ENS-02": {
+   "categoria": "测试、验证与验收",
+   "referencia": "IEC 60204-1 cl. 18.3 至 18.5",
+   "exigencia": "绝缘电阻 ≥ 1 MΩ（500 Vdc）及残余电压",
+   "especificacao": "供应商须提供绝缘电阻测试报告（动力回路与 PE 之间在 500 Vdc 下 ≥ 1 MΩ）、需要时的耐压试验报告以及直流母线放电时间测量报告（ABNT NBR IEC 60204-1 第 18.3 至 18.5 条）。"
   },
-  "L174": {
-   "categoria": "技术文件与手册",
-   "referencia": "NR-10 10.3.8 和 10.3.9",
-   "exigencia": "项目由注册专业人员签署；说明书包括电击防护、操作装置位置、回路标识、进入限制、外部影响和保护装置原理。",
-   "especificacao": "按 10.3.9 编写的说明书及 ART。"
+  "ENS-03": {
+   "categoria": "测试、验证与验收",
+   "referencia": "NR-12 12.5.2 b) | IEC 60204-1 cl. 18.6; ISO 13849-2; ISO 13855",
+   "exigencia": "各安全功能的功能测试及停机时间测量",
+   "especificacao": "每个急停、门、光幕和扫描仪须在 FAT/SAT 中逐一测试并记录，包括故障注入（ABNT NBR ISO 13849-2），并用专用仪器测量停机时间以确认安全距离（ISO 13855）（ABNT NBR IEC 60204-1 第 18.6 条）。"
   },
-  "L175": {
-   "categoria": "技术文件与手册",
-   "referencia": "ISO 12100 / ISO 13849",
-   "exigencia": "风险评估、安全功能计算与验证。",
-   "especificacao": "在 FAT 前提交报告。"
-  },
-  "L176": {
-   "categoria": "技术文件与手册",
-   "referencia": "软件",
-   "exigencia": "PLC、机器人、HMI 和安全软件。",
-   "especificacao": "向客户交付带注释的源代码、访问密码和备份。"
-  },
-  "L177": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "IEC 60204-1 cl. 18.2",
-   "exigencia": "保护回路连续性，并验证自动切断条件（故障回路阻抗）。",
-   "especificacao": "PE 连续性和故障回路测试报告。"
-  },
-  "L178": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "IEC 60204-1 cl. 18.3",
-   "exigencia": "绝缘电阻：动力回路与 PE 之间在 500 Vdc 下 ≥ 1 MΩ。",
-   "especificacao": "绝缘测试报告。"
-  },
-  "L179": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "IEC 60204-1 cl. 18.4 / 18.5",
-   "exigencia": "耐压试验（如要求）和残余电压防护。",
-   "especificacao": "测量直流母线放电时间。"
-  },
-  "L180": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "IEC 60204-1 cl. 18.6",
-   "exigencia": "功能测试，尤其是安全功能。",
-   "especificacao": "逐一测试每个急停、门、光幕和扫描仪，并记录。"
-  },
-  "L181": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "ISO 13849-2",
-   "exigencia": "安全功能验证，包括故障注入。",
-   "especificacao": "签字的验证报告。"
-  },
-  "L182": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "ISO 13855",
-   "exigencia": "测量停止距离以核验安全距离。",
-   "especificacao": "使用停止时间测量设备测量。"
-  },
-  "L183": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "NR-12 12.5.2 b) / 12.5.2.1",
-   "exigencia": "安全系统由依法具备资格的专业人员负责。",
-   "especificacao": "供应商出具的 NR-12 符合性报告及 ART。"
-  },
-  "L184": {
-   "categoria": "测试、验证与验收（FAT/SAT）",
-   "referencia": "验收准则",
-   "exigencia": "只有所有测试通过且文件齐全，机器才予以验收。",
-   "especificacao": "存在未解决的安全问题时不得签署验收。"
-  }
+  "_clausulas": [
+   {
+    "id": "TA-G01",
+    "tema": "标准依据与优先顺序",
+    "texto": "设备须完全符合 NR-12 和 NR-10（法定义务）、适用的 ABNT/IEC/ISO 标准——尤其是 ABNT NBR IEC 60204-1（机械电气设备）和 ABNT NBR 5410（与客户设施的接口）——以及本技术协议的规定。如有冲突，以最严格的要求为准。"
+   },
+   {
+    "id": "TA-G02",
+    "tema": "适用版本及 NR-10 过渡",
+    "texto": "以本技术协议签署之日有效的版本为准。2027 年 6 月 1 日起调试的设备须符合 MTE 第 737/2026 号部令批准的 NR-10 新版；供应商须从设计阶段起即考虑新版要求。"
+   },
+   {
+    "id": "TA-G03",
+    "tema": "合规报告范围",
+    "texto": "供应商须出具设备的 NR-12 合规报告及电气设计和安装的 NR-10 合规报告，两者均须附合法资质专业人员的 ART，作为最终验收的条件。"
+   },
+   {
+    "id": "TA-G04",
+    "tema": "电气供货界限",
+    "texto": "供应商的范围从设备总隔离开关的进线端子开始。进线电缆、其上游保护及设施接地由客户负责，并根据供应商提供的数据（LEG-02、LEG-04 和 LEG-05）按 ABNT NBR 5410 选型。"
+   },
+   {
+    "id": "TA-G05",
+    "tema": "语言",
+    "texto": "图纸、手册、标志、HMI 画面和报警信息须使用葡萄牙语（pt-BR）；可接受双语版本，但必须包含葡萄牙语。"
+   },
+   {
+    "id": "TA-G06",
+    "tema": "安全不是选配",
+    "texto": "防护装置和安全装置是设备的组成部分，不得作为选配项报价。"
+   },
+   {
+    "id": "TA-G07",
+    "tema": "客户审图",
+    "texto": "客户将依据本标准库审查电气图纸。被判定为不符合或缺失的项目，供应商须免费修改并重新提交，且不得影响合同工期。"
+   },
+   {
+    "id": "TA-G08",
+    "tema": "验收标准",
+    "texto": "设备须在所有测试通过且文件齐全后方可验收。严重或高严重度的未决项将阻止签署验收证书。"
+   }
+  ]
  }
 }

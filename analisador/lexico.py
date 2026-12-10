@@ -58,6 +58,11 @@ _P = {
     "solda_arco": r"arc weld|弧焊|\bmig\b|\bmag\b|\btig\b|tocha|\btorch|焊枪|wire feeder|alimentador de arame|送丝|焊丝|arame|solda a arco",
     "solda_resistencia": r"solda a ponto|spot weld|点焊|resistance weld|solda por resistencia|焊钳|weld(ing)? gun|pinca de solda|servo gun|medium frequency|media frequencia|中频",
     "robo": r"robot|robo|机器人|kuka|fanuc|yaskawa|motoman|panasonic",
+    "solda": r"arc weld|弧焊|\bmig\b|\bmag\b|\btig\b|tocha|\btorch|焊枪|wire feeder|送丝|solda|weld|焊接|点焊|焊钳",
+    "pneumatica": r"pneumat|气动|电磁阀|气缸|solenoid valve|valvula solenoide|cilindro pneumatico|pneumatic cylinder|ar comprimido|compressed air|grampo|\bclamp",
+    "circuito_excecao": r"antes d[oa] (seccionador|chave geral|disjuntor geral)|upstream of (the )?main|before (the )?main switch|excepted circuit|circuito de excecao|nao desligad[oa] pel[oa]|remains? energi[sz]ed|总开关前|不受总开关控制",
+    "inercia": r"robot|robo|机器人|mesa giratoria|turntable|rotary table|转台|变位机|positioner|posicionador|inercia|inertia",
+    "movimento_cabos": r"esteira porta|drag ?chain|cable carrier|拖链|robot|robo|机器人",
     # --- documentação
     "sumario": r"table of contents|sumario|目录|inhaltsverzeichnis",
     "bom_titulo": r"lista de materia|bill of material|\bbom\b|parts list|lista de pecas|元件清单|材料清单|物料清单|明细表|device list|lista de componentes",

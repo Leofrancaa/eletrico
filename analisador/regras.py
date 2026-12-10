@@ -66,7 +66,8 @@ class Contexto:
                         and LEX["sumario"].search(p.texto_norm)}
         self.caracteristicas = {k: bool(self.buscar(k)) for k in (
             "tomada", "motor", "servo_ou_inversor", "solda_arco", "solda_resistencia", "cortina",
-            "mesa_giratoria", "bimanual", "rf", "robo", "torre")}
+            "mesa_giratoria", "bimanual", "rf", "robo", "torre", "solda", "pneumatica", "circuito_excecao",
+            "inercia", "movimento_cabos")}
         self.caracteristicas["neutro"] = any(
             re.fullmatch(r"-?n\d?", w.norm) for p in doc.paginas for w in p.palavras)
 
@@ -102,7 +103,18 @@ CARACTERISTICA_EN = {
     "solda_arco": "arc welding", "solda_resistencia": "resistance welding", "cortina": "light curtain/scanner",
     "mesa_giratoria": "turntable/positioner", "bimanual": "two-hand control", "rf": "wireless control",
     "robo": "robot", "torre": "light tower", "neutro": "neutral conductor",
+    "solda": "welding", "pneumatica": "pneumatics", "circuito_excecao": "circuits not switched off by the main disconnector",
+    "inercia": "movements with run-down (robot/turntable/positioner)", "movimento_cabos": "cables in motion (robot/cable carrier)",
 }
+
+# Parâmetros do cliente (aba 'Parâmetros' da planilha -> requisitos.json), definidos por carregar_requisitos()
+PARAMETROS: dict = {}
+
+
+def param_num(nome: str) -> float | None:
+    """Valor numérico de um parâmetro (None se 'DEFINIR' ou ausente)."""
+    m = re.search(r"\d+(?:[.,]\d+)?", str(PARAMETROS.get(nome, "")))
+    return float(m[0].replace(",", ".")) if m and not str(PARAMETROS.get(nome, "")).upper().startswith("DEFINIR") else None
 
 REGRAS: dict[str, Callable[[Contexto], Resultado]] = {}
 
@@ -334,13 +346,16 @@ def _ip(ctx):
     ev = ctx.buscar(re.compile(r"\bip ?([0-6])([0-9])\b"), limite=0)
     if not ev:
         return Resultado(EVIDENCIA_INSUFICIENTE, t("Enclosure IP rating not stated in the diagram."))
+    m_ip = re.search(r"(\d)(\d)", str(PARAMETROS.get("P_IP_PAINEL", "IP54")))
+    a, b = (int(m_ip[1]), int(m_ip[2])) if m_ip else (5, 4)
+    ip_min = f"IP{a}{b}"
     baixos = [e for e in ev if (m := re.search(r"ip ?([0-6])([0-9])", e.trecho.lower())) and
-              (int(m[1]) < 5 or int(m[2]) < 4)]
+              (int(m[1]) < a or int(m[2]) < b)]
     if baixos:
         ips = sorted({m[0].upper().replace(" ", "") for e in baixos if (m := re.search(r"ip ?[0-6][0-9]", e.trecho.lower()))})
-        return Resultado(NAO_CONFORME, t("IP rating below IP54 stated."), baixos[:4], "media",
-                         encontrado=", ".join(ips), exigido=t("IP54 or higher (IP65 near the welding process)"))
-    return Resultado(CONFORME, "IP rating ≥ IP54 stated.", ev[:3], "alta")
+        return Resultado(NAO_CONFORME, t("IP rating below {ip} stated.", ip=ip_min), baixos[:4], "media",
+                         encontrado=", ".join(ips), exigido=t("{ip} or higher (customer criterion)", ip=ip_min))
+    return Resultado(CONFORME, t("IP rating ≥ {ip} stated.", ip=ip_min), ev[:3], "alta")
 
 
 # ------------------------------------------------------------------ cores
@@ -587,3 +602,132 @@ def _bom(ctx):
     # sem lista de peças no PDF não prova que ela não exista: pedir ao fornecedor (não é não conformidade)
     return Resultado(EVIDENCIA_INSUFICIENTE, t("No parts list (manufacturer/part number) in the diagram PDF. Request the BOM from the supplier."),
                      [], "media")
+
+
+# ------------------------------------------------------------------ base normativa NR-10/NR-12 (v1.4)
+_V_ALIM = re.compile(r"(?<![\d.])(220|230|380|400|415|440|460|480|690)\s*v(?:ac|ca)?\b")
+_HZ = re.compile(r"(?<!\d)(50|60)\s*hz")
+
+
+@regra("dados_alimentacao")
+def _dados_alim(ctx):
+    v, hz = ctx.buscar(_V_ALIM), ctx.buscar(_HZ, limite=0)
+    freqs = {m[1] for e in hz for m in _HZ.finditer(normalizar(e.trecho))}
+    if freqs == {"50"}:
+        return Resultado(NAO_CONFORME, t("The diagram states a 50 Hz supply; the Brazilian network is 60 Hz."), hz[:3], "media",
+                         encontrado="50 Hz", exigido=t("{f} supply (IEC 60204-1 4.3.2)", f=PARAMETROS.get("P_FREQ", "60 Hz")))
+    if v and "60" in freqs:
+        return Resultado(CONFORME, t("Supply voltage and 60 Hz frequency stated. Confirm they match the plant network."),
+                         v[:2] + [e for e in hz if "60" in normalizar(e.trecho)][:2], "media")
+    falta = [x for x, ok in ((t("voltage"), v), (t("frequency"), "60" in freqs)) if not ok]
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Supply data not stated in the diagram: {f}.", f=", ".join(falta)), v[:2] + hz[:2])
+
+
+_KA = re.compile(r"(\d+(?:[.,]\d+)?)\s*ka\b")
+_SCCR = re.compile(r"sccr|\bicw\b|short[- ]circuit (current )?rating|corrente (suportavel )?de curto|短路电流|短时耐受")
+
+
+def _valores_ka(evs) -> list[float]:
+    return [float(m[1].replace(",", ".")) for e in evs for m in _KA.finditer(normalizar(e.trecho))]
+
+
+@regra("sccr")
+def _sccr(ctx):
+    ev = [e for e in ctx.buscar(_SCCR, limite=0) if _KA.search(normalizar(e.trecho))]
+    if not ev:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Short-circuit current rating (SCCR, kA) of the equipment not stated."))
+    vals, icc = _valores_ka(ev), param_num("P_ICC_KA")
+    if icc and vals and max(vals) < icc:
+        return Resultado(NAO_CONFORME, t("Equipment SCCR below the prospective short-circuit current at the connection point."), ev[:3], "media",
+                         encontrado=t("SCCR {v:g} kA", v=max(vals)), exigido=t("SCCR ≥ {i:g} kA (IEC 60204-1 7.10)", i=icc))
+    nota = "" if icc else t(" Prospective short-circuit current not defined in the parameters: compare manually.")
+    return Resultado(CONFORME, t("SCCR stated in the diagram.") + nota, ev[:3], "media" if icc else "baixa")
+
+
+@regra("capacidade_interrupcao")
+def _icu(ctx):
+    ev = ctx.buscar(_KA, limite=0)
+    vals = _valores_ka(ev)
+    if not vals:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Breaking capacity (kA) of the protective devices not stated."),
+                         ctx.buscar("protecao_ramal")[:2])
+    icc = param_num("P_ICC_KA")
+    if icc and max(vals) < icc:
+        return Resultado(NAO_CONFORME, t("No protective device with breaking capacity equal to or above the prospective short-circuit current."),
+                         ev[:4], "media", encontrado=t("Highest breaking capacity stated: {v:g} kA", v=max(vals)),
+                         exigido=t("Main protective device with Icu ≥ {i:g} kA (IEC 60204-1 7.2)", i=icc))
+    nota = t("Confirm the main breaker and the back-up coordination of the branches.") if icc else \
+        t("Prospective short-circuit current not defined in the parameters: compare manually.")
+    return Resultado(CONFORME, t("Breaking capacities stated (max. {v:g} kA). {n}", v=max(vals), n=nota), ev[:3], "baixa")
+
+
+_VCA_ALTA = re.compile(r"(?<![\d.])(100|110|115|120|127|200|220|230|240)\s*v\s*(ac|ca|vca|~)|\b(ac|ca)\s*(110|115|120|127|220|230|240)\s*v")
+_INTERFACE = re.compile(LEX["botoeira"].pattern + "|" + LEX["emergencia"].pattern + "|" + LEX["seletor_modo"].pattern
+                        + r"|pedal|\bhmi\b|\bihm\b|chave de seguranca|safety switch|按钮|急停", re.I)
+
+
+@regra("tensao_interface")
+def _tensao_interface(ctx):
+    ev = [e for e in ctx.buscar(_VCA_ALTA, ctx.paginas_com("botoeira") or None, limite=0)
+          if _INTERFACE.search(normalizar(e.trecho))]
+    if ev:
+        return Resultado(NAO_CONFORME, t("Operator interface component supplied above extra-low voltage."), ev[:4], "media",
+                         encontrado=t("AC voltage above 25 V on buttons/operator devices"),
+                         exigido=t("Operator interface ≤ 25 VAC or ≤ 60 VDC (NR-12 12.4.13 b))"))
+    f = ctx.buscar("fonte_24")
+    if f:
+        return Resultado(CONFORME, t("Control/operator interface supplied at 24 Vdc; no higher voltage found on operator devices."), f[:3], "media")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Operator interface voltage not identified."))
+
+
+def _agregar(resultados: list[Resultado], ok_msg: str, parcial_msg: str, nada_msg: str) -> Resultado:
+    ncs = [r for r in resultados if r.status == NAO_CONFORME]
+    oks = [r for r in resultados if r.status == CONFORME]
+    if ncs:
+        return Resultado(NAO_CONFORME, " ".join(r.observacao for r in ncs), [e for r in ncs for e in r.evidencias][:6], "baixa",
+                         encontrado="; ".join(r.encontrado for r in ncs if r.encontrado),
+                         exigido="; ".join(r.exigido for r in ncs if r.exigido))
+    evs = [e for r in oks for e in r.evidencias[:2]][:6]
+    if oks and len(oks) == len(resultados):
+        return Resultado(CONFORME, ok_msg, evs, "media")
+    if oks:
+        faltas = " ".join(r.observacao for r in resultados if r.status != CONFORME)
+        return Resultado(EVIDENCIA_INSUFICIENTE, f"{parcial_msg} {faltas}", evs, "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, nada_msg, [e for r in resultados for e in r.evidencias[:1]][:4])
+
+
+@regra("cores_botoes")
+def _cores_botoes(ctx):
+    return _agregar([REGRAS[f"cor_botao_{f}"](ctx) for f in ("emergencia", "partida", "rearme", "parada")],
+                    t("Button colors consistent with IEC 60204-1 (emergency stop, start, reset, stop)."),
+                    t("Only some button colors could be confirmed."), t("Button colors not identified in the diagram."))
+
+
+@regra("torre_cores")
+def _torre_cores(ctx):
+    return _agregar([REGRAS[f"torre_{c}"](ctx) for c in ("vermelho", "amarelo", "verde")],
+                    t("Light tower with red, yellow and green signals."),
+                    t("Light tower found, but not every color is indicated."),
+                    t("Light tower/signal lamp not identified."))
+
+
+def avaliar_termos(ctx, item: dict) -> Resultado:
+    """Verificação genérica pelos regex da planilha: todos os grupos precisam aparecer (PROIBICAO: nenhum)."""
+    grupos = [re.compile(p, re.I) for p in item.get("termos") or []]
+    if not grupos:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("No search terms defined for this item."), origem="classificacao")
+    achados = [ctx.buscar(g) for g in grupos]
+    if item.get("proibicao"):
+        evs = [e for a in achados for e in a]
+        if evs:
+            return Resultado(NAO_CONFORME, t("Prohibited item found in the diagram."), evs[:5], "media",
+                             encontrado=evs[0].trecho, exigido=t("Must not be present"))
+        return Resultado(CONFORME, t("Prohibited item not found in the diagram."), [], "baixa")
+    faltam = sum(1 for a in achados if not a)
+    evs = [a[0] for a in achados if a] + [e for a in achados for e in a[1:3]]
+    if not faltam:
+        return Resultado(CONFORME, t("Indication found in the diagram text. Confirm it meets the requirement."), evs[:5], "baixa")
+    if faltam < len(grupos):
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Only part of the required information was found in the diagram ({k} of {n}).",
+                                                   k=len(grupos) - faltam, n=len(grupos)), evs[:4], "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Not found in the diagram text."), [], "media")

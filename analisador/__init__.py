@@ -1,5 +1,5 @@
 """Electrical Diagram Analyzer."""
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 IDEALIZADO_POR = "Janecleide Borges Cardoso"
 DESENVOLVIDO_POR = "Leonardo Franca Almeida Silva"
 CREDITOS = f"Conceived by {IDEALIZADO_POR} · Developed by {DESENVOLVIDO_POR}"

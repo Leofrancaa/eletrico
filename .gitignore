@@ -19,6 +19,6 @@ erro_inicializacao.log
 
 # Diagramas e documentos de fornecedores (confidenciais) – manter fora do repositório
 docs/*
-!docs/Relação de exigências normativas.xlsx
+!docs/Base normativa NR-10 NR-12.xlsx
 *.pdf
 *.docx
