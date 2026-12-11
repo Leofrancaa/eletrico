@@ -124,10 +124,13 @@ class Api:
             return {"ok": False, "erro": f"{type(e).__name__}: {e}"}
 
     def abrir(self, caminho: str):
-        try:
-            os.startfile(caminho)  # Windows
-        except AttributeError:
-            webbrowser.open(Path(caminho).resolve().as_uri())
+        """Abre relatório/Excel/pasta no programa padrão do Windows.
+
+        Roda em outra thread e retorna na hora: o os.startfile só volta depois que o outro programa
+        abre e rouba o foco, e devolver a resposta à janela nesse momento derrubava o WebView2
+        (System.NullReferenceException)."""
+        threading.Thread(target=_abrir_externo, args=(caminho,), daemon=True).start()
+        return True
 
     # ------------------------------------------------------------ análise
     def analisar(self, opcoes: dict):
@@ -202,6 +205,50 @@ class Api:
             "eis": [{"id": x.item["id"], "ref": campo(x.item, "referencia"), "tit": titulo(x.item),
                      "obs": x.resultado.observacao} for x in eis],
         }
+
+
+def _log_erro(texto: str) -> Path:
+    """Registra erros da interface em %LOCALAPPDATA%/ElectricalDiagramAnalyzer/gui_error.log."""
+    destino = _arquivo_config().parent / "gui_error.log"
+    try:
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        with destino.open("a", encoding="utf-8") as f:
+            f.write(f"\n[{time.strftime('%Y-%m-%d %H:%M:%S')}] v{__version__}\n{texto}\n")
+    except Exception:
+        pass
+    print(texto, file=sys.stderr)
+    return destino
+
+
+def _abrir_externo(caminho: str):
+    try:
+        if sys.platform == "win32":
+            os.startfile(caminho)
+        else:
+            webbrowser.open(Path(caminho).resolve().as_uri())
+    except Exception:
+        try:
+            webbrowser.open(Path(caminho).resolve().as_uri())
+        except Exception:
+            _log_erro(f"abrir({caminho!r})\n{traceback.format_exc()}")
+
+
+def _capturar_erros_dotnet():
+    """Erros .NET da janela (WinForms/WebView2) vão para o log em vez de fechar o programa."""
+    if sys.platform != "win32":
+        return
+    try:
+        import clr  # pythonnet, já usado pelo pywebview
+        clr.AddReference("System.Windows.Forms")
+        from System import AppDomain, UnhandledExceptionEventHandler
+        from System.Threading import ThreadExceptionEventHandler
+        from System.Windows.Forms import Application, UnhandledExceptionMode
+        Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException)
+        Application.ThreadException += ThreadExceptionEventHandler(lambda _s, e: _log_erro(str(e.Exception)))
+        AppDomain.CurrentDomain.UnhandledException += UnhandledExceptionEventHandler(
+            lambda _s, e: _log_erro(str(e.ExceptionObject)))
+    except Exception:
+        _log_erro(f"_capturar_erros_dotnet\n{traceback.format_exc()}")
 
 
 WEBVIEW2_ID = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
@@ -284,6 +331,7 @@ def main():
                     "Offline fix: copy the 'webview2' folder from the distribution package next to "
                     "ElectricalDiagramAnalyzer.exe, or ask IT to install the 'WebView2 Runtime' (offline installer)."))
         return
+    _capturar_erros_dotnet()
     api = Api()
     html = _recurso("ui/index.html").read_text(encoding="utf-8")
     janela = webview.create_window("Electrical Diagram Analyzer", html=html, js_api=api,
