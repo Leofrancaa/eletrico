@@ -107,14 +107,8 @@ CARACTERISTICA_EN = {
     "inercia": "movements with run-down (robot/turntable/positioner)", "movimento_cabos": "cables in motion (robot/cable carrier)",
 }
 
-# Parâmetros do cliente (aba 'Parâmetros' da planilha -> requisitos.json), definidos por carregar_requisitos()
-PARAMETROS: dict = {}
-
-
-def param_num(nome: str) -> float | None:
-    """Valor numérico de um parâmetro (None se 'DEFINIR' ou ausente)."""
-    m = re.search(r"\d+(?:[.,]\d+)?", str(PARAMETROS.get(nome, "")))
-    return float(m[0].replace(",", ".")) if m and not str(PARAMETROS.get(nome, "")).upper().startswith("DEFINIR") else None
+# Parâmetros do cliente (planilha + valores definidos na interface): ver analisador/parametros.py
+from .parametros import PARAMETROS, numero as param_num  # noqa: E402
 
 REGRAS: dict[str, Callable[[Contexto], Resultado]] = {}
 
@@ -609,10 +603,32 @@ _V_ALIM = re.compile(r"(?<![\d.])(220|230|380|400|415|440|460|480|690)\s*v(?:ac|
 _HZ = re.compile(r"(?<!\d)(50|60)\s*hz")
 
 
+def valores_junto_unidade(ctx, unidade: str, valores: str = r"\d+(?:[.,]\d+)?", dy: float = 14, dx: float = 120) -> list[tuple[Evidencia, str]]:
+    """Valores escritos em outra célula da mesma linha da unidade (folhas de dados EPLAN: 'HZ ...... 50').
+
+    Procura, na mesma altura (|Δy| ≤ dy pt), o número mais próximo à direita (≤ dx pt) ou à esquerda (≤ dx/2)
+    de uma palavra que é exatamente a unidade (ex.: 'hz', 'kva')."""
+    rx_u, rx_v = re.compile(rf"^{unidade}$", re.I), re.compile(rf"^{valores}$")
+    out = []
+    for p in ctx.doc.paginas:
+        nums = [w for w in p.palavras if rx_v.match(w.texto)]
+        for u in (w for w in p.palavras if rx_u.match(w.texto)):
+            cand = [(abs(n.x0 - u.x1) if n.x0 >= u.x1 else (u.x0 - n.x1) * 2, n) for n in nums
+                    if abs(n.cy - u.cy) <= dy and (0 <= n.x0 - u.x1 <= dx or 0 <= u.x0 - n.x1 <= dx / 2)]
+            if cand:
+                n = min(cand, key=lambda c: c[0])[1]
+                bbox = (min(u.x0, n.x0), min(u.top, n.top), max(u.x1, n.x1), max(u.bottom, n.bottom))
+                out.append((Evidencia(p.numero, f"{n.texto} {u.texto}", bbox), n.texto))
+    return out
+
+
 @regra("dados_alimentacao")
 def _dados_alim(ctx):
     v, hz = ctx.buscar(_V_ALIM), ctx.buscar(_HZ, limite=0)
     freqs = {m[1] for e in hz for m in _HZ.finditer(normalizar(e.trecho))}
+    tabela = valores_junto_unidade(ctx, "hz", r"50|60")  # 'HZ' e o valor em células separadas
+    freqs |= {val for _, val in tabela}
+    hz = hz + [e for e, _ in tabela]
     if freqs == {"50"}:
         return Resultado(NAO_CONFORME, t("The diagram states a 50 Hz supply; the Brazilian network is 60 Hz."), hz[:3], "media",
                          encontrado="50 Hz", exigido=t("{f} supply (IEC 60204-1 4.3.2)", f=PARAMETROS.get("P_FREQ", "60 Hz")))
@@ -713,6 +729,8 @@ def _torre_cores(ctx):
 
 def avaliar_termos(ctx, item: dict) -> Resultado:
     """Verificação genérica pelos regex da planilha: todos os grupos precisam aparecer (PROIBICAO: nenhum)."""
+    from .i18n import campo
+    req = campo(item, "exigencia")
     grupos = [re.compile(p, re.I) for p in item.get("termos") or []]
     if not grupos:
         return Resultado(EVIDENCIA_INSUFICIENTE, t("No search terms defined for this item."), origem="classificacao")
@@ -728,6 +746,6 @@ def avaliar_termos(ctx, item: dict) -> Resultado:
     if not faltam:
         return Resultado(CONFORME, t("Indication found in the diagram text. Confirm it meets the requirement."), evs[:5], "baixa")
     if faltam < len(grupos):
-        return Resultado(EVIDENCIA_INSUFICIENTE, t("Only part of the required information was found in the diagram ({k} of {n}).",
-                                                   k=len(grupos) - faltam, n=len(grupos)), evs[:4], "baixa")
-    return Resultado(EVIDENCIA_INSUFICIENTE, t("Not found in the diagram text."), [], "media")
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Only part of the required information was found in the diagram ({k} of {n}): {req}.",
+                                                   k=len(grupos) - faltam, n=len(grupos), req=req), evs[:4], "baixa")
+    return Resultado(EVIDENCIA_INSUFICIENTE, t("Not found in the diagram text: {req}.", req=req), [], "media")

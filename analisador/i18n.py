@@ -56,16 +56,24 @@ def _req() -> dict:
 
 def campo(item: dict, nome: str) -> str:
     """categoria | referencia | exigencia | especificacao no idioma atual (fallback: inglês)."""
+    from .parametros import substituir
     if _atual != "en":
         v = _req().get(_atual, {}).get(item.get("id"), {}).get(nome)
         if v is not None:
-            return v
-    return item.get(nome) or ""
+            return substituir(v, _atual)
+    return substituir(item.get(nome) or "", _atual)
 
 
 def clausulas_traduzidas() -> list[dict]:
     """Cláusulas gerais do TA no idioma atual (vazio no inglês: vêm de requisitos.json)."""
     return _req().get(_atual, {}).get("_clausulas", []) if _atual != "en" else []
+
+
+def nome_parametro(codigo: str) -> str:
+    """Descrição do parâmetro do cliente no idioma atual."""
+    from .parametros import _INFO
+    info = _INFO.get(codigo, {})
+    return info.get(_atual) or info.get("en") or codigo
 
 
 def categoria(nome_en: str) -> str:
@@ -625,4 +633,16 @@ CATALOGO.update(_c(
     ("Only part of the required information was found in the diagram ({k} of {n}).",
      "Apenas parte da informação exigida foi encontrada no diagrama ({k} de {n}).", "图纸中仅找到部分所需信息（{n} 项中的 {k} 项）。"),
     ("Not found in the diagram text.", "Não encontrado no texto do diagrama.", "图纸文字中未找到。"),
+))
+
+CATALOGO.update(_c(
+    ("Customer parameters used", "Parâmetros do cliente usados", "所用客户参数"),
+    ("Customer parameters not defined: {lista}. The Technical Agreement text shows ____ in their place; define them in Options › Customer parameters.",
+     "Parâmetros do cliente não definidos: {lista}. O texto do Technical Agreement mostra ____ no lugar deles; defina-os em Opções › Parâmetros do cliente.",
+     "未定义的客户参数：{lista}。技术协议文本中以 ____ 代替；请在 选项 › 客户参数 中设置。"),
+))
+CATALOGO.update(_c(
+    ("Only part of the required information was found in the diagram ({k} of {n}): {req}.",
+     "Apenas parte da informação exigida foi encontrada no diagrama ({k} de {n}): {req}.", "图纸中仅找到部分所需信息（{n} 项中的 {k} 项）：{req}。"),
+    ("Not found in the diagram text: {req}.", "Não encontrado no texto do diagrama: {req}.", "图纸文字中未找到：{req}。"),
 ))

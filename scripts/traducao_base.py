@@ -32,6 +32,34 @@ GRUPOS = {  # prefixo do ID: (en, zh)
     "ENS": ("Testing, verification and acceptance", "测试、验证与验收"),
 }
 
+# Descrição dos parâmetros do cliente (aba 'Parâmetros'): código -> (en, zh). PT vem da planilha.
+PARAM_DESC = {
+    "P_TENSAO_NOM": ("Rated supply voltage", "额定电源电压"),
+    "P_FREQ": ("Frequency", "频率"),
+    "P_ESQ_ATERR": ("Earthing system of the installation", "设施接地系统"),
+    "P_ICC_KA": ("Prospective short-circuit current at the connection point", "连接点预期短路电流"),
+    "P_IP_PAINEL": ("Minimum degree of protection of panels", "电柜最低防护等级"),
+    "P_IP_CAMPO": ("Degree of protection of field boxes near welding", "焊接附近现场接线盒防护等级"),
+    "P_V_CMD_PADRAO": ("Standard control voltage", "标准控制电压"),
+    "P_V_CMD_MAX_CC": ("Max. DC voltage at the operator interface", "操作界面最高直流电压"),
+    "P_V_CMD_MAX_CA": ("Max. AC voltage at the operator interface", "操作界面最高交流电压"),
+    "P_COR_0V": ("Colour of the control 0 V", "控制 0 V 导线颜色"),
+    "P_SEC_FORCA_EXT": ("Minimum power cross-section outside the panel", "电柜外动力线最小截面积"),
+    "P_SEC_CMD_EXT": ("Minimum control cross-section outside the panel", "电柜外控制线最小截面积"),
+    "P_SEC_CMD_INT": ("Minimum control cross-section inside the panel", "电柜内控制线最小截面积"),
+    "P_METODO_INST": ("Reference installation method for Iz", "载流量 Iz 参考敷设方式"),
+    "P_DV_MAX": ("Maximum voltage drop (machine)", "最大压降（机器）"),
+    "P_OCUPACAO_CALHA": ("Maximum cable tray fill", "桥架最大填充率"),
+    "P_RESERVA": ("Spare space on rails/trays", "导轨/桥架预留空间"),
+    "P_TEMP_AMB": ("Ambient temperature range", "环境温度范围"),
+    "P_PL_MIN": ("Minimum PL in robot cells", "机器人单元最低 PL"),
+    "P_N_POSTOS": ("Number of operating stations/accesses of the cell", "单元操作工位/入口数量"),
+    "P_DIST_EMG": ("Max. walking distance to an emergency stop", "到急停的最大步行距离"),
+    "P_LIMIAR_PIE_KW": ("Installed load that requires the Electrical Installations Record (kW)", "需要电气设施档案的装机负荷（kW）"),
+    "P_MIN_TERMOS_PT": ("Min. Portuguese technical terms to consider the diagram in Portuguese", "判定图纸为葡语所需的最少葡语术语数"),
+    "P_MIN_TAGS": ("Min. IEC 81346 tags to consider the standard applied", "判定采用 IEC 81346 所需的最少位号数"),
+}
+
 # Valores de parâmetros que não são neutros quanto ao idioma
 PARAM_I18N = {
     "azul com listra branca": {"en": "blue with a white stripe", "zh": "蓝色带白色条纹"},

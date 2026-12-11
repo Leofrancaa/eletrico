@@ -25,7 +25,9 @@ from analisador.i18n import campo, t
 from analisador.avaliacao import carregar_requisitos, info_checklist
 from analisador.pipeline import analisar_pdf
 from analisador.regras import CONFORME, EVIDENCIA_INSUFICIENTE, NAO_CONFORME
-from analisador.relatorio import titulo
+from analisador import parametros
+from analisador.avaliacao import acoes_ta
+from analisador.relatorio import parametros_pendentes, texto_ta, titulo
 
 
 def _recurso(rel: str) -> Path:
@@ -99,8 +101,27 @@ class Api:
             est = {"ok": ia.disponivel, "modelo": ia.modelo, "motivo": getattr(ia, "motivo", "")}
         except Exception as e:
             est = {"ok": False, "modelo": "", "motivo": f"{type(e).__name__}: {e}"}
+        try:
+            carregar_requisitos()  # carrega os parâmetros do cliente (padrão + salvos pelo usuário)
+            pend = len(parametros.pendentes())
+        except Exception:
+            pend = None
         return {"versao": __version__, "idealizado": IDEALIZADO_POR, "desenvolvido": DESENVOLVIDO_POR,
-                "checklist": chk, "ia": est, "idioma": i18n.atual()}
+                "checklist": chk, "ia": est, "idioma": i18n.atual(), "parametros_pendentes": pend}
+
+    # ------------------------------------------------------------ parâmetros do cliente
+    def parametros(self):
+        try:
+            carregar_requisitos()
+            return {"itens": parametros.listar(i18n.atual()), "arquivo": str(parametros.arquivo_local())}
+        except Exception as e:
+            return {"erro": f"{type(e).__name__}: {e}", "itens": []}
+
+    def salvar_parametros(self, valores: dict):
+        try:
+            return {"ok": True, "pendentes": parametros.salvar(valores or {})}
+        except Exception as e:
+            return {"ok": False, "erro": f"{type(e).__name__}: {e}"}
 
     def abrir(self, caminho: str):
         try:
@@ -166,8 +187,12 @@ class Api:
 
         def pags(x):
             return ", ".join(sorted({str(e.pagina) for e in x.resultado.evidencias if e.pagina}, key=int))
+        acoes = acoes_ta(r.itens)
         return {
             "nome": r.pdf.name, "pct": r.ind["percentual"], "avaliados": r.ind["avaliados"], "total": r.ind["total"],
+            "pct10": r.ind["percentual_nr10"], "pct12": r.ind["percentual_nr12"], "acoes_ta": len(acoes),
+            "ta": texto_ta(r.pdf.name, acoes),
+            "par_pend": [i18n.nome_parametro(c) for c in parametros_pendentes(acoes)],
             "cont": r.ind["contagem"], "criticos": r.ind["nc_criticos"], "avisos": r.avisos,
             "fornecedor": r.fornecedor, "idioma": i18n.atual(), "paginas": r.paginas, "quando": time.strftime("%Y-%m-%d %H:%M"),
             "html": str(r.html), "xlsx": str(r.xlsx), "pasta": str(r.html.parent),

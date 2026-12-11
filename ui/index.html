@@ -159,6 +159,21 @@ body.arrastando .alvo{display:grid}
 .mais{font-size:12px;color:var(--mut);margin:8px 0 0}
 .avisos{font-size:12.5px;color:#7F4A0A;background:#FEF6EA;border-radius:6px;padding:8px 12px;margin-top:14px}
 .acoes{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.por-laudo{font-size:12.5px;color:var(--mut);margin-top:4px!important}
+.por-laudo b{color:var(--ink);font-weight:600}
+dialog.par{border:1px solid var(--line);border-radius:10px;padding:0;width:min(720px,92vw);max-height:86vh;color:var(--ink)}
+dialog.par::backdrop{background:rgba(22,33,58,.45)}
+dialog.par header{padding:16px 20px 8px}
+dialog.par header h3{margin:0;font:600 17px var(--disp)}
+dialog.par header p{margin:4px 0 0;font-size:12.5px;color:var(--mut)}
+dialog.par .grade{overflow:auto;max-height:58vh;padding:4px 20px}
+dialog.par table{width:100%;border-collapse:collapse}
+dialog.par td{padding:6px 4px;border-top:1px solid var(--line);font-size:13px;vertical-align:middle}
+dialog.par td:first-child{width:58%}
+dialog.par tr.pend td:first-child{color:#8A4F0A;font-weight:600}
+dialog.par input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+dialog.par tr.pend input{border-color:var(--ei);background:#FFFBF4}
+dialog.par footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
 .btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px 15px;cursor:pointer;font-weight:600;font-size:13px}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.prim{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -225,6 +240,10 @@ footer.status b{color:var(--ink);font-weight:600}
           <button class="limpar" id="bt-saida-reset" data-i18n="useNext" hidden style="margin-top:6px">Use the folder next to each PDF</button>
         </div>
         <div>
+          <p class="rot" data-i18n="params">Customer parameters (Technical Agreement)</p>
+          <button class="pasta" id="bt-par"><b id="txt-par-t"></b><span id="txt-par"></span></button>
+        </div>
+        <div>
           <label class="ia off" id="lb-ia"><input type="checkbox" id="ck-ia" disabled>
             <span data-i18n="useAi">Use local AI for the items that need the drawing to be interpreted</span></label>
           <div class="estado-ia" id="estado-ia"><i></i><span></span></div>
@@ -255,6 +274,13 @@ footer.status b{color:var(--ink);font-weight:600}
 </div>
 <div class="alvo" aria-hidden="true"><div data-i18n="dropHere">Drop to add the PDF diagrams</div></div>
 <div class="aviso-flut" id="aviso-flut" role="status"></div>
+<dialog class="par" id="dlg-par">
+  <form method="dialog" id="form-par">
+    <header><h3 data-i18n="params">Customer parameters (Technical Agreement)</h3><p data-i18n="paramsHint">Used by the rules and in the Technical Agreement text. Leave a field blank to use the spreadsheet value.</p></header>
+    <div class="grade"><table><tbody id="tb-par"></tbody></table></div>
+    <footer><button type="button" class="btn" id="bt-par-cancel" data-i18n="cancel">Cancel</button><button type="submit" class="btn prim" id="bt-par-ok" data-i18n="save">Save</button></footer>
+  </form>
+</dialog>
 
 <script>
 /* ---------- textos (en / pt / zh) ---------- */
@@ -285,7 +311,12 @@ en:{sub:"NR-12, NR-10 and IEC 60204-1 checklist",passo1:"Choose the diagrams",ad
  complianceOn:"compliance on the <b>{n}</b> requirements the diagram can verify",
  outside:"{n} other checklist items can't be verified from a diagram (documents, on-site inspection or human review). They are listed in the report.",
  sendArt:"Send to the ART team",askSupplier:"Request from the supplier",openFull:"Open full report",openExcel:"Open Excel",openFolder:"Open folder",
- runLang:"Results in {l}. Analyze again to get them in the selected language."},
+ runLang:"Results in {l}. Analyze again to get them in the selected language.",
+ params:"Customer parameters (Technical Agreement)",paramsHint:"Used by the rules and in the Technical Agreement text. Leave a field blank to use the spreadsheet value.",
+ paramsOk:"All parameters defined",paramsPend1:"1 parameter to define",paramsPendN:"{n} parameters to define",paramsEdit:"Click to edit",
+ save:"Save",cancel:"Cancel",saved:"Parameters saved. They apply to the next analysis.",saveFail:"Could not save the parameters: {e}",
+ copyTa:"Copy Technical Agreement text",copied:"Technical Agreement text copied.",byReport:"NR-10: <b>{a}</b> · NR-12: <b>{b}</b> · {n} clauses for the Technical Agreement",
+ parMissing:"Undefined parameters appear as ____ in the Technical Agreement: {l}."},
 pt:{sub:"Checklist NR-12, NR-10 e IEC 60204-1",passo1:"Escolha os diagramas",addPdf:"Adicionar arquivos PDF",addPdfSub:"ou arraste-os para qualquer lugar desta janela",
  removeAll:"Remover todos",remove:"Remover",passo2:"Analisar",options:"Opções",saveTo:"Salvar relatórios em",useNext:"Usar a pasta ao lado de cada PDF",
  useAi:"Usar IA local nos itens que exigem interpretar o desenho",dropTitle:"Solte os diagramas elétricos aqui",
@@ -312,7 +343,12 @@ pt:{sub:"Checklist NR-12, NR-10 e IEC 60204-1",passo1:"Escolha os diagramas",add
  complianceOn:"de conformidade nas <b>{n}</b> exigências que o diagrama permite verificar",
  outside:"Outros {n} itens do checklist não podem ser verificados por um diagrama (documentos, inspeção em campo ou revisão humana). Eles estão listados no relatório.",
  sendArt:"Enviar para a equipe de ART",askSupplier:"Solicitar ao fornecedor",openFull:"Abrir relatório completo",openExcel:"Abrir Excel",openFolder:"Abrir pasta",
- runLang:"Resultados em {l}. Analise de novo para obtê-los no idioma selecionado."},
+ runLang:"Resultados em {l}. Analise de novo para obtê-los no idioma selecionado.",
+ params:"Parâmetros do cliente (Technical Agreement)",paramsHint:"Usados pelas regras e no texto do Technical Agreement. Deixe em branco para usar o valor da planilha.",
+ paramsOk:"Todos os parâmetros definidos",paramsPend1:"1 parâmetro a definir",paramsPendN:"{n} parâmetros a definir",paramsEdit:"Clique para editar",
+ save:"Salvar",cancel:"Cancelar",saved:"Parâmetros salvos. Valem a partir da próxima análise.",saveFail:"Não foi possível salvar os parâmetros: {e}",
+ copyTa:"Copiar texto do Technical Agreement",copied:"Texto do Technical Agreement copiado.",byReport:"NR-10: <b>{a}</b> · NR-12: <b>{b}</b> · {n} cláusulas para o Technical Agreement",
+ parMissing:"Parâmetros não definidos aparecem como ____ no Technical Agreement: {l}."},
 zh:{sub:"NR-12、NR-10 和 IEC 60204-1 检查表",passo1:"选择图纸",addPdf:"添加 PDF 文件",addPdfSub:"或将文件拖到此窗口任意位置",
  removeAll:"全部移除",remove:"移除",passo2:"分析",options:"选项",saveTo:"报告保存位置",useNext:"使用每个 PDF 旁边的文件夹",
  useAi:"对需要解读图纸的项目使用本地 AI",dropTitle:"将电气图纸拖放到这里",
@@ -339,7 +375,12 @@ zh:{sub:"NR-12、NR-10 和 IEC 60204-1 检查表",passo1:"选择图纸",addPdf:"
  complianceOn:"为图纸可核查的 <b>{n}</b> 项要求的符合率",
  outside:"检查表中另有 {n} 项无法通过图纸核查（文件、现场检查或人工审核），已列在报告中。",
  sendArt:"发送给 ART 团队",askSupplier:"向供应商索取",openFull:"打开完整报告",openExcel:"打开 Excel",openFolder:"打开文件夹",
- runLang:"结果为{l}。重新分析可得到所选语言的结果。"}};
+ runLang:"结果为{l}。重新分析可得到所选语言的结果。",
+ params:"客户参数（技术协议）",paramsHint:"用于规则和技术协议文本。留空则使用表格中的值。",
+ paramsOk:"所有参数已设置",paramsPend1:"1 个参数待设置",paramsPendN:"{n} 个参数待设置",paramsEdit:"点击编辑",
+ save:"保存",cancel:"取消",saved:"参数已保存，下次分析生效。",saveFail:"无法保存参数：{e}",
+ copyTa:"复制技术协议文本",copied:"已复制技术协议文本。",byReport:"NR-10：<b>{a}</b> · NR-12：<b>{b}</b> · 技术协议条款 {n} 条",
+ parMissing:"未设置的参数在技术协议中显示为 ____：{l}。"}};
 const NOME_LINGUA={en:{en:"English",pt:"inglês",zh:"英文"},pt:{en:"Portuguese",pt:"português",zh:"葡萄牙语"},zh:{en:"Chinese",pt:"chinês",zh:"中文"}};
 let LANG="en";
 const T=(k,v={})=>(TXT[LANG][k]??TXT.en[k]??k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??"");
@@ -360,7 +401,7 @@ function aplicarIdioma(l,salvar){
   document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=T(el.dataset.i18n));
   document.querySelectorAll("#idioma button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
   $("vazio").setAttribute("aria-label",T("addAria"));
-  desenharLista();textoSaida();resumoOpcoes();
+  desenharLista();textoSaida();textoPar();resumoOpcoes();
   if(estado.info)desenharInfo();else{$("ft-checklist").textContent=T("checklistLoading");$("estado-ia").querySelector("span").textContent=T("aiChecking");}
   redesenharResultados();
   if(salvar&&window.pywebview&&window.pywebview.api)api().definir_idioma(LANG).then(carregarInfo);
@@ -406,6 +447,36 @@ $("bt-saida").onclick=async()=>{const r=await api().escolher_saida();if(r){estad
 $("bt-saida-reset").onclick=()=>{estado.saida=null;textoSaida();$("bt-saida-reset").hidden=true;resumoOpcoes();};
 $("ck-ia").onchange=resumoOpcoes;
 
+/* ---------- parâmetros do cliente ---------- */
+function textoPar(){
+  const n=estado.parPend;
+  $("txt-par-t").textContent=n==null?"…":(n?TN(n,"paramsPend1","paramsPendN"):T("paramsOk"));
+  $("txt-par").textContent=T("paramsEdit");
+  $("bt-par").classList.toggle("pend",!!n);
+}
+async function abrirParametros(){
+  let r;try{r=await api().parametros();}catch(e){avisar(T("saveFail",{e:e}));return;}
+  if(r.erro){avisar(T("saveFail",{e:r.erro}));return;}
+  $("tb-par").innerHTML=r.itens.map(p=>`<tr class="${p.pendente?"pend":""}"><td><label for="par-${p.codigo}">${esc(p.descricao)}</label></td>
+    <td><input id="par-${p.codigo}" data-cod="${p.codigo}" value="${esc(p.valor)}" placeholder="${esc(p.padrao)}"></td></tr>`).join("");
+  $("dlg-par").showModal();
+}
+$("bt-par").onclick=abrirParametros;
+$("bt-par-cancel").onclick=()=>$("dlg-par").close();
+$("form-par").onsubmit=async e=>{
+  e.preventDefault();
+  const v={};document.querySelectorAll("#tb-par input").forEach(i=>{v[i.dataset.cod]=i.value;});
+  const r=await api().salvar_parametros(v);
+  if(r.ok){estado.parPend=r.pendentes;textoPar();$("dlg-par").close();avisar(T("saved"));}
+  else avisar(T("saveFail",{e:r.erro}));
+};
+async function copiarTa(txt){
+  try{await navigator.clipboard.writeText(txt);}
+  catch(e){const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}
+  avisar(T("copied"));
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ta]");if(b){const r=estado.resultados[b.dataset.ta];if(r)copiarTa(r.ta);}});
+
 /* ---------- arrastar e soltar (o caminho do arquivo vem do Python) ---------- */
 let nivel=0;
 const raiz=document.documentElement;
@@ -433,6 +504,7 @@ function desenharInfo(){
   const ia=i.ia,box=$("estado-ia"),ck=$("ck-ia"),lb=$("lb-ia");
   box.classList.toggle("ok",ia.ok);box.classList.toggle("nao",!ia.ok);
   ck.disabled=!ia.ok;lb.classList.toggle("off",!ia.ok);
+  estado.parPend=i.parametros_pendentes;textoPar();
   if(!ia.ok)ck.checked=false;
   box.querySelector("span").textContent=ia.ok?T("aiReady",{m:ia.modelo}):T("aiNot",{r:ia.motivo});
   resumoOpcoes();
@@ -564,7 +636,9 @@ function cartao(r){
         <div class="pct">${pct}<small>${r.pct==null?"":"%"}</small></div>
         <div class="placar-info"><p>${T("complianceOn",{n:r.avaliados})}</p>
           <div class="bar">${barra}</div><div class="leg">${leg}</div>
-          <p class="fora">${esc(T("outside",{n:fora}))}</p></div>
+          <p class="por-laudo">${T("byReport",{a:r.pct10==null?"—":Math.round(r.pct10)+"%",b:r.pct12==null?"—":Math.round(r.pct12)+"%",n:r.acoes_ta})}</p>
+          <p class="fora">${esc(T("outside",{n:fora}))}</p>
+          ${r.par_pend&&r.par_pend.length?`<p class="fora">${esc(T("parMissing",{l:r.par_pend.join(", ")}))}</p>`:""}</div>
       </div>
       <div class="listas">
         <div class="acao-bloco nc"><h4>${T("sendArt")} <em>${r.ncs.length}</em></h4>${ncs}</div>
@@ -573,6 +647,7 @@ function cartao(r){
       ${av}
       <div class="acoes">
         <button class="btn prim" data-abrir="${esc(r.html)}">${T("openFull")}</button>
+        <button class="btn" data-ta="${r.i}">${T("copyTa")}</button>
         <button class="btn" data-abrir="${esc(r.xlsx)}">${T("openExcel")}</button>
         <button class="btn" data-abrir="${esc(r.pasta)}">${T("openFolder")}</button>
       </div>

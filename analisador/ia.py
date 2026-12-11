@@ -25,6 +25,7 @@ import pdfplumber
 
 from .extracao import normalizar
 from .i18n import atual, t
+from .parametros import substituir
 from .regras import (CONFORME, EVIDENCIA_INSUFICIENTE, NAO_CONFORME, REVISAO, Contexto, Evidencia,
                      Resultado)
 
@@ -127,7 +128,7 @@ class AvaliadorIA:
                              origem="ia", confianca="baixa", sugestao_ia="incerto")
         pag = max(pags, key=lambda p: len(ctx.buscar(alvo, [p], limite=0)))
         texto = "\n".join(l.texto for l in pag.linhas)[:MAX_TEXTO]
-        prompt = PROMPT.format(ref=item["referencia"], exig=item["exigencia"], espec=item["especificacao"], texto=texto,
+        prompt = PROMPT.format(ref=item["referencia"], exig=item["exigencia"], espec=substituir(item["especificacao"], "en"), texto=texto,
                                lingua=LINGUA.get(atual(), "English"))
         try:
             resp = self._gerar(prompt, self._imagem(ctx.doc.caminho, pag.numero))

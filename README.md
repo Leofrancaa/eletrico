@@ -1,6 +1,6 @@
 # Electrical Diagram Analyzer – NR-12 / NR-10 / IEC 60204-1
 
-Version 1.4.0 · Conceived by Janecleide Borges Cardoso · Developed by Leonardo Franca Almeida Silva
+Version 1.5.0 · Conceived by Janecleide Borges Cardoso · Developed by Leonardo Franca Almeida Silva
 
 Reads the electrical diagram PDF, checks it against the standards base `docs/Base normativa NR-10 NR-12.xlsx`
 (NR-10 and NR-12 compliance reports, supported by IEC 60204-1 and ABNT NBR 5410) and produces a report (HTML + XLSX) with the
@@ -79,7 +79,10 @@ is flagged: the NR-10/NR-12 compliance report cannot be issued until it is demon
 Every item that is non-compliant, lacks evidence, or needs a document or inspection produces its technical clause
 (column *Texto técnico para o Technical Agreement* of the spreadsheet, in the report language), preceded by the general
 clauses (sheet *Cláusulas gerais TA*). It appears in the HTML report (copy button) and in the *Technical Agreement* sheet of the XLSX.
-Fill in the `DEFINIR` values of the *Parâmetros* sheet and regenerate the JSON files; until then the TA shows `____`.
+Customer parameters (prospective short-circuit current, earthing system, minimum IP...) are edited in the interface
+(**Options › Customer parameters**) and saved in `%LOCALAPPDATA%\ElectricalDiagramAnalyzer\parametros.json`; the
+*Parâmetros* sheet only holds the defaults. They are filled in when the report is generated (no need to regenerate the
+JSON files). Undefined parameters show as `____` and the report warns which ones are missing.
 NR-10: the new wording (Portaria MTE 737/2026) takes effect on 01/06/2027; references to both wordings are included.
 Non-compliance is only flagged with positive evidence (e.g. `3x10+1x6`); missing text gives "insufficient evidence",
 except where the TA explicitly requires the item (SPD, emergency stop). A missing parts list is "insufficient evidence" (request the BOM from the supplier).
@@ -88,3 +91,12 @@ except where the TA explicitly requires the item (SPD, emergency stop). A missin
 - Rules read text; they do not follow wiring in the drawing (e.g. whether the E-stop is in series with the safety relay). That is left to AI/review.
 - Colors drawn only graphically (a red button without the word "red") are not read from text.
 - Cable sizes are only checked when written as `n x mm²` / `3x16+1x16`.
+
+## Tests
+```bat
+pip install -r requirements-dev.txt
+python -m pytest -q tests
+```
+`tests/` uses synthetic documents (no PDFs): consistency of the generated base, rules (including false positives found
+on real supplier diagrams, e.g. `PLC` read as *PL c*, `STO` inside *pistola*, `HZ` and `50` in separate table cells),
+weighted percentage, Technical Agreement text in the 3 languages and the HTML/XLSX reports.

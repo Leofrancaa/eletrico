@@ -9,7 +9,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from . import DESENVOLVIDO_POR, IDEALIZADO_POR, __version__
-from .i18n import atual, campo, categoria, t
+from . import parametros
+from .i18n import atual, campo, categoria, nome_parametro, t
 from .avaliacao import ItemAvaliado, acoes_ta, clausulas_gerais, indicadores, info_checklist
 from .extracao import detectar_fornecedor
 from .regras import (CONFORME, EVIDENCIA_INSUFICIENTE, NAO_APLICAVEL, NAO_CONFORME, REQUER_DOCUMENTO,
@@ -299,7 +300,17 @@ def texto_ta(nome: str, acoes: list[ItemAvaliado]) -> str:
         it, r = i.item, i.resultado
         linhas.append(f"{k}. [{it['id']} · {t(SEVERIDADE.get(it.get('severidade'), it.get('severidade') or ''))} · {rotulo(r.status)}] "
                       f"{campo(it, 'especificacao')}")
+    cods = parametros.usados(i.item.get("especificacao", "") for i in acoes)
+    if cods:
+        linhas += ["", t("Customer parameters used")]
+        linhas += [f"- {nome_parametro(c)}: {parametros.valor(c, atual())}" for c in cods]
     return "\n".join(linhas)
+
+
+def parametros_pendentes(acoes: list[ItemAvaliado]) -> list[str]:
+    """Parâmetros indefinidos citados nos textos do TA (aparecem como ____)."""
+    pend = set(parametros.pendentes())
+    return [c for c in parametros.usados(i.item.get("especificacao", "") for i in acoes) if c in pend]
 
 
 def _pct(v) -> str:
@@ -401,6 +412,9 @@ def gerar_html(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
     nome = doc.caminho.name
     t_art, t_forn = texto_art(nome, ncs, agora), texto_fornecedor(nome, eis)
     t_ta = texto_ta(nome, acoes_ta(itens))
+    pend = parametros_pendentes(acoes_ta(itens))
+    aviso_par = (f'<div class="aviso">{e(t("Customer parameters not defined: {lista}. The Technical Agreement text shows ____ in their place; define them in Options › Customer parameters.", lista=", ".join(nome_parametro(c) for c in pend)))}</div>'
+                 if pend else "")
     aviso_crit = (f'<div class="aviso">{e(t("{n} critical item(s) without evidence in the diagram: the NR-10/NR-12 compliance report cannot be issued until they are demonstrated.", n=ind["ei_criticos"]))}</div>'
                   if ind["ei_criticos"] else "")
     detalhes = "".join(f"<dt>{k}</dt><dd>{e(v)}</dd>" for k, v in (
@@ -437,7 +451,7 @@ def gerar_html(ctx: Contexto, itens: list[ItemAvaliado], destino: Path) -> Path:
 <div class="bar">{barra}</div>
 <div class="leg">{leg}<span class="mut">{t("= {n} verifiable requirements", n=verif)}</span></div>
 <div class="fora">{t("The other {total} requirements of the checklist are not part of the percentage: {nao} cannot be verified from a diagram (documents, on-site inspection or human review) and {na} do not apply to this equipment. They are listed at the end of the report.", total=nao_aval + n_na, nao=nao_aval, na=n_na)}</div>
-{aviso_crit}{avisos}
+{aviso_crit}{aviso_par}{avisos}
 
 <h2>{t("Main issues")}</h2>
 <p class="sub">{t("Non-compliances found in the diagram, critical first. The highlighted area shows where each one was found.")}</p>

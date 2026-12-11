@@ -27,7 +27,7 @@ from pathlib import Path
 import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from traducao_base import CLAUSULAS, EN, GRUPOS, PARAM_I18N  # noqa: E402
+from traducao_base import CLAUSULAS, EN, GRUPOS, PARAM_DESC, PARAM_I18N  # noqa: E402
 
 ABA = "Base normativa"
 PLANILHA = "Base normativa NR-10 NR-12.xlsx"
@@ -106,11 +106,13 @@ def ler_planilha(xlsx: str):
             d["rx"] = str(ws.cell(r, col["rx"]).value or "").strip()  # regex: sem normalizar espaços
             d["zh"] = str(ws.cell(r, col["zh"]).value or "").strip()
             linhas.append(d)
-    par = {}
+    par, par_desc = {}, {}
     if "Parâmetros" in wb.sheetnames:
         for row in wb["Parâmetros"].iter_rows(min_row=2, values_only=True):
             if row and row[0] and str(row[0]).startswith("P_"):
                 par[str(row[0])] = row[2]
+                par_desc[str(row[0])] = _txt(row[1])
+    ler_planilha.descricoes = par_desc
     clausulas = []
     if "Cláusulas gerais TA" in wb.sheetnames:
         for row in wb["Cláusulas gerais TA"].iter_rows(min_row=2, values_only=True):
@@ -119,25 +121,11 @@ def ler_planilha(xlsx: str):
     return linhas, par, clausulas
 
 
-def valor_param(v, idioma: str) -> str:
-    """Valor do parâmetro para inserir no texto do TA; 'DEFINIR...' vira lacuna a preencher."""
-    if v is None or str(v).strip().upper().startswith("DEFINIR"):
-        return "____"
-    s = str(v)
-    if s in PARAM_I18N and idioma in PARAM_I18N[s]:
-        return PARAM_I18N[s][idioma]
-    if idioma != "pt":
-        s = re.sub(r"(\d),(\d)", r"\1.\2", s)
-    return s
-
-
-def substituir(texto: str, par: dict, idioma: str) -> str:
-    return re.sub(r"\{(P_[A-Z0-9_]+)\}", lambda m: valor_param(par.get(m[1]), idioma), texto)
-
-
 def termos(rx: str, zh: str) -> list[str]:
     """Grupos separados por ' ; ' são todos obrigatórios; o grupo i do ZH é alternativa do grupo i."""
-    g, gz = [s.strip() for s in rx.split(" ; ") if s.strip()], [s.strip() for s in zh.split(" ; ")]
+    g = [s.strip() for s in rx.split(" ; ") if s.strip()]
+    # coluna ZH: só alternativas com caractere chinês (termos latinos já estão na coluna PT/EN, com \b)
+    gz = [s.strip() if re.search(r"[\u4e00-\u9fff]", s) else "" for s in zh.split(" ; ")]
     out = []
     for k, p in enumerate(g):
         alt = gz[k] if k < len(gz) and gz[k] else ""
@@ -196,7 +184,7 @@ def main(xlsx: str, saida: str):
             "categoria": GRUPOS[d["id"][:3]][0],
             "referencia": referencia(d, "en"),
             "exigencia": req_en,
-            "especificacao": substituir(ta_en, par, "en"),
+            "especificacao": ta_en,  # {P_...} preenchidos na hora do relatório (analisador/parametros.py)
             "observacoes": d["obs"],
             "verificacao": verif,
             "regra": regra,
@@ -214,6 +202,9 @@ def main(xlsx: str, saida: str):
     Path(saida).parent.mkdir(parents=True, exist_ok=True)
     Path(saida).write_text(json.dumps({"fonte": Path(xlsx).name, "aba": ABA, "gerado_em": dt.date.today().isoformat(),
                                        "parametros": {k: (v if isinstance(v, (int, float)) else str(v)) for k, v in par.items()},
+                                       "parametros_info": {k: {"pt": ler_planilha.descricoes.get(k, k), "en": PARAM_DESC.get(k, (k, k))[0],
+                                                               "zh": PARAM_DESC.get(k, (k, k))[1]} for k in par},
+                                       "parametros_i18n": PARAM_I18N,
                                        "clausulas_gerais": cl, "itens": itens},
                                       ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(itens), "itens ->", saida, dict(Counter(i["verificacao"] for i in itens)))

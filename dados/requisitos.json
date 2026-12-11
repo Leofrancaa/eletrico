@@ -1,7 +1,7 @@
 {
  "fonte": "Base normativa NR-10 NR-12.xlsx",
  "aba": "Base normativa",
- "gerado_em": "2026-12-10",
+ "gerado_em": "2026-12-11",
  "parametros": {
   "P_TENSAO_NOM": "DEFINIR (ex.: 380 V)",
   "P_FREQ": "60 Hz",
@@ -27,6 +27,142 @@
   "P_LIMIAR_PIE_KW": 75,
   "P_MIN_TERMOS_PT": 5,
   "P_MIN_TAGS": 10
+ },
+ "parametros_info": {
+  "P_TENSAO_NOM": {
+   "pt": "Tensão nominal de alimentação",
+   "en": "Rated supply voltage",
+   "zh": "额定电源电压"
+  },
+  "P_FREQ": {
+   "pt": "Frequência",
+   "en": "Frequency",
+   "zh": "频率"
+  },
+  "P_ESQ_ATERR": {
+   "pt": "Esquema de aterramento da instalação",
+   "en": "Earthing system of the installation",
+   "zh": "设施接地系统"
+  },
+  "P_ICC_KA": {
+   "pt": "Corrente de curto-circuito presumida no ponto de conexão",
+   "en": "Prospective short-circuit current at the connection point",
+   "zh": "连接点预期短路电流"
+  },
+  "P_IP_PAINEL": {
+   "pt": "Grau de proteção mínimo de painéis",
+   "en": "Minimum degree of protection of panels",
+   "zh": "电柜最低防护等级"
+  },
+  "P_IP_CAMPO": {
+   "pt": "Grau de proteção de caixas de campo junto à solda",
+   "en": "Degree of protection of field boxes near welding",
+   "zh": "焊接附近现场接线盒防护等级"
+  },
+  "P_V_CMD_PADRAO": {
+   "pt": "Tensão padrão de comando",
+   "en": "Standard control voltage",
+   "zh": "标准控制电压"
+  },
+  "P_V_CMD_MAX_CC": {
+   "pt": "Máx. tensão CC na interface de operação",
+   "en": "Max. DC voltage at the operator interface",
+   "zh": "操作界面最高直流电压"
+  },
+  "P_V_CMD_MAX_CA": {
+   "pt": "Máx. tensão CA na interface de operação",
+   "en": "Max. AC voltage at the operator interface",
+   "zh": "操作界面最高交流电压"
+  },
+  "P_COR_0V": {
+   "pt": "Cor do 0 V do comando",
+   "en": "Colour of the control 0 V",
+   "zh": "控制 0 V 导线颜色"
+  },
+  "P_SEC_FORCA_EXT": {
+   "pt": "Seção mínima de força fora do painel",
+   "en": "Minimum power cross-section outside the panel",
+   "zh": "电柜外动力线最小截面积"
+  },
+  "P_SEC_CMD_EXT": {
+   "pt": "Seção mínima de comando fora do painel",
+   "en": "Minimum control cross-section outside the panel",
+   "zh": "电柜外控制线最小截面积"
+  },
+  "P_SEC_CMD_INT": {
+   "pt": "Seção mínima de comando dentro do painel",
+   "en": "Minimum control cross-section inside the panel",
+   "zh": "电柜内控制线最小截面积"
+  },
+  "P_METODO_INST": {
+   "pt": "Método de instalação de referência para Iz",
+   "en": "Reference installation method for Iz",
+   "zh": "载流量 Iz 参考敷设方式"
+  },
+  "P_DV_MAX": {
+   "pt": "Queda de tensão máxima (máquina)",
+   "en": "Maximum voltage drop (machine)",
+   "zh": "最大压降（机器）"
+  },
+  "P_OCUPACAO_CALHA": {
+   "pt": "Ocupação máxima de eletrocalhas",
+   "en": "Maximum cable tray fill",
+   "zh": "桥架最大填充率"
+  },
+  "P_RESERVA": {
+   "pt": "Reserva de espaço em trilhos/calhas",
+   "en": "Spare space on rails/trays",
+   "zh": "导轨/桥架预留空间"
+  },
+  "P_TEMP_AMB": {
+   "pt": "Faixa de temperatura ambiente",
+   "en": "Ambient temperature range",
+   "zh": "环境温度范围"
+  },
+  "P_PL_MIN": {
+   "pt": "PL mínimo em células robotizadas",
+   "en": "Minimum PL in robot cells",
+   "zh": "机器人单元最低 PL"
+  },
+  "P_N_POSTOS": {
+   "pt": "Nº de postos de operação/acessos da célula",
+   "en": "Number of operating stations/accesses of the cell",
+   "zh": "单元操作工位/入口数量"
+  },
+  "P_DIST_EMG": {
+   "pt": "Distância máx. de caminhada até uma emergência",
+   "en": "Max. walking distance to an emergency stop",
+   "zh": "到急停的最大步行距离"
+  },
+  "P_LIMIAR_PIE_KW": {
+   "pt": "Carga instalada que exige Prontuário",
+   "en": "Installed load that requires the Electrical Installations Record (kW)",
+   "zh": "需要电气设施档案的装机负荷（kW）"
+  },
+  "P_MIN_TERMOS_PT": {
+   "pt": "Mín. de termos técnicos em PT para considerar o diagrama em português",
+   "en": "Min. Portuguese technical terms to consider the diagram in Portuguese",
+   "zh": "判定图纸为葡语所需的最少葡语术语数"
+  },
+  "P_MIN_TAGS": {
+   "pt": "Mín. de tags IEC 81346 para considerar o padrão aplicado",
+   "en": "Min. IEC 81346 tags to consider the standard applied",
+   "zh": "判定采用 IEC 81346 所需的最少位号数"
+  }
+ },
+ "parametros_i18n": {
+  "azul com listra branca": {
+   "en": "blue with a white stripe",
+   "zh": "蓝色带白色条纹"
+  },
+  "5 a 40 °C": {
+   "en": "5 to 40 °C",
+   "zh": "5 至 40 °C"
+  },
+  "24 Vcc": {
+   "en": "24 Vdc",
+   "zh": "24 Vdc"
+  }
  },
  "clausulas_gerais": [
   {
@@ -91,9 +227,9 @@
     "NR-12"
    ],
    "termos": [
-    "(?:desenho|drawing|dwg|diagrama n|doc(ument)? n)|(?:图号)",
-    "(?:rev(isao|ision)?\\.?\\s*[0-9a-z]{1,3}\\b)|(?:版本)",
-    "(?:crea|\\bart\\b|resp(onsavel)?\\.?\\s*tecnic|approved|aprovado)|(?:设计|审核|批准)"
+    "(?:desenho|drawing|\\bdwg\\b|diagrama n|doc(ument)?\\.? ?n|proj(ect|eto)?\\.?[- ]?n(r|o|º)|design n(r|o)|n(º|o)\\.? do (desenho|projeto))|(?:图号|图纸编号|项目号)",
+    "(?:rev(isao|ision)?\\.?\\s*[0-9a-z]{1,3}\\b)|(?:版本|版次 ;)",
+    "crea|\\bart\\b|resp(onsavel)?\\.?\\s*tecnic|approved|aprovado"
    ],
    "proibicao": false
   },
@@ -103,7 +239,7 @@
    "categoria": "Title block, legend and general diagram data",
    "referencia": "NR-10 10.3.9 a) | new NR-10 (01/06/2027): 10.4.9 | IEC 60204-1 cl. 4.3.2, 16.4 and 17; NBR 5410",
    "exigencia": "Supply data stated: rated voltage, number of phases and frequency",
-   "especificacao": "The diagrams and the electrical equipment nameplate shall state rated voltage, number of phases and supply frequency (____, 3P+PE, 60 Hz), compatible with the CUSTOMER's network. The equipment shall operate correctly with ±10% voltage and ±1% frequency variation in continuous operation (±2% short-term), per ABNT NBR IEC 60204-1, 4.3.2. If a stabilizer or transformer is needed, it shall be in the SUPPLIER's scope.",
+   "especificacao": "The diagrams and the electrical equipment nameplate shall state rated voltage, number of phases and supply frequency ({P_TENSAO_NOM}, 3P+PE, {P_FREQ}), compatible with the CUSTOMER's network. The equipment shall operate correctly with ±10% voltage and ±1% frequency variation in continuous operation (±2% short-term), per ABNT NBR IEC 60204-1, 4.3.2. If a stabilizer or transformer is needed, it shall be in the SUPPLIER's scope.",
    "observacoes": "",
    "verificacao": "regra",
    "regra": "dados_alimentacao",
@@ -124,7 +260,7 @@
    "categoria": "Title block, legend and general diagram data",
    "referencia": "NR-10 10.2.3 and 10.3.4 | new NR-10 (01/06/2027): 10.4.4 | NBR 5410 4.2.2.2; IEC 60204-1 cl. 6.3 and 8",
    "exigencia": "Earthing system stated (TN-S, TN-C-S, TT or IT) and neutral/PE connection",
-   "especificacao": "The SUPPLIER shall state on the general data sheet and on the single-line diagram the earthing system considered (____, per the CUSTOMER's installation), whether neutral and protective conductor are interconnected, and the connection point of the external PE (NR-10 10.2.3 and 10.3.4 / 10.4.4 of the new wording; ABNT NBR 5410).",
+   "especificacao": "The SUPPLIER shall state on the general data sheet and on the single-line diagram the earthing system considered ({P_ESQ_ATERR}, per the CUSTOMER's installation), whether neutral and protective conductor are interconnected, and the connection point of the external PE (NR-10 10.2.3 and 10.3.4 / 10.4.4 of the new wording; ABNT NBR 5410).",
    "observacoes": "",
    "verificacao": "termos",
    "regra": null,
@@ -137,7 +273,7 @@
     "NR-10"
    ],
    "termos": [
-    "(?:\\b(tn-?s|tn-?c-?s|tn-?c|tt|it)\\b|esquema de aterramento|earthing (system|arrangement)|grounding system)|(?:接地系统|接地方式|TN-S|TN-C)"
+    "(?:\\btn-?(s|c|c-s)\\b|(sistema|esquema|system|network|rede|arrangement)[^\\n]{0,25}\\b(tt|it)\\b|esquema de aterramento|earthing (system|arrangement)|grounding system|power supply system\\s*:)|(?:接地系统|接地方式|接地形式)"
    ],
    "proibicao": false
   },
@@ -147,7 +283,7 @@
    "categoria": "Title block, legend and general diagram data",
    "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.10 and 16.4; IEC 61439-1",
    "exigencia": "Full-load current and short-circuit current rating (SCCR) stated",
-   "especificacao": "The diagrams and the panel nameplate shall state the full-load current (A) and the short-circuit current rating of the equipment (SCCR, kA). The SCCR shall be equal to or higher than the prospective short-circuit current at the connection point given by the CUSTOMER (____) (ABNT NBR IEC 60204-1, 7.10 and 16.4).",
+   "especificacao": "The diagrams and the panel nameplate shall state the full-load current (A) and the short-circuit current rating of the equipment (SCCR, kA). The SCCR shall be equal to or higher than the prospective short-circuit current at the connection point given by the CUSTOMER ({P_ICC_KA}) (ABNT NBR IEC 60204-1, 7.10 and 16.4).",
    "observacoes": "",
    "verificacao": "regra",
    "regra": "sccr",
@@ -181,7 +317,7 @@
     "NR-10"
    ],
    "termos": [
-    "(?:\\d+[.,]?\\d*\\s*(kw|kva)|potencia instalada|installed power|demanda|demand|fator de potencia|power factor|cos\\s*(φ|phi))|(?:功率|装机容量|功率因数)"
+    "(?:(potencia (instalada|total)|installed power|total power|power supply capacity|demanda|fator de potencia|power factor)[^\\n]{0,30}\\d|\\d+[.,]?\\d*\\s*kva\\b|power of \\d+[.,]?\\d*\\s*kw)|(?:(总功率|装机容量|电源功率|功率)[^\\n]{0,8}\\d+(\\.\\d+)?\\s*(kw|kva)|功率因数)"
    ],
    "proibicao": false
   },
@@ -291,7 +427,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:cadeado|bloqueav|bloqueio|padlock|lockable|lock[- ]?out|\\bloto\\b)|(?:挂锁|上锁|锁定)"
+    "(?:cadeado|bloqueavel|padlock|lockable|lock[- ]?out|\\bloto\\b)|(?:挂锁|(总开关|主开关|隔离开关)[^\\n]{0,10}锁)"
    ],
    "proibicao": false
   },
@@ -314,7 +450,7 @@
     "NR-10"
    ],
    "termos": [
-    "(?:\\b[34]\\s*p\\b|tripolar|tetrapolar|[34][- ]?pol(e|os))|(?:3P|4P|三极|四极)"
+    "(?:\\b[34]\\s*p\\b|tripolar|tetrapolar|[34][- ]?pol(e|os))|(?:三极|四极)"
    ],
    "proibicao": false
   },
@@ -337,7 +473,7 @@
     "NR-10"
    ],
    "termos": [
-    "(?:energizad|power on|ligado|desligado|indicac[ao]o? de (posicao|estado)|position indicat|\\bo\\s*/\\s*i\\b|\\bon\\s*/\\s*off\\b)|(?:电源指示|合闸|分闸|通电指示)"
+    "(?:painel energizado|(sinaleiro|lampada|indicador|indicator|lamp|led)[^\\n]{0,25}(energizad|power|tensao|ligad)|power (on )?(lamp|indicator|led)|indicac[ao]o de (posicao|estado)|position indicat)|(?:电源指示|通电指示|合闸指示|分闸指示|控制合指示)"
    ],
    "proibicao": false
   },
@@ -459,7 +595,7 @@
    "categoria": "Overcurrent and overvoltage protection",
    "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.2; NBR 5410 5.3; IEC 60947-2 / IEC 60898-1",
    "exigencia": "Overcurrent protection with breaking capacity ≥ prospective short-circuit current",
-   "especificacao": "All live conductors shall be protected against overcurrent by circuit breakers (IEC 60947-2 for distribution; IEC 60898-1 for final circuits) or fuses, with breaking capacity equal to or higher than the prospective short-circuit current at the point of installation (____ at the connection point), or back-up coordination documented by the manufacturer (NR-12 12.3.7; ABNT NBR IEC 60204-1, 7.2; ABNT NBR 5410, 5.3).",
+   "especificacao": "All live conductors shall be protected against overcurrent by circuit breakers (IEC 60947-2 for distribution; IEC 60898-1 for final circuits) or fuses, with breaking capacity equal to or higher than the prospective short-circuit current at the point of installation ({P_ICC_KA} at the connection point), or back-up coordination documented by the manufacturer (NR-12 12.3.7; ABNT NBR IEC 60204-1, 7.2; ABNT NBR 5410, 5.3).",
    "observacoes": "",
    "verificacao": "regra",
    "regra": "capacidade_interrupcao",
@@ -483,7 +619,7 @@
    "exigencia": "Protection × conductor coordination: Ib ≤ In ≤ Iz and I2 ≤ 1.45 Iz",
    "especificacao": "The SUPPLIER shall deliver sizing calculations for each circuit (design current Ib, protective device rating In, current-carrying capacity Iz with installation method and temperature and grouping factors), meeting Ib ≤ In ≤ Iz and I2 ≤ 1.45·Iz (ABNT NBR 5410, 5.3.4.1; ABNT NBR IEC 60204-1, 12.4 and Annex D; NR-12 12.3.7).",
    "observacoes": "",
-   "verificacao": "termos",
+   "verificacao": "documento",
    "regra": null,
    "aplicavel_se": null,
    "alvo": null,
@@ -494,10 +630,7 @@
     "NR-10",
     "NR-12"
    ],
-   "termos": [
-    "\\d+\\s*a\\b",
-    "\\d+[.,]?\\d*\\s*mm(2|²)"
-   ],
+   "termos": [],
    "proibicao": false
   },
   {
@@ -675,7 +808,7 @@
    "categoria": "Protection against electric shock",
    "referencia": "NR-10 10.2.8 | new NR-10 (01/06/2027): 10.6 | IEC 60204-1 cl. 6.3.3 and 18.2; NBR 5410 5.1.2.2.4",
    "exigencia": "Protection against indirect contact by automatic disconnection (fault loop impedance)",
-   "especificacao": "The SUPPLIER shall demonstrate, by calculation and measurement, that the fault loop impedance ensures automatic disconnection within the required times for the ____ system (ABNT NBR IEC 60204-1, 6.3.3 and 18.2; ABNT NBR 5410, 5.1.2.2.4).",
+   "especificacao": "The SUPPLIER shall demonstrate, by calculation and measurement, that the fault loop impedance ensures automatic disconnection within the required times for the {P_ESQ_ATERR} system (ABNT NBR IEC 60204-1, 6.3.3 and 18.2; ABNT NBR 5410, 5.1.2.2.4).",
    "observacoes": "",
    "verificacao": "documento",
    "regra": null,
@@ -720,7 +853,7 @@
    "categoria": "Protection against electric shock",
    "referencia": "NR-12 12.4.13 b) | IEC 60204-1 cl. 6.4",
    "exigencia": "Operator interface (buttons, pedals, HMI, safety switches) at extra-low voltage ≤ 25 VAC or ≤ 60 VDC",
-   "especificacao": "All operator interface components (buttons, selectors, pedals, HMI, safety switches and sensors) shall operate at extra-low voltage — standard 24 Vdc —; voltages above 25 VAC or 60 VDC on these components are prohibited (NR-12 12.4.13 b)).",
+   "especificacao": "All operator interface components (buttons, selectors, pedals, HMI, safety switches and sensors) shall operate at extra-low voltage — standard {P_V_CMD_PADRAO} —; voltages above 25 VAC or 60 VDC on these components are prohibited (NR-12 12.4.13 b)).",
    "observacoes": "",
    "verificacao": "regra",
    "regra": "tensao_interface",
@@ -961,7 +1094,7 @@
    "categoria": "Conductor colours and identification",
    "referencia": "NR-10 10.3.9 c) | new NR-10 (01/06/2027): 10.4.9 b) | IEC 60204-1 cl. 13.2.4",
    "exigencia": "AC/DC power in black; AC control in red; DC control in blue; excepted circuits in orange",
-   "especificacao": "Conductors shall follow ABNT NBR IEC 60204-1, 13.2.4: black for AC and DC power circuits; red for AC control; (dark) blue for DC control; orange for excepted circuits. The 0 V of the 24 Vdc control shall be blue with a white stripe. The convention used shall be shown in the diagram legend.",
+   "especificacao": "Conductors shall follow ABNT NBR IEC 60204-1, 13.2.4: black for AC and DC power circuits; red for AC control; (dark) blue for DC control; orange for excepted circuits. The 0 V of the 24 Vdc control shall be {P_COR_0V}. The convention used shall be shown in the diagram legend.",
    "observacoes": "Fornecedores chineses costumam usar marrom/vermelho para +24 V: exigir conversão ou documentação explícita.",
    "verificacao": "termos",
    "regra": null,
@@ -998,7 +1131,7 @@
     "NR-10"
    ],
    "termos": [
-    "(?:(legenda|tabela|codigo) de cores|colou?r (code|coding|table|legend)|wire colou?r|cor (do|dos) (fio|condutor))|(?:线色|导线颜色|颜色说明)"
+    "(?:(legenda|tabela|codigo) de cores|colou?r (code|coding|table|legend)|(wire|line|cable) colou?rs?|cor (do|dos) (fio|condutor)|=\\s*(black|dark blue|light blue|green ?/ ?yellow|orange|red|brown)\\b|fio (preto|vermelho|azul))|(?:线色|导线颜色|颜色说明)"
    ],
    "proibicao": false
   },
@@ -1042,7 +1175,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:cobre|copper|\\bcu\\b|classe\\s*[56]|class\\s*[56])|(?:铜|多股软线)"
+    "(?:\\bcobre\\b|copper|\\bcu\\b|classe\\s*[56]\\b|class\\s*[56]\\b)|(?:铜芯|多股软线|软铜)"
    ],
    "proibicao": false
   },
@@ -1052,7 +1185,7 @@
    "categoria": "Conductors and sizing",
    "referencia": "IEC 60204-1 cl. 12.4 Tab. 5; NBR 5410 6.2.6",
    "exigencia": "Minimum cross-sections per circuit type",
-   "especificacao": "Minimum cross-sections shall meet Table 5 of ABNT NBR IEC 60204-1 and the CUSTOMER's criteria: power ≥ 1.5 mm² outside the panel; control ≥ 0.75 mm² outside and ≥ 0.5 mm² inside the panel. AWG sizes shall be converted to mm² in the diagram.",
+   "especificacao": "Minimum cross-sections shall meet Table 5 of ABNT NBR IEC 60204-1 and the CUSTOMER's criteria: power ≥ {P_SEC_FORCA_EXT} outside the panel; control ≥ {P_SEC_CMD_EXT} outside and ≥ {P_SEC_CMD_INT} inside the panel. AWG sizes shall be converted to mm² in the diagram.",
    "observacoes": "Critérios de 1,5/0,75/0,5 mm² são do cliente; a Tab. 5 admite valores menores.",
    "verificacao": "regra",
    "regra": "secao_minima",
@@ -1107,7 +1240,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:esteira|drag ?chain|cable carrier|torc[ao]o|torsion|robot cable|highly flexible|alta flexibilidade)|(?:拖链|耐扭|高柔)"
+    "(?:esteira porta[- ]?cabos|cabo para esteira|drag ?chain|cable carrier|\\btorc[ao]o\\b|torsion|robot cable|highly flexible|alta flexibilidade|\\btrvv\\b)|(?:拖链|耐扭|高柔)"
    ],
    "proibicao": false
   },
@@ -1228,7 +1361,7 @@
    "categoria": "Routing, segregation and identification",
    "referencia": "IEC 60204-1 cl. 13.4 and 13.5",
    "exigencia": "Closed, earthed cable trays, fill ≤ 40% and spare capacity",
-   "especificacao": "Cables outside enclosures shall run in metal cable trays with covers, earthed and without sharp edges, with fill ≤ 40% and 20% spare capacity (ABNT NBR IEC 60204-1, 13.4 and 13.5; CUSTOMER criterion).",
+   "especificacao": "Cables outside enclosures shall run in metal cable trays with covers, earthed and without sharp edges, with fill ≤ {P_OCUPACAO_CALHA} and {P_RESERVA} spare capacity (ABNT NBR IEC 60204-1, 13.4 and 13.5; CUSTOMER criterion).",
    "observacoes": "",
    "verificacao": "campo",
    "regra": null,
@@ -1271,7 +1404,7 @@
    "categoria": "Panels and enclosures",
    "referencia": "NR-12 12.3.5 e) | IEC 60204-1 cl. 11.3 (min. IP22); IEC 60529",
    "exigencia": "Enclosure degree of protection suitable for the environment",
-   "especificacao": "Enclosures shall have a minimum degree of protection of IP54 (IEC 60529) and IP65 for field boxes close to the welding process, stated in the diagram and parts list (NR-12 12.3.5 e); CUSTOMER criterion above the IP22 minimum of ABNT NBR IEC 60204-1, 11.3).",
+   "especificacao": "Enclosures shall have a minimum degree of protection of {P_IP_PAINEL} (IEC 60529) and {P_IP_CAMPO} for field boxes close to the welding process, stated in the diagram and parts list (NR-12 12.3.5 e); CUSTOMER criterion above the IP22 minimum of ABNT NBR IEC 60204-1, 11.3).",
    "observacoes": "",
    "verificacao": "regra",
    "regra": "grau_ip",
@@ -1350,7 +1483,7 @@
     "NR-10"
    ],
    "termos": [
-    "(?:61439)|(?:61439)"
+    "61439"
    ],
    "proibicao": false
   },
@@ -1360,7 +1493,7 @@
    "categoria": "Panels and enclosures",
    "referencia": "IEC 60204-1 cl. 4.4.3; IEC TR 60890",
    "exigencia": "Panel thermal management and spare space",
-   "especificacao": "The SUPPLIER shall present a thermal calculation of the panel (IEC TR 60890) with ventilation or cooling suited to the ambient temperature 5 to 40 °C, accessible filters and at least 20% spare rail space.",
+   "especificacao": "The SUPPLIER shall present a thermal calculation of the panel (IEC TR 60890) with ventilation or cooling suited to the ambient temperature {P_TEMP_AMB}, accessible filters and at least {P_RESERVA} spare rail space.",
    "observacoes": "",
    "verificacao": "termos",
    "regra": null,
@@ -1567,7 +1700,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:habilita(cao|dor)|enabling (device|switch)|3[- ]posi|three[- ]position|deadman|velocidade reduzida|reduced speed|\\bt1\\b|\\bjog\\b)|(?:使能开关|三位|低速|点动)"
+    "(?:dispositivo de habilitacao|botao de habilitacao|enabling (device|switch)|three[- ]position enabling|habilitacao (de )?3 posic|deadman|velocidade reduzida|reduced speed|\\bjog\\b|modo (de )?manutencao)|(?:使能开关|三位|低速|点动)"
    ],
    "proibicao": false
   },
@@ -1640,7 +1773,7 @@
    "categoria": "Emergency stop",
    "referencia": "NR-12 12.6.2 | ISO 13850",
    "exigencia": "Number and location of emergency stops (easy access, visible, also inside the guarded zone)",
-   "especificacao": "Emergency stops shall be easy to reach and see, unobstructed, within a maximum walking distance of 10 m from any operating point, including a button inside the guarded zone where people can remain there (NR-12 12.6.2).",
+   "especificacao": "Emergency stops shall be easy to reach and see, unobstructed, within a maximum walking distance of {P_DIST_EMG} from any operating point, including a button inside the guarded zone where people can remain there (NR-12 12.6.2).",
    "observacoes": "",
    "verificacao": "ia",
    "regra": null,
@@ -1718,7 +1851,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:categoria (de parada )?[012]|stop category\\s*[012]|\\bcat\\.?\\s*[012]\\b|\\bsto\\b|\\bss1\\b|\\bss2\\b)|(?:停止类别|STO|SS1)"
+    "(?:categoria (de parada )?[012]\\b|stop category\\s*[012]\\b|parada (de )?categoria\\s*[012]\\b|\\bss1\\b|\\bss2\\b)|(?:停止类别)"
    ],
    "proibicao": false
   },
@@ -1791,7 +1924,7 @@
    "categoria": "Safety-related control systems (PL/SIL)",
    "referencia": "NR-12 12.1.11 and 12.5.2 b) | ISO 13849-1; IEC 62061",
    "exigencia": "Safety functions with PLr/SIL defined and shown in the diagram",
-   "especificacao": "Safety functions shall be designed per ABNT NBR ISO 13849-1 (or IEC 62061), with the PLr defined in the risk assessment (minimum PL d in robot cells) and shown in the safety diagram (NR-12 12.1.11 and 12.5.2 b)).",
+   "especificacao": "Safety functions shall be designed per ABNT NBR ISO 13849-1 (or IEC 62061), with the PLr defined in the risk assessment (minimum PL {P_PL_MIN} in robot cells) and shown in the safety diagram (NR-12 12.1.11 and 12.5.2 b)).",
    "observacoes": "",
    "verificacao": "termos",
    "regra": null,
@@ -1804,7 +1937,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:\\bpl\\s*[a-e]\\b|\\bplr\\b|performance level|\\bsil\\s*(cl\\s*)?[1-3]\\b|categoria\\s*[b1-4]\\b|category\\s*[b1-4]\\b)|(?:性能等级|安全等级)"
+    "(?:\\bplr?\\s*[=:]?\\s*[a-e]\\b(?<!plc)|performance level|\\bsil\\s*(cl\\s*)?[1-3]\\b|categoria\\s*[b1-4]\\b|category\\s*[b1-4]\\b)|(?:性能等级|安全等级)"
    ],
    "proibicao": false
   },
@@ -1978,7 +2111,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:rfid|codifica|coded|14119|high coding)|(?:编码|RFID)"
+    "(?:rfid|codificac[ao]o|\\bcoded\\b|14119|high coding|alta codificacao)|(?:编码(?!器))"
    ],
    "proibicao": false
   },
@@ -2045,7 +2178,7 @@
     "NR-12"
    ],
    "termos": [
-    "(?:(tipo|type)\\s*[34]|61496)|(?:4型|3型|61496)"
+    "(?:(tipo|type)\\s*[34]|61496)|(?:4型|3型)"
    ],
    "proibicao": false
   },
@@ -2445,7 +2578,7 @@
    "categoria": "EMC and environmental conditions",
    "referencia": "NR-10 10.3.9 e) | new NR-10 (01/06/2027): 10.4.9 d) | IEC 60204-1 cl. 4.4.3 to 4.4.8",
    "exigencia": "Design environmental conditions stated (temperature, humidity, altitude, contaminants)",
-   "especificacao": "The diagram/design description shall state the design environmental conditions: ambient temperature 5 to 40 °C, humidity, altitude and contaminants (metal dust, welding spatter), justifying degree of protection and ventilation (NR-10 10.3.9 e) / 10.4.9 d); ABNT NBR IEC 60204-1, 4.4).",
+   "especificacao": "The diagram/design description shall state the design environmental conditions: ambient temperature {P_TEMP_AMB}, humidity, altitude and contaminants (metal dust, welding spatter), justifying degree of protection and ventilation (NR-10 10.3.9 e) / 10.4.9 d); ABNT NBR IEC 60204-1, 4.4).",
    "observacoes": "",
    "verificacao": "termos",
    "regra": null,

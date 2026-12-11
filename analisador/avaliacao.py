@@ -9,7 +9,7 @@ from pathlib import Path
 from .extracao import Documento
 from .i18n import t
 from .regras import (CONFORME, EVIDENCIA_INSUFICIENTE, NAO_APLICAVEL, NAO_CONFORME, REGRAS,
-                     REQUER_DOCUMENTO, REQUER_INSPECAO, REVISAO, CARACTERISTICA_EN, PARAMETROS, Contexto, Resultado,
+                     REQUER_DOCUMENTO, REQUER_INSPECAO, REVISAO, CARACTERISTICA_EN, Contexto, Resultado,
                      avaliar_termos)
 
 def _requisitos_padrao() -> Path:
@@ -35,8 +35,8 @@ def carregar_requisitos(caminho: str | Path = REQUISITOS_PADRAO) -> list[dict]:
     from .lexico import LEX
     dados = json.loads(Path(caminho).read_text(encoding="utf-8"))
     itens = dados["itens"]
-    PARAMETROS.clear()
-    PARAMETROS.update(dados.get("parametros", {}))
+    from .parametros import configurar
+    configurar(dados)
     for it in itens:  # falha cedo se o JSON referenciar regra/léxico inexistente
         if it["verificacao"] == "regra" and it["regra"] not in REGRAS:
             raise ValueError(f"{it['id']}: rule '{it['regra']}' does not exist in regras.py")

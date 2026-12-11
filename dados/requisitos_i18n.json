@@ -10,19 +10,19 @@
    "categoria": "Legenda, carimbo e dados gerais do diagrama",
    "referencia": "NR-10 10.3.9 a) | nova NR-10 (01/06/2027): 10.4.9 | IEC 60204-1 cl. 4.3.2, 16.4 e 17; NBR 5410",
    "exigencia": "Dados de alimentação declarados: tensão nominal, nº de fases e frequência",
-   "especificacao": "Os diagramas e a placa do equipamento elétrico deverão indicar tensão nominal, número de fases e frequência de alimentação (____, 3F+PE, 60 Hz), compatíveis com a rede do CLIENTE. O equipamento deverá operar corretamente com variação de tensão de ±10% e de frequência de ±1% em regime contínuo (±2% em curta duração), conforme ABNT NBR IEC 60204-1, 4.3.2. Caso necessite de estabilizador ou transformador, este deverá integrar o escopo do FORNECEDOR."
+   "especificacao": "Os diagramas e a placa do equipamento elétrico deverão indicar tensão nominal, número de fases e frequência de alimentação ({P_TENSAO_NOM}, 3F+PE, {P_FREQ}), compatíveis com a rede do CLIENTE. O equipamento deverá operar corretamente com variação de tensão de ±10% e de frequência de ±1% em regime contínuo (±2% em curta duração), conforme ABNT NBR IEC 60204-1, 4.3.2. Caso necessite de estabilizador ou transformador, este deverá integrar o escopo do FORNECEDOR."
   },
   "LEG-03": {
    "categoria": "Legenda, carimbo e dados gerais do diagrama",
    "referencia": "NR-10 10.2.3 e 10.3.4 | nova NR-10 (01/06/2027): 10.4.4 | NBR 5410 4.2.2.2; IEC 60204-1 cl. 6.3 e 8",
    "exigencia": "Esquema de aterramento declarado (TN-S, TN-C-S, TT ou IT) e ligação neutro/PE",
-   "especificacao": "O FORNECEDOR deverá indicar na folha de dados gerais e no diagrama unifilar o esquema de aterramento considerado (____, conforme instalação do CLIENTE), a interligação ou não entre neutro e condutor de proteção e o ponto de conexão do PE externo (NR-10 10.2.3 e 10.3.4 / 10.4.4 da nova redação; ABNT NBR 5410)."
+   "especificacao": "O FORNECEDOR deverá indicar na folha de dados gerais e no diagrama unifilar o esquema de aterramento considerado ({P_ESQ_ATERR}, conforme instalação do CLIENTE), a interligação ou não entre neutro e condutor de proteção e o ponto de conexão do PE externo (NR-10 10.2.3 e 10.3.4 / 10.4.4 da nova redação; ABNT NBR 5410)."
   },
   "LEG-04": {
    "categoria": "Legenda, carimbo e dados gerais do diagrama",
    "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.10 e 16.4; IEC 61439-1",
    "exigencia": "Corrente nominal de plena carga e corrente suportável de curto-circuito (SCCR) declaradas",
-   "especificacao": "Os diagramas e a placa do painel deverão informar a corrente nominal de plena carga (A) e a corrente suportável de curto-circuito do equipamento (SCCR, kA). O SCCR deverá ser igual ou superior à corrente de curto-circuito presumida no ponto de conexão informada pelo CLIENTE (____) (ABNT NBR IEC 60204-1, 7.10 e 16.4)."
+   "especificacao": "Os diagramas e a placa do painel deverão informar a corrente nominal de plena carga (A) e a corrente suportável de curto-circuito do equipamento (SCCR, kA). O SCCR deverá ser igual ou superior à corrente de curto-circuito presumida no ponto de conexão informada pelo CLIENTE ({P_ICC_KA}) (ABNT NBR IEC 60204-1, 7.10 e 16.4)."
   },
   "LEG-05": {
    "categoria": "Legenda, carimbo e dados gerais do diagrama",
@@ -106,7 +106,7 @@
    "categoria": "Proteção contra sobrecorrente e sobretensão",
    "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.2; NBR 5410 5.3; IEC 60947-2 / IEC 60898-1",
    "exigencia": "Proteção contra sobrecorrente com capacidade de interrupção ≥ Icc presumida",
-   "especificacao": "Todos os condutores ativos deverão ser protegidos contra sobrecorrente por disjuntores (IEC 60947-2 na distribuição; IEC 60898-1 em circuitos terminais) ou fusíveis, com capacidade de interrupção igual ou superior à corrente de curto-circuito presumida no ponto de instalação (____ no ponto de conexão), ou coordenação back-up documentada pelo fabricante (NR-12 12.3.7; ABNT NBR IEC 60204-1, 7.2; ABNT NBR 5410, 5.3)."
+   "especificacao": "Todos os condutores ativos deverão ser protegidos contra sobrecorrente por disjuntores (IEC 60947-2 na distribuição; IEC 60898-1 em circuitos terminais) ou fusíveis, com capacidade de interrupção igual ou superior à corrente de curto-circuito presumida no ponto de instalação ({P_ICC_KA} no ponto de conexão), ou coordenação back-up documentada pelo fabricante (NR-12 12.3.7; ABNT NBR IEC 60204-1, 7.2; ABNT NBR 5410, 5.3)."
   },
   "PRT-02": {
    "categoria": "Proteção contra sobrecorrente e sobretensão",
@@ -166,7 +166,7 @@
    "categoria": "Proteção contra choque elétrico",
    "referencia": "NR-10 10.2.8 | nova NR-10 (01/06/2027): 10.6 | IEC 60204-1 cl. 6.3.3 e 18.2; NBR 5410 5.1.2.2.4",
    "exigencia": "Proteção contra contato indireto por seccionamento automático (impedância do laço de falta)",
-   "especificacao": "O FORNECEDOR deverá demonstrar, por cálculo e medição, que a impedância do laço de falta garante o seccionamento automático nos tempos exigidos para o esquema ____ (ABNT NBR IEC 60204-1, 6.3.3 e 18.2; ABNT NBR 5410, 5.1.2.2.4)."
+   "especificacao": "O FORNECEDOR deverá demonstrar, por cálculo e medição, que a impedância do laço de falta garante o seccionamento automático nos tempos exigidos para o esquema {P_ESQ_ATERR} (ABNT NBR IEC 60204-1, 6.3.3 e 18.2; ABNT NBR 5410, 5.1.2.2.4)."
   },
   "CHQ-04": {
    "categoria": "Proteção contra choque elétrico",
@@ -178,7 +178,7 @@
    "categoria": "Proteção contra choque elétrico",
    "referencia": "NR-12 12.4.13 b) | IEC 60204-1 cl. 6.4",
    "exigencia": "Interface de operação (botões, pedais, IHM, chaves de segurança) em extrabaixa tensão ≤ 25 VCA ou ≤ 60 VCC",
-   "especificacao": "Todos os componentes da interface de operação (botões, seletores, pedais, IHM, chaves e sensores de segurança) deverão operar em extrabaixa tensão — padrão 24 Vcc —, sendo vedado o uso de tensões superiores a 25 VCA ou 60 VCC nesses componentes (NR-12 12.4.13 b))."
+   "especificacao": "Todos os componentes da interface de operação (botões, seletores, pedais, IHM, chaves e sensores de segurança) deverão operar em extrabaixa tensão — padrão {P_V_CMD_PADRAO} —, sendo vedado o uso de tensões superiores a 25 VCA ou 60 VCC nesses componentes (NR-12 12.4.13 b))."
   },
   "ATR-01": {
    "categoria": "Aterramento e equipotencialização",
@@ -244,7 +244,7 @@
    "categoria": "Cores e identificação de condutores",
    "referencia": "NR-10 10.3.9 c) | nova NR-10 (01/06/2027): 10.4.9 b) | IEC 60204-1 cl. 13.2.4",
    "exigencia": "Força CA/CC em preto; comando CA em vermelho; comando CC em azul; circuitos de exceção em laranja",
-   "especificacao": "Os condutores deverão seguir a ABNT NBR IEC 60204-1, 13.2.4: preto para circuitos de força CA e CC; vermelho para comando CA; azul (escuro) para comando CC; laranja para circuitos de exceção. O 0 V do comando em 24 Vcc será azul com listra branca. A convenção adotada deverá constar da legenda do diagrama."
+   "especificacao": "Os condutores deverão seguir a ABNT NBR IEC 60204-1, 13.2.4: preto para circuitos de força CA e CC; vermelho para comando CA; azul (escuro) para comando CC; laranja para circuitos de exceção. O 0 V do comando em 24 Vcc será {P_COR_0V}. A convenção adotada deverá constar da legenda do diagrama."
   },
   "COR-04": {
    "categoria": "Cores e identificação de condutores",
@@ -268,7 +268,7 @@
    "categoria": "Condutores e dimensionamento",
    "referencia": "IEC 60204-1 cl. 12.4 Tab. 5; NBR 5410 6.2.6",
    "exigencia": "Seções mínimas por tipo de circuito",
-   "especificacao": "As seções mínimas deverão atender à Tabela 5 da ABNT NBR IEC 60204-1 e aos critérios do CLIENTE: força ≥ 1,5 mm² fora do painel; comando ≥ 0,75 mm² fora e ≥ 0,5 mm² dentro do painel. Seções em AWG deverão ser convertidas para mm² no diagrama."
+   "especificacao": "As seções mínimas deverão atender à Tabela 5 da ABNT NBR IEC 60204-1 e aos critérios do CLIENTE: força ≥ {P_SEC_FORCA_EXT} fora do painel; comando ≥ {P_SEC_CMD_EXT} fora e ≥ {P_SEC_CMD_INT} dentro do painel. Seções em AWG deverão ser convertidas para mm² no diagrama."
   },
   "CAB-03": {
    "categoria": "Condutores e dimensionamento",
@@ -316,7 +316,7 @@
    "categoria": "Encaminhamento, separação e identificação",
    "referencia": "IEC 60204-1 cl. 13.4 e 13.5",
    "exigencia": "Eletrocalhas fechadas, aterradas, ocupação ≤ 40% e reserva para ampliação",
-   "especificacao": "Cabos externos aos invólucros deverão ser instalados em eletrocalhas metálicas com tampa, aterradas e sem arestas vivas, com ocupação ≤ 40% e reserva de 20% para ampliações (ABNT NBR IEC 60204-1, 13.4 e 13.5; critério do CLIENTE)."
+   "especificacao": "Cabos externos aos invólucros deverão ser instalados em eletrocalhas metálicas com tampa, aterradas e sem arestas vivas, com ocupação ≤ {P_OCUPACAO_CALHA} e reserva de {P_RESERVA} para ampliações (ABNT NBR IEC 60204-1, 13.4 e 13.5; critério do CLIENTE)."
   },
   "ENC-05": {
    "categoria": "Encaminhamento, separação e identificação",
@@ -328,7 +328,7 @@
    "categoria": "Painéis e invólucros",
    "referencia": "NR-12 12.3.5 e) | IEC 60204-1 cl. 11.3 (mín. IP22); IEC 60529",
    "exigencia": "Grau de proteção do invólucro adequado ao ambiente",
-   "especificacao": "Os invólucros deverão ter grau de proteção mínimo IP54 (IEC 60529) e IP65 para caixas de campo próximas ao processo de solda, indicados no diagrama e na lista de materiais (NR-12 12.3.5 e); critério do CLIENTE acima do mínimo IP22 da ABNT NBR IEC 60204-1, 11.3)."
+   "especificacao": "Os invólucros deverão ter grau de proteção mínimo {P_IP_PAINEL} (IEC 60529) e {P_IP_CAMPO} para caixas de campo próximas ao processo de solda, indicados no diagrama e na lista de materiais (NR-12 12.3.5 e); critério do CLIENTE acima do mínimo IP22 da ABNT NBR IEC 60204-1, 11.3)."
   },
   "PNL-02": {
    "categoria": "Painéis e invólucros",
@@ -352,7 +352,7 @@
    "categoria": "Painéis e invólucros",
    "referencia": "IEC 60204-1 cl. 4.4.3; IEC TR 60890",
    "exigencia": "Gestão térmica do painel e reserva de espaço",
-   "especificacao": "O FORNECEDOR deverá apresentar cálculo térmico do painel (IEC TR 60890) com ventilação ou climatização adequada à temperatura ambiente 5 a 40 °C, filtros acessíveis e reserva mínima de 20% de espaço livre em trilhos."
+   "especificacao": "O FORNECEDOR deverá apresentar cálculo térmico do painel (IEC TR 60890) com ventilação ou climatização adequada à temperatura ambiente {P_TEMP_AMB}, filtros acessíveis e reserva mínima de {P_RESERVA} de espaço livre em trilhos."
   },
   "PNL-06": {
    "categoria": "Painéis e invólucros",
@@ -430,7 +430,7 @@
    "categoria": "Parada de emergência",
    "referencia": "NR-12 12.6.2 | ISO 13850",
    "exigencia": "Quantidade e localização das emergências (acesso fácil, visível, inclusive interna à zona protegida)",
-   "especificacao": "As emergências deverão estar em locais de fácil acesso e visualização, desobstruídos, com distância máxima de caminhada de 10 m de qualquer ponto de operação, incluindo botão interno à zona protegida quando for possível a permanência de pessoas (NR-12 12.6.2)."
+   "especificacao": "As emergências deverão estar em locais de fácil acesso e visualização, desobstruídos, com distância máxima de caminhada de {P_DIST_EMG} de qualquer ponto de operação, incluindo botão interno à zona protegida quando for possível a permanência de pessoas (NR-12 12.6.2)."
   },
   "EMG-03": {
    "categoria": "Parada de emergência",
@@ -472,7 +472,7 @@
    "categoria": "Sistemas de comando de segurança (PL/SIL)",
    "referencia": "NR-12 12.1.11 e 12.5.2 b) | ISO 13849-1; IEC 62061",
    "exigencia": "Funções de segurança com PLr/SIL definido e indicado no diagrama",
-   "especificacao": "As funções de segurança deverão ser projetadas conforme ABNT NBR ISO 13849-1 (ou IEC 62061), com PLr definido na apreciação de riscos (mínimo PL d em células robotizadas) e indicado no diagrama de segurança (NR-12 12.1.11 e 12.5.2 b))."
+   "especificacao": "As funções de segurança deverão ser projetadas conforme ABNT NBR ISO 13849-1 (ou IEC 62061), com PLr definido na apreciação de riscos (mínimo PL {P_PL_MIN} em células robotizadas) e indicado no diagrama de segurança (NR-12 12.1.11 e 12.5.2 b))."
   },
   "SEG-02": {
    "categoria": "Sistemas de comando de segurança (PL/SIL)",
@@ -652,7 +652,7 @@
    "categoria": "EMC e condições ambientais",
    "referencia": "NR-10 10.3.9 e) | nova NR-10 (01/06/2027): 10.4.9 d) | IEC 60204-1 cl. 4.4.3 a 4.4.8",
    "exigencia": "Condições ambientais de projeto declaradas (temperatura, umidade, altitude, contaminantes)",
-   "especificacao": "O diagrama/memorial deverá declarar as condições ambientais de projeto: temperatura ambiente 5 a 40 °C, umidade, altitude e contaminantes (poeira metálica, respingos de solda), justificando grau de proteção e ventilação (NR-10 10.3.9 e) / 10.4.9 d); ABNT NBR IEC 60204-1, 4.4)."
+   "especificacao": "O diagrama/memorial deverá declarar as condições ambientais de projeto: temperatura ambiente {P_TEMP_AMB}, umidade, altitude e contaminantes (poeira metálica, respingos de solda), justificando grau de proteção e ventilação (NR-10 10.3.9 e) / 10.4.9 d); ABNT NBR IEC 60204-1, 4.4)."
   },
   "ERG-01": {
    "categoria": "Ergonomia, arranjo físico e acessos",
@@ -762,19 +762,19 @@
    "categoria": "图框、图例及图纸基本数据",
    "referencia": "NR-10 10.3.9 a) | 新版 NR-10（2027-06-01）: 10.4.9 | IEC 60204-1 cl. 4.3.2, 16.4 和 17; NBR 5410",
    "exigencia": "注明电源数据：额定电压、相数和频率",
-   "especificacao": "图纸及电气设备铭牌须注明额定电压、相数和电源频率（____，3P+PE，60 Hz），并与客户电网兼容。设备在连续运行时须能承受 ±10% 电压和 ±1% 频率波动（短时 ±2%），符合 ABNT NBR IEC 60204-1 第 4.3.2 条。如需稳压器或变压器，须包含在供应商范围内。"
+   "especificacao": "图纸及电气设备铭牌须注明额定电压、相数和电源频率（{P_TENSAO_NOM}，3P+PE，{P_FREQ}），并与客户电网兼容。设备在连续运行时须能承受 ±10% 电压和 ±1% 频率波动（短时 ±2%），符合 ABNT NBR IEC 60204-1 第 4.3.2 条。如需稳压器或变压器，须包含在供应商范围内。"
   },
   "LEG-03": {
    "categoria": "图框、图例及图纸基本数据",
    "referencia": "NR-10 10.2.3 和 10.3.4 | 新版 NR-10（2027-06-01）: 10.4.4 | NBR 5410 4.2.2.2; IEC 60204-1 cl. 6.3 和 8",
    "exigencia": "注明接地系统（TN-S、TN-C-S、TT 或 IT）及中性线/PE 连接",
-   "especificacao": "供应商须在总数据页和单线图上注明所采用的接地系统（____，依客户安装）、中性线与保护导体是否互连，以及外部 PE 的连接点（NR-10 10.2.3 和 10.3.4 / 新版 10.4.4；ABNT NBR 5410）。"
+   "especificacao": "供应商须在总数据页和单线图上注明所采用的接地系统（{P_ESQ_ATERR}，依客户安装）、中性线与保护导体是否互连，以及外部 PE 的连接点（NR-10 10.2.3 和 10.3.4 / 新版 10.4.4；ABNT NBR 5410）。"
   },
   "LEG-04": {
    "categoria": "图框、图例及图纸基本数据",
    "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.10 和 16.4; IEC 61439-1",
    "exigencia": "注明满载电流和短路电流额定值（SCCR）",
-   "especificacao": "图纸及电柜铭牌须注明设备满载电流（A）和短路电流额定值（SCCR，kA）。SCCR 须大于或等于客户提供的连接点预期短路电流（____）（ABNT NBR IEC 60204-1 第 7.10 和 16.4 条）。"
+   "especificacao": "图纸及电柜铭牌须注明设备满载电流（A）和短路电流额定值（SCCR，kA）。SCCR 须大于或等于客户提供的连接点预期短路电流（{P_ICC_KA}）（ABNT NBR IEC 60204-1 第 7.10 和 16.4 条）。"
   },
   "LEG-05": {
    "categoria": "图框、图例及图纸基本数据",
@@ -858,7 +858,7 @@
    "categoria": "过电流与过电压保护",
    "referencia": "NR-12 12.3.7 | IEC 60204-1 cl. 7.2; NBR 5410 5.3; IEC 60947-2 / IEC 60898-1",
    "exigencia": "过电流保护的分断能力 ≥ 预期短路电流",
-   "especificacao": "所有带电导体须由断路器（配电用 IEC 60947-2；末端回路用 IEC 60898-1）或熔断器提供过电流保护，其分断能力须大于或等于安装点的预期短路电流（连接点为 ____），或采用制造商文件证明的后备保护配合（NR-12 12.3.7；ABNT NBR IEC 60204-1 第 7.2 条；ABNT NBR 5410 第 5.3 条）。"
+   "especificacao": "所有带电导体须由断路器（配电用 IEC 60947-2；末端回路用 IEC 60898-1）或熔断器提供过电流保护，其分断能力须大于或等于安装点的预期短路电流（连接点为 {P_ICC_KA}），或采用制造商文件证明的后备保护配合（NR-12 12.3.7；ABNT NBR IEC 60204-1 第 7.2 条；ABNT NBR 5410 第 5.3 条）。"
   },
   "PRT-02": {
    "categoria": "过电流与过电压保护",
@@ -918,7 +918,7 @@
    "categoria": "电击防护",
    "referencia": "NR-10 10.2.8 | 新版 NR-10（2027-06-01）: 10.6 | IEC 60204-1 cl. 6.3.3 和 18.2; NBR 5410 5.1.2.2.4",
    "exigencia": "通过自动切断电源进行间接接触防护（故障回路阻抗）",
-   "especificacao": "供应商须通过计算和测量证明，故障回路阻抗可确保在 ____ 系统要求的时间内自动切断电源（ABNT NBR IEC 60204-1 第 6.3.3 和 18.2 条；ABNT NBR 5410 第 5.1.2.2.4 条）。"
+   "especificacao": "供应商须通过计算和测量证明，故障回路阻抗可确保在 {P_ESQ_ATERR} 系统要求的时间内自动切断电源（ABNT NBR IEC 60204-1 第 6.3.3 和 18.2 条；ABNT NBR 5410 第 5.1.2.2.4 条）。"
   },
   "CHQ-04": {
    "categoria": "电击防护",
@@ -930,7 +930,7 @@
    "categoria": "电击防护",
    "referencia": "NR-12 12.4.13 b) | IEC 60204-1 cl. 6.4",
    "exigencia": "操作界面（按钮、踏板、HMI、安全开关）采用 ≤ 25 VAC 或 ≤ 60 VDC 的特低电压",
-   "especificacao": "所有操作界面元件（按钮、选择开关、踏板、HMI、安全开关和传感器）须采用特低电压——标准为 24 Vdc——这些元件禁止使用高于 25 VAC 或 60 VDC 的电压（NR-12 12.4.13 b)）。"
+   "especificacao": "所有操作界面元件（按钮、选择开关、踏板、HMI、安全开关和传感器）须采用特低电压——标准为 {P_V_CMD_PADRAO}——这些元件禁止使用高于 25 VAC 或 60 VDC 的电压（NR-12 12.4.13 b)）。"
   },
   "ATR-01": {
    "categoria": "接地与等电位联结",
@@ -996,7 +996,7 @@
    "categoria": "导线颜色与标识",
    "referencia": "NR-10 10.3.9 c) | 新版 NR-10（2027-06-01）: 10.4.9 b) | IEC 60204-1 cl. 13.2.4",
    "exigencia": "交直流动力为黑色；交流控制为红色；直流控制为蓝色；例外回路为橙色",
-   "especificacao": "导线颜色须符合 ABNT NBR IEC 60204-1 第 13.2.4 条：交流和直流动力回路为黑色；交流控制为红色；直流控制为（深）蓝色；例外回路为橙色。24 Vdc 控制的 0 V 为 蓝色带白色条纹。所采用的约定须在图纸图例中说明。"
+   "especificacao": "导线颜色须符合 ABNT NBR IEC 60204-1 第 13.2.4 条：交流和直流动力回路为黑色；交流控制为红色；直流控制为（深）蓝色；例外回路为橙色。24 Vdc 控制的 0 V 为 {P_COR_0V}。所采用的约定须在图纸图例中说明。"
   },
   "COR-04": {
    "categoria": "导线颜色与标识",
@@ -1020,7 +1020,7 @@
    "categoria": "导线与选型",
    "referencia": "IEC 60204-1 cl. 12.4 Tab. 5; NBR 5410 6.2.6",
    "exigencia": "各类回路的最小截面积",
-   "especificacao": "最小截面积须符合 ABNT NBR IEC 60204-1 表 5 及客户标准：电柜外动力 ≥ 1.5 mm²；控制电柜外 ≥ 0.75 mm²、电柜内 ≥ 0.5 mm²。AWG 规格须在图纸中换算为 mm²。"
+   "especificacao": "最小截面积须符合 ABNT NBR IEC 60204-1 表 5 及客户标准：电柜外动力 ≥ {P_SEC_FORCA_EXT}；控制电柜外 ≥ {P_SEC_CMD_EXT}、电柜内 ≥ {P_SEC_CMD_INT}。AWG 规格须在图纸中换算为 mm²。"
   },
   "CAB-03": {
    "categoria": "导线与选型",
@@ -1068,7 +1068,7 @@
    "categoria": "敷设、分隔与标识",
    "referencia": "IEC 60204-1 cl. 13.4 和 13.5",
    "exigencia": "桥架封闭、接地，填充率 ≤ 40% 并留余量",
-   "especificacao": "外壳外的电缆须敷设在带盖、接地、无锐边的金属桥架中，填充率 ≤ 40%，预留 20% 扩展余量（ABNT NBR IEC 60204-1 第 13.4 和 13.5 条；客户标准）。"
+   "especificacao": "外壳外的电缆须敷设在带盖、接地、无锐边的金属桥架中，填充率 ≤ {P_OCUPACAO_CALHA}，预留 {P_RESERVA} 扩展余量（ABNT NBR IEC 60204-1 第 13.4 和 13.5 条；客户标准）。"
   },
   "ENC-05": {
    "categoria": "敷设、分隔与标识",
@@ -1080,7 +1080,7 @@
    "categoria": "电气柜与外壳",
    "referencia": "NR-12 12.3.5 e) | IEC 60204-1 cl. 11.3 (最低 IP22); IEC 60529",
    "exigencia": "外壳防护等级与环境相适应",
-   "especificacao": "外壳最低防护等级须为 IP54（IEC 60529），焊接工艺附近的现场接线盒为 IP65，并在图纸和材料清单中注明（NR-12 12.3.5 e)；客户标准高于 ABNT NBR IEC 60204-1 第 11.3 条的 IP22 最低要求）。"
+   "especificacao": "外壳最低防护等级须为 {P_IP_PAINEL}（IEC 60529），焊接工艺附近的现场接线盒为 {P_IP_CAMPO}，并在图纸和材料清单中注明（NR-12 12.3.5 e)；客户标准高于 ABNT NBR IEC 60204-1 第 11.3 条的 IP22 最低要求）。"
   },
   "PNL-02": {
    "categoria": "电气柜与外壳",
@@ -1104,7 +1104,7 @@
    "categoria": "电气柜与外壳",
    "referencia": "IEC 60204-1 cl. 4.4.3; IEC TR 60890",
    "exigencia": "电柜热管理及空间余量",
-   "especificacao": "供应商须提供电柜热计算（IEC TR 60890），配置适合环境温度 5 至 40 °C 的通风或空调，滤网便于维护，导轨至少预留 20% 空间。"
+   "especificacao": "供应商须提供电柜热计算（IEC TR 60890），配置适合环境温度 {P_TEMP_AMB} 的通风或空调，滤网便于维护，导轨至少预留 {P_RESERVA} 空间。"
   },
   "PNL-06": {
    "categoria": "电气柜与外壳",
@@ -1182,7 +1182,7 @@
    "categoria": "急停",
    "referencia": "NR-12 12.6.2 | ISO 13850",
    "exigencia": "急停数量及位置（易于接近、可见，受保护区内亦须设置）",
-   "especificacao": "急停须易于接近和看见、无遮挡，任何操作点到急停的最大步行距离为 10 m；人员可能停留在受保护区内时，区内亦须设急停按钮（NR-12 12.6.2）。"
+   "especificacao": "急停须易于接近和看见、无遮挡，任何操作点到急停的最大步行距离为 {P_DIST_EMG}；人员可能停留在受保护区内时，区内亦须设急停按钮（NR-12 12.6.2）。"
   },
   "EMG-03": {
    "categoria": "急停",
@@ -1224,7 +1224,7 @@
    "categoria": "安全相关控制系统（PL/SIL）",
    "referencia": "NR-12 12.1.11 和 12.5.2 b) | ISO 13849-1; IEC 62061",
    "exigencia": "安全功能确定 PLr/SIL 并在图纸中注明",
-   "especificacao": "安全功能须按 ABNT NBR ISO 13849-1（或 IEC 62061）设计，PLr 由风险评估确定（机器人单元最低 PL d），并在安全回路图中注明（NR-12 12.1.11 和 12.5.2 b)）。"
+   "especificacao": "安全功能须按 ABNT NBR ISO 13849-1（或 IEC 62061）设计，PLr 由风险评估确定（机器人单元最低 PL {P_PL_MIN}），并在安全回路图中注明（NR-12 12.1.11 和 12.5.2 b)）。"
   },
   "SEG-02": {
    "categoria": "安全相关控制系统（PL/SIL）",
@@ -1404,7 +1404,7 @@
    "categoria": "电磁兼容与环境条件",
    "referencia": "NR-10 10.3.9 e) | 新版 NR-10（2027-06-01）: 10.4.9 d) | IEC 60204-1 cl. 4.4.3 至 4.4.8",
    "exigencia": "注明设计环境条件（温度、湿度、海拔、污染物）",
-   "especificacao": "图纸/设计说明须注明设计环境条件：环境温度 5 至 40 °C、湿度、海拔及污染物（金属粉尘、焊接飞溅），并据此说明防护等级和通风的合理性（NR-10 10.3.9 e) / 10.4.9 d)；ABNT NBR IEC 60204-1 第 4.4 条）。"
+   "especificacao": "图纸/设计说明须注明设计环境条件：环境温度 {P_TEMP_AMB}、湿度、海拔及污染物（金属粉尘、焊接飞溅），并据此说明防护等级和通风的合理性（NR-10 10.3.9 e) / 10.4.9 d)；ABNT NBR IEC 60204-1 第 4.4 条）。"
   },
   "ERG-01": {
    "categoria": "人机工程、布局与通道",
