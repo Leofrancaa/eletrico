@@ -22,3 +22,6 @@ docs/*
 !docs/Base normativa NR-10 NR-12.xlsx
 *.pdf
 *.docx
+
+# Diagrama fictício de teste (único PDF permitido)
+!docs/diagrama_ficticio_base_1.pdf
