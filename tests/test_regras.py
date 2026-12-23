@@ -106,6 +106,22 @@ def test_reprovacao_por_ausencia_reconhece_sinonimos(requisitos, regra, texto):
     assert r.status == NAO_CONFORME and r.por_ausencia
 
 
+@pytest.mark.parametrize("texto", ["漏电流 > 10mA", "泄漏电流 5mA"])
+def test_corrente_de_fuga_nao_e_dr(requisitos, texto):
+    """'漏电流' (corrente de fuga) não é DR ('漏电保护器'): antes aprovava tomada sem proteção."""
+    assert _por_regra(requisitos, "dr_tomadas", ["Tomada de servico -X9", texto]).status == NAO_CONFORME
+
+
+@pytest.mark.parametrize("texto", ["漏电保护器 30A", "漏电断路器", "漏电开关", "漏电流动作保护器", "漏电流保护器", "漏保"])
+def test_dr_em_chines(requisitos, texto):
+    assert _por_regra(requisitos, "dr_tomadas", ["Tomada de servico -X9", texto]).status == CONFORME
+
+
+@pytest.mark.parametrize("texto,esperado", [("Alteração de parâmetros", False), ("Alimentador de arame", True), ("Arame 1,2 mm", True)])
+def test_parametros_nao_e_arame_de_solda(texto, esperado):
+    assert Contexto(documento([texto])).caracteristicas["solda_arco"] is esperado
+
+
 def test_termos_parcial_cita_o_requisito(requisitos):
     r = status(requisitos, "LEG-01", ["Drawing no. 1234", "Rev. B"])
     assert r.status == EVIDENCIA_INSUFICIENTE and "(2 of 3)" in r.observacao and "title block" in r.observacao

@@ -17,7 +17,7 @@ _P = {
     "sequencia_fase": r"sequencia de fase|falta de fase|phase (sequence|failure|loss|monitor)|相序|断相|缺相|3ug\d|cm-pfs|cm-mps|rm17t|rm22t|rm35t|xj3",
     "dps": r"\bdps\b|\bspd\b|surge protect|protetor de surto|(protet\w*|protecao) contra (surto|transiente)|\btvss\b|dehn(guard|ventil|bloc|shield)|浪涌|电涌|过电压保护器|防雷|避雷|iprd|ovr ?t\d|val-ms|flashtrab|valvetrab",
     "tomada": r"tomada|socket|outlet|插座",
-    "dr": r"\bidr\b|\bdr\b|\brcd\b|rcbo|rccb|\belcb\b|\bgfci\b|(interruptor|disjuntor) diferencial|漏电|漏保|剩余电流|30 ?ma\b|residual current|diferencial residual|vigi|nxble|dz47le|dpnn? ?vigi|iδ|i∆|(?<![a-z])\d{0,3}fi\d",
+    "dr": r"\bidr\b|\bdr\b|\brcd\b|rcbo|rccb|\belcb\b|\bgfci\b|(interruptor|disjuntor) diferencial|漏电(?!流)|漏电流(动作)?(保护|断路)|漏保|剩余电流|30 ?ma\b|residual current|diferencial residual|vigi|nxble|dz47le|dpnn? ?vigi|iδ|i∆|(?<![a-z])\d{0,3}fi\d",
     "fonte_24": r"24 ?v ?dc|24 ?vdc|24 ?vcc|dc ?24 ?v|\+24 ?v|sitop|ndr-\d|edr-\d|sdr-\d|quint|fonte (de alimentacao|chaveada)|开关电源|直流电源",
     "protecao_ramal": r"fusivel|\bfuse|保险|熔断|(?<![a-z0-9])-?\d{0,3}(fu|qf|fa|f)\d{1,2}(?![a-z0-9])|disjuntor|circuit breaker|断路器|\bmcb\b|cbm|esx10|selectivity|modulo de protecao",
     "tensao_residual": r"tensao residual|residual voltage|tempo de descarga|discharge time|放电|残余电压|残压|stored energy",
@@ -55,7 +55,7 @@ _P = {
     # --- características do equipamento (aplicabilidade)
     "motor": r"(?<![a-z])motor(?!ista)|电机|电动机|motorredutor|gear ?motor",
     "servo_ou_inversor": r"servo|伺服|inversor|inverter|变频|\bvfd\b|frequency converter|conversor de frequencia|sinamics|altivar|\batv\d",
-    "solda_arco": r"arc weld|弧焊|\bmig\b|\bmag\b|\btig\b|tocha|\btorch|焊枪|wire feeder|alimentador de arame|送丝|焊丝|arame|solda a arco",
+    "solda_arco": r"arc weld|弧焊|\bmig\b|\bmag\b|\btig\b|tocha|\btorch|焊枪|wire feeder|alimentador de arame|送丝|焊丝|\barames?\b|solda a arco",
     "solda_resistencia": r"solda a ponto|spot weld|点焊|resistance weld|solda por resistencia|焊钳|weld(ing)? gun|pinca de solda|servo gun|medium frequency|media frequencia|中频",
     "robo": r"robot|robo|机器人|kuka|fanuc|yaskawa|motoman|panasonic",
     "solda": r"arc weld|弧焊|\bmig\b|\bmag\b|\btig\b|tocha|\btorch|焊枪|wire feeder|送丝|solda|weld|焊接|点焊|焊钳",

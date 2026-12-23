@@ -1,6 +1,6 @@
 # Electrical Diagram Analyzer – NR-12 / NR-10 / IEC 60204-1
 
-Version 1.7.0 · Conceived by Janecleide Borges Cardoso · Developed by Leonardo Franca Almeida Silva
+Version 1.7.1 · Conceived by Janecleide Borges Cardoso · Developed by Leonardo Franca Almeida Silva
 
 Reads the electrical diagram (PDF, DWG or DXF), checks it against the standards base `docs/Base normativa NR-10 NR-12.xlsx`
 (NR-10 and NR-12 compliance reports, supported by IEC 60204-1 and ABNT NBR 5410) and produces a report (HTML + XLSX) with the
