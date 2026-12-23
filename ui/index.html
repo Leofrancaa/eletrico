@@ -70,7 +70,8 @@ details.opcoes[open] summary::after{transform:rotate(-135deg)}
 .estado-ia.ok i{background:#3CCB85}.estado-ia.nao i{background:#E9A23B}
 
 /* ---------------- área principal ---------------- */
-main{overflow:auto;padding:24px 28px 32px;position:relative}
+aside{grid-column:1;grid-row:1}
+main{grid-column:2;grid-row:1;overflow:auto;padding:24px 28px 32px;position:relative}
 .folha{width:100%;height:100%;min-height:420px;border:0;background:none;padding:0;cursor:pointer;display:grid;
   grid-template-columns:22px 1fr;grid-template-rows:22px 1fr;color:var(--mut)}
 .folha .zonas-x{grid-column:2;display:flex;border:1.5px solid #9AA6BA;border-bottom:0;border-left:0}
@@ -181,6 +182,18 @@ dialog.par footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20p
 .erro{padding:14px 18px;border-left:6px solid var(--nc);border-radius:10px;background:#FDF1F0;color:#8F1F19}
 .nota{padding:12px 18px;border-left:6px solid var(--ei);border-radius:10px;background:#FEF6EA;color:#7F4A0A;font-size:13px}
 
+.dica-ia{font-size:12.5px;margin-top:4px;padding:4px 8px;border-left:3px solid var(--rev);background:#F7F6FD;border-radius:0 5px 5px 0;overflow-wrap:anywhere}
+.dica-ia b{color:#4A3DA8;font-weight:600}
+
+/* relatório completo dentro da janela */
+.visor{grid-column:2;grid-row:1;z-index:4;display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--canvas)}
+.visor-barra{display:flex;align-items:center;gap:10px;padding:10px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+.visor-barra .btn{white-space:nowrap}
+.visor-nome{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+select.visor-nome{font:inherit;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fff;color:var(--ink)}
+.visor iframe{flex:1;width:100%;border:0;background:var(--paper)}
+body.arrastando .visor iframe{pointer-events:none}
+
 /* rodapé */
 footer.status{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding:8px 20px;
   background:var(--paper);border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
@@ -218,7 +231,7 @@ footer.status b{color:var(--ink);font-weight:600}
       <h2><i>1</i><span data-i18n="passo1">Choose the diagrams</span></h2>
       <button class="adicionar" id="bt-pdf">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8FB0F7" stroke-width="1.6" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/></svg>
-        <b data-i18n="addPdf">Add PDF files</b>
+        <b data-i18n="addPdf">Add diagrams (PDF, DWG, DXF)</b>
         <span data-i18n="addPdfSub">or drag them anywhere into this window</span>
       </button>
       <ul class="arquivos" id="lista-pdf"></ul>
@@ -237,15 +250,19 @@ footer.status b{color:var(--ink);font-weight:600}
         <div>
           <p class="rot" data-i18n="saveTo">Save reports to</p>
           <button class="pasta" id="bt-saida"><b id="txt-saida-t"></b><span id="txt-saida"></span></button>
-          <button class="limpar" id="bt-saida-reset" data-i18n="useNext" hidden style="margin-top:6px">Use the folder next to each PDF</button>
+          <button class="limpar" id="bt-saida-reset" data-i18n="useNext" hidden style="margin-top:6px">Use the folder next to each diagram</button>
         </div>
         <div>
           <p class="rot" data-i18n="params">Customer parameters (Technical Agreement)</p>
           <button class="pasta" id="bt-par"><b id="txt-par-t"></b><span id="txt-par"></span></button>
         </div>
         <div>
+          <label class="ia" id="lb-proj"><input type="checkbox" id="ck-proj" checked>
+            <span data-i18n="joinCad">Analyze DWG/DXF files from the same folder as one project (one file per sheet)</span></label>
+        </div>
+        <div>
           <label class="ia off" id="lb-ia"><input type="checkbox" id="ck-ia" disabled>
-            <span data-i18n="useAi">Use local AI for the items that need the drawing to be interpreted</span></label>
+            <span data-i18n="useAi">Use local AI: searches the diagram again for the items not identified and interprets the drawing</span></label>
           <div class="estado-ia" id="estado-ia"><i></i><span></span></div>
         </div>
       </div>
@@ -260,19 +277,30 @@ footer.status b{color:var(--ink);font-weight:600}
       <span class="area">
         <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3 3 3-3"/></svg>
         <h2 data-i18n="dropTitle">Drop the electrical diagrams here</h2>
-        <p data-i18n="dropText">PDF files from any supplier. The result shows up here, and the full report and Excel file are saved next to each PDF.</p>
+        <p data-i18n="dropText">PDF, DWG or DXF files from any supplier. The result shows up here, and the full report and Excel file are saved next to each diagram.</p>
       </span>
     </button>
     <div id="lote"></div>
     <div id="cartoes"></div>
   </main>
 
+  <section class="visor" id="visor" aria-label="Report" hidden>
+    <div class="visor-barra">
+      <button class="btn" id="bt-voltar">← <span data-i18n="backSummary">Back to the summary</span></button>
+      <b class="visor-nome" id="visor-nome"></b>
+      <select class="visor-nome" id="visor-sel" hidden></select>
+      <button class="btn" id="bt-navegador" data-i18n="openBrowser">Open in the browser</button>
+      <button class="btn" id="bt-visor-xlsx" data-i18n="openExcel">Open Excel</button>
+    </div>
+    <iframe id="visor-doc" title="Report"></iframe>
+  </section>
+
   <footer class="status">
     <div><span id="ft-checklist"></span><span id="ft-versao"></span></div>
     <div><span><span data-i18n="conceived">Conceived by</span> <b>Janecleide Borges Cardoso</b></span><span><span data-i18n="developed">Developed by</span> <b>Leonardo Franca Almeida Silva</b></span></div>
   </footer>
 </div>
-<div class="alvo" aria-hidden="true"><div data-i18n="dropHere">Drop to add the PDF diagrams</div></div>
+<div class="alvo" aria-hidden="true"><div data-i18n="dropHere">Drop to add the diagrams</div></div>
 <div class="aviso-flut" id="aviso-flut" role="status"></div>
 <dialog class="par" id="dlg-par">
   <form method="dialog" id="form-par">
@@ -285,96 +313,96 @@ footer.status b{color:var(--ink);font-weight:600}
 <script>
 /* ---------- textos (en / pt / zh) ---------- */
 const TXT={
-en:{sub:"NR-12, NR-10 and IEC 60204-1 checklist",passo1:"Choose the diagrams",addPdf:"Add PDF files",addPdfSub:"or drag them anywhere into this window",
- removeAll:"Remove all",remove:"Remove",passo2:"Analyze",options:"Options",saveTo:"Save reports to",useNext:"Use the folder next to each PDF",
- useAi:"Use local AI for the items that need the drawing to be interpreted",dropTitle:"Drop the electrical diagrams here",
- dropText:"PDF files from any supplier. The result shows up here, and the full report and Excel file are saved next to each PDF.",
- dropHere:"Drop to add the PDF diagrams",conceived:"Conceived by",developed:"Developed by",addAria:"Add PDF diagrams",
+en:{sub:"NR-12, NR-10 and IEC 60204-1 checklist",passo1:"Choose the diagrams",addPdf:"Add diagrams (PDF, DWG, DXF)",addPdfSub:"or drag them anywhere into this window",
+ removeAll:"Remove all",remove:"Remove",passo2:"Analyze",options:"Options",saveTo:"Save reports to",useNext:"Use the folder next to each diagram",
+ useAi:"Use local AI: searches the diagram again for the items not identified and interprets the drawing",dropTitle:"Drop the electrical diagrams here",
+ dropText:"PDF, DWG or DXF files from any supplier. The result shows up here, and the full report and Excel file are saved next to each diagram.",
+ dropHere:"Drop to add the diagrams",conceived:"Conceived by",developed:"Developed by",addAria:"Add diagrams (PDF, DWG, DXF)",
  analyze:"Analyze",analyzeN:"Analyze {n} diagrams",analyzing:"Analyzing…",keepAdding:"You can keep adding files for the next analysis.",
- ready1:"1 diagram ready. The result shows up on the right.",readyN:"{n} diagrams ready. The result shows up on the right.",addOne:"Add at least one PDF to start.",
- repNext:"Reports next to each PDF",repIn:"Reports in {p}",aiOn:"Local AI on",aiOff:"Local AI off",folderNext:'"reports" folder next to each PDF',clickOther:"Click to choose another folder",
- pdfAdded1:"1 PDF added.",pdfAddedN:"{n} PDFs added.",ignored1:"1 file ignored: only PDF files can be analyzed.",ignoredN:"{n} files ignored: only PDF files can be analyzed.",
- noDrag:"Drag and drop is not available on this computer. Use Add PDF files.",checklist:"Checklist: <b>{f}</b>, {n} items{d}",updated:", updated {d}",
+ ready1:"1 diagram ready. The result shows up on the right.",readyN:"{n} diagrams ready. The result shows up on the right.",addOne:"Add at least one diagram to start.",
+ repNext:"Reports next to each diagram",repIn:"Reports in {p}",aiOn:"Local AI on",aiOff:"Local AI off",folderNext:'"reports" folder next to each diagram',clickOther:"Click to choose another folder",
+ pdfAdded1:"1 diagram added.",pdfAddedN:"{n} diagrams added.",ignored1:"1 file ignored: only PDF, DWG and DXF files can be analyzed.",ignoredN:"{n} files ignored: only PDF, DWG and DXF files can be analyzed.",
+ noDrag:"Drag and drop is not available on this computer. Use Add diagrams.",joinCad:"Analyze DWG/DXF files from the same folder as one project (one file per sheet)",sheetsN:"{n} sheets",checklist:"Checklist: <b>{f}</b>, {n} items{d}",updated:", updated {d}",
  checklistLoading:"Checklist: loading…",version:"Version {v}",aiChecking:"Checking local AI…",aiReady:"Ready ({m}). Analysis takes longer with AI.",aiNot:"Not available. {r}",
  aiFail:"Could not check the local AI.",batchAnalyzing:"Analyzing {n} diagrams",batchDone:"{n} diagrams analyzed",colDiagram:"Diagram",colResult:"Result",
- colCompliance:"Compliance",colNc:"Non-compliant",colMissing:"Missing info",waiting:"Waiting",chipAnalyzing:"Analyzing",openingPdf:"Opening the PDF",
- fileOf:" · file {i} of {n}",critical1:"{n} critical",critical:"{n} critical",openReport:"Open report",error:"Error",couldNot:"Could not analyze",
- CONFORME:"Compliant",NAO_CONFORME:"Non-compliant",EVIDENCIA_INSUFICIENTE:"Insufficient evidence",
+ colCompliance:"Compliance",colNc:"Non-compliant",colMissing:"Missing info",waiting:"Waiting",chipAnalyzing:"Analyzing",openingPdf:"Opening the file",
+ fileOf:" · file {i} of {n}",critical1:"{n} critical",critical:"{n} critical",openReport:"View report",error:"Error",couldNot:"Could not analyze",
+ CONFORME:"Compliant",NAO_CONFORME:"Non-compliant",EVIDENCIA_INSUFICIENTE:"Not identified",
  vNc1:"1 non-compliance",vNcN:"{n} non-compliances",vCrit1:" ({n} critical)",vCrit:" ({n} critical)",vSend:": send to the ART team",
  vCritText:"A critical non-compliance prevents acceptance under NR-12, regardless of the percentage. ",
- vMore1:"1 more item lacks evidence: request it from the supplier.",vMoreN:"{n} more items lack evidence: request it from the supplier.",
- vEi1:"No non-compliance, but 1 item lacks evidence",vEiN:"No non-compliance, but {n} items lack evidence",vEiS:"Request more information from the supplier.",
+ vMore1:"1 more item could not be identified: send to the ART team for verification.",vMoreN:"{n} more items could not be identified: send to the ART team for verification.",
+ vEi1:"No non-compliance, but 1 item could not be identified",vEiN:"No non-compliance, but {n} items could not be identified",vEiS:"Send to the ART team for verification.",
  vOk:"No issues found in the {n} items the diagram can verify",vOkS:"The items that need documents or on-site inspection are listed in the report.",
  chipCrit1:"1 critical issue",chipCritN:"{n} critical issues",chipNc1:"1 non-compliance",chipNcN:"{n} non-compliances",chipEi:"{n} missing info",chipOk:"No issues",
  badgeCrit:"Critical",found:"Found:",required:"Required:",page:"p.",noNc:"No non-compliance found.",moreReport:"+ {n} more in the report, with a ready-to-send request.",
  nothingReq:"Nothing to request.",lblDiagram:"Diagram",lblSupplier:"Supplier (from the title block)",notIdent:"not identified",lblPages:"Pages",lblWhen:"Analyzed on",
- complianceOn:"compliance on the <b>{n}</b> requirements the diagram can verify",
+ complianceOn:"compliance on the <b>{n}</b> requirements identified in the diagram (not identified ones go to the ART team)",
  outside:"{n} other checklist items can't be verified from a diagram (documents, on-site inspection or human review). They are listed in the report.",
- sendArt:"Send to the ART team",askSupplier:"Request from the supplier",openFull:"Open full report",openExcel:"Open Excel",openFolder:"Open folder",
+ sendArt:"Send to the ART team",askSupplier:"Not identified – check with the ART team",openFull:"View full report",openBrowser:"Open in the browser",backSummary:"Back to the summary",repFail:"Could not show the report: {e}",aiHint:"Possible match (AI, check):",openExcel:"Open Excel",openFolder:"Open folder",
  runLang:"Results in {l}. Analyze again to get them in the selected language.",
  params:"Customer parameters (Technical Agreement)",paramsHint:"Used by the rules and in the Technical Agreement text. Leave a field blank to use the spreadsheet value.",
  paramsOk:"All parameters defined",paramsPend1:"1 parameter to define",paramsPendN:"{n} parameters to define",paramsEdit:"Click to edit",
  save:"Save",cancel:"Cancel",saved:"Parameters saved. They apply to the next analysis.",saveFail:"Could not save the parameters: {e}",
  copyTa:"Copy Technical Agreement text",copied:"Technical Agreement text copied.",byReport:"NR-10: <b>{a}</b> · NR-12: <b>{b}</b> · {n} clauses for the Technical Agreement",
  parMissing:"Undefined parameters appear as ____ in the Technical Agreement: {l}."},
-pt:{sub:"Checklist NR-12, NR-10 e IEC 60204-1",passo1:"Escolha os diagramas",addPdf:"Adicionar arquivos PDF",addPdfSub:"ou arraste-os para qualquer lugar desta janela",
- removeAll:"Remover todos",remove:"Remover",passo2:"Analisar",options:"Opções",saveTo:"Salvar relatórios em",useNext:"Usar a pasta ao lado de cada PDF",
- useAi:"Usar IA local nos itens que exigem interpretar o desenho",dropTitle:"Solte os diagramas elétricos aqui",
- dropText:"Arquivos PDF de qualquer fornecedor. O resultado aparece aqui, e o relatório completo e o Excel são salvos ao lado de cada PDF.",
- dropHere:"Solte para adicionar os diagramas PDF",conceived:"Idealizado por",developed:"Desenvolvido por",addAria:"Adicionar diagramas PDF",
+pt:{sub:"Checklist NR-12, NR-10 e IEC 60204-1",passo1:"Escolha os diagramas",addPdf:"Adicionar diagramas (PDF, DWG, DXF)",addPdfSub:"ou arraste-os para qualquer lugar desta janela",
+ removeAll:"Remover todos",remove:"Remover",passo2:"Analisar",options:"Opções",saveTo:"Salvar relatórios em",useNext:"Usar a pasta ao lado de cada diagrama",
+ useAi:"Usar IA local: procura de novo no diagrama os itens não identificados e interpreta o desenho",dropTitle:"Solte os diagramas elétricos aqui",
+ dropText:"Arquivos PDF, DWG ou DXF de qualquer fornecedor. O resultado aparece aqui, e o relatório completo e o Excel são salvos ao lado de cada diagrama.",
+ dropHere:"Solte para adicionar os diagramas",conceived:"Idealizado por",developed:"Desenvolvido por",addAria:"Adicionar diagramas (PDF, DWG, DXF)",
  analyze:"Analisar",analyzeN:"Analisar {n} diagramas",analyzing:"Analisando…",keepAdding:"Você pode continuar adicionando arquivos para a próxima análise.",
- ready1:"1 diagrama pronto. O resultado aparece à direita.",readyN:"{n} diagramas prontos. O resultado aparece à direita.",addOne:"Adicione pelo menos um PDF para começar.",
- repNext:"Relatórios ao lado de cada PDF",repIn:"Relatórios em {p}",aiOn:"IA local ligada",aiOff:"IA local desligada",folderNext:'Pasta "reports" ao lado de cada PDF',clickOther:"Clique para escolher outra pasta",
- pdfAdded1:"1 PDF adicionado.",pdfAddedN:"{n} PDFs adicionados.",ignored1:"1 arquivo ignorado: só arquivos PDF podem ser analisados.",ignoredN:"{n} arquivos ignorados: só arquivos PDF podem ser analisados.",
- noDrag:"Arrastar e soltar não está disponível neste computador. Use Adicionar arquivos PDF.",checklist:"Checklist: <b>{f}</b>, {n} itens{d}",updated:", atualizado em {d}",
+ ready1:"1 diagrama pronto. O resultado aparece à direita.",readyN:"{n} diagramas prontos. O resultado aparece à direita.",addOne:"Adicione pelo menos um diagrama para começar.",
+ repNext:"Relatórios ao lado de cada diagrama",repIn:"Relatórios em {p}",aiOn:"IA local ligada",aiOff:"IA local desligada",folderNext:'Pasta "reports" ao lado de cada diagrama',clickOther:"Clique para escolher outra pasta",
+ pdfAdded1:"1 diagrama adicionado.",pdfAddedN:"{n} diagramas adicionados.",ignored1:"1 arquivo ignorado: só arquivos PDF, DWG e DXF podem ser analisados.",ignoredN:"{n} arquivos ignorados: só arquivos PDF, DWG e DXF podem ser analisados.",
+ noDrag:"Arrastar e soltar não está disponível neste computador. Use Adicionar diagramas.",joinCad:"Analisar os DWG/DXF da mesma pasta como um projeto só (um arquivo por folha)",sheetsN:"{n} folhas",checklist:"Checklist: <b>{f}</b>, {n} itens{d}",updated:", atualizado em {d}",
  checklistLoading:"Checklist: carregando…",version:"Versão {v}",aiChecking:"Verificando a IA local…",aiReady:"Pronta ({m}). A análise demora mais com IA.",aiNot:"Indisponível. {r}",
  aiFail:"Não foi possível verificar a IA local.",batchAnalyzing:"Analisando {n} diagramas",batchDone:"{n} diagramas analisados",colDiagram:"Diagrama",colResult:"Resultado",
- colCompliance:"Conformidade",colNc:"Não conformes",colMissing:"Falta informação",waiting:"Aguardando",chipAnalyzing:"Analisando",openingPdf:"Abrindo o PDF",
- fileOf:" · arquivo {i} de {n}",critical1:"{n} crítica",critical:"{n} críticas",openReport:"Abrir relatório",error:"Erro",couldNot:"Não foi possível analisar",
- CONFORME:"Conforme",NAO_CONFORME:"Não conforme",EVIDENCIA_INSUFICIENTE:"Evidência insuficiente",
+ colCompliance:"Conformidade",colNc:"Não conformes",colMissing:"Falta informação",waiting:"Aguardando",chipAnalyzing:"Analisando",openingPdf:"Abrindo o arquivo",
+ fileOf:" · arquivo {i} de {n}",critical1:"{n} crítica",critical:"{n} críticas",openReport:"Ver relatório",error:"Erro",couldNot:"Não foi possível analisar",
+ CONFORME:"Conforme",NAO_CONFORME:"Não conforme",EVIDENCIA_INSUFICIENTE:"Não identificado",
  vNc1:"1 não conformidade",vNcN:"{n} não conformidades",vCrit1:" ({n} crítica)",vCrit:" ({n} críticas)",vSend:": enviar para a equipe de ART",
  vCritText:"Uma não conformidade crítica impede o aceite pela NR-12, independentemente do percentual. ",
- vMore1:"Mais 1 item sem evidência: solicite ao fornecedor.",vMoreN:"Mais {n} itens sem evidência: solicite ao fornecedor.",
- vEi1:"Nenhuma não conformidade, mas 1 item sem evidência",vEiN:"Nenhuma não conformidade, mas {n} itens sem evidência",vEiS:"Solicite mais informações ao fornecedor.",
+ vMore1:"Mais 1 item não identificado: envie ao time de ART para verificação.",vMoreN:"Mais {n} itens não identificados: envie ao time de ART para verificação.",
+ vEi1:"Nenhuma não conformidade, mas 1 item não identificado",vEiN:"Nenhuma não conformidade, mas {n} itens não identificados",vEiS:"Envie ao time de ART para verificação.",
  vOk:"Nenhum problema nos {n} itens que o diagrama permite verificar",vOkS:"Os itens que exigem documentos ou inspeção em campo estão listados no relatório.",
  chipCrit1:"1 problema crítico",chipCritN:"{n} problemas críticos",chipNc1:"1 não conformidade",chipNcN:"{n} não conformidades",chipEi:"{n} sem informação",chipOk:"Sem problemas",
  badgeCrit:"Crítico",found:"Encontrado:",required:"Exigido:",page:"p.",noNc:"Nenhuma não conformidade encontrada.",moreReport:"+ {n} no relatório, com a solicitação pronta para enviar.",
  nothingReq:"Nada a solicitar.",lblDiagram:"Diagrama",lblSupplier:"Fornecedor (do carimbo)",notIdent:"não identificado",lblPages:"Páginas",lblWhen:"Analisado em",
- complianceOn:"de conformidade nas <b>{n}</b> exigências que o diagrama permite verificar",
+ complianceOn:"de conformidade nas <b>{n}</b> exigências identificadas no diagrama (as não identificadas vão para o time de ART)",
  outside:"Outros {n} itens do checklist não podem ser verificados por um diagrama (documentos, inspeção em campo ou revisão humana). Eles estão listados no relatório.",
- sendArt:"Enviar para a equipe de ART",askSupplier:"Solicitar ao fornecedor",openFull:"Abrir relatório completo",openExcel:"Abrir Excel",openFolder:"Abrir pasta",
+ sendArt:"Enviar para a equipe de ART",askSupplier:"Não identificados – verificar com o time de ART",openFull:"Ver relatório completo",openBrowser:"Abrir no navegador",backSummary:"Voltar ao resumo",repFail:"Não foi possível mostrar o relatório: {e}",aiHint:"Possível indício (IA, conferir):",openExcel:"Abrir Excel",openFolder:"Abrir pasta",
  runLang:"Resultados em {l}. Analise de novo para obtê-los no idioma selecionado.",
  params:"Parâmetros do cliente (Technical Agreement)",paramsHint:"Usados pelas regras e no texto do Technical Agreement. Deixe em branco para usar o valor da planilha.",
  paramsOk:"Todos os parâmetros definidos",paramsPend1:"1 parâmetro a definir",paramsPendN:"{n} parâmetros a definir",paramsEdit:"Clique para editar",
  save:"Salvar",cancel:"Cancelar",saved:"Parâmetros salvos. Valem a partir da próxima análise.",saveFail:"Não foi possível salvar os parâmetros: {e}",
  copyTa:"Copiar texto do Technical Agreement",copied:"Texto do Technical Agreement copiado.",byReport:"NR-10: <b>{a}</b> · NR-12: <b>{b}</b> · {n} cláusulas para o Technical Agreement",
  parMissing:"Parâmetros não definidos aparecem como ____ no Technical Agreement: {l}."},
-zh:{sub:"NR-12、NR-10 和 IEC 60204-1 检查表",passo1:"选择图纸",addPdf:"添加 PDF 文件",addPdfSub:"或将文件拖到此窗口任意位置",
- removeAll:"全部移除",remove:"移除",passo2:"分析",options:"选项",saveTo:"报告保存位置",useNext:"使用每个 PDF 旁边的文件夹",
- useAi:"对需要解读图纸的项目使用本地 AI",dropTitle:"将电气图纸拖放到这里",
- dropText:"任何供应商的 PDF 文件。结果显示在这里，完整报告和 Excel 文件保存在每个 PDF 旁边。",
- dropHere:"松开以添加 PDF 图纸",conceived:"构想",developed:"开发",addAria:"添加 PDF 图纸",
+zh:{sub:"NR-12、NR-10 和 IEC 60204-1 检查表",passo1:"选择图纸",addPdf:"添加图纸（PDF、DWG、DXF）",addPdfSub:"或将文件拖到此窗口任意位置",
+ removeAll:"全部移除",remove:"移除",passo2:"分析",options:"选项",saveTo:"报告保存位置",useNext:"使用每份图纸旁边的文件夹",
+ useAi:"使用本地 AI：在图纸中再次查找未识别的项目并解读图纸",dropTitle:"将电气图纸拖放到这里",
+ dropText:"任何供应商的 PDF、DWG 或 DXF 文件。结果显示在这里，完整报告和 Excel 文件保存在每份图纸旁边。",
+ dropHere:"松开以添加图纸",conceived:"构想",developed:"开发",addAria:"添加图纸（PDF、DWG、DXF）",
  analyze:"分析",analyzeN:"分析 {n} 份图纸",analyzing:"正在分析…",keepAdding:"可以继续添加文件，用于下一次分析。",
- ready1:"1 份图纸已就绪。结果将显示在右侧。",readyN:"{n} 份图纸已就绪。结果将显示在右侧。",addOne:"请至少添加一个 PDF 再开始。",
- repNext:"报告保存在每个 PDF 旁边",repIn:"报告保存在 {p}",aiOn:"本地 AI 已开启",aiOff:"本地 AI 已关闭",folderNext:"每个 PDF 旁边的“reports”文件夹",clickOther:"点击选择其他文件夹",
- pdfAdded1:"已添加 1 个 PDF。",pdfAddedN:"已添加 {n} 个 PDF。",ignored1:"已忽略 1 个文件：只能分析 PDF 文件。",ignoredN:"已忽略 {n} 个文件：只能分析 PDF 文件。",
- noDrag:"此电脑不支持拖放。请使用“添加 PDF 文件”。",checklist:"检查表：<b>{f}</b>，{n} 项{d}",updated:"，更新于 {d}",
+ ready1:"1 份图纸已就绪。结果将显示在右侧。",readyN:"{n} 份图纸已就绪。结果将显示在右侧。",addOne:"请至少添加一份图纸再开始。",
+ repNext:"报告保存在每份图纸旁边",repIn:"报告保存在 {p}",aiOn:"本地 AI 已开启",aiOff:"本地 AI 已关闭",folderNext:"每份图纸旁边的“reports”文件夹",clickOther:"点击选择其他文件夹",
+ pdfAdded1:"已添加 1 份图纸。",pdfAddedN:"已添加 {n} 份图纸。",ignored1:"已忽略 1 个文件：只能分析 PDF、DWG 和 DXF 文件。",ignoredN:"已忽略 {n} 个文件：只能分析 PDF、DWG 和 DXF 文件。",
+ noDrag:"此电脑不支持拖放。请使用“添加图纸”。",joinCad:"将同一文件夹中的 DWG/DXF 作为一个项目分析（每个文件一张图纸）",sheetsN:"{n} 张图纸",checklist:"检查表：<b>{f}</b>，{n} 项{d}",updated:"，更新于 {d}",
  checklistLoading:"检查表：加载中…",version:"版本 {v}",aiChecking:"正在检查本地 AI…",aiReady:"已就绪（{m}）。使用 AI 时分析时间更长。",aiNot:"不可用。{r}",
  aiFail:"无法检查本地 AI。",batchAnalyzing:"正在分析 {n} 份图纸",batchDone:"已分析 {n} 份图纸",colDiagram:"图纸",colResult:"结果",
- colCompliance:"符合率",colNc:"不符合",colMissing:"缺少信息",waiting:"等待中",chipAnalyzing:"分析中",openingPdf:"正在打开 PDF",
- fileOf:" · 第 {i}/{n} 个文件",critical1:"{n} 项严重",critical:"{n} 项严重",openReport:"打开报告",error:"错误",couldNot:"无法分析",
- CONFORME:"符合",NAO_CONFORME:"不符合",EVIDENCIA_INSUFICIENTE:"证据不足",
+ colCompliance:"符合率",colNc:"不符合",colMissing:"缺少信息",waiting:"等待中",chipAnalyzing:"分析中",openingPdf:"正在打开文件",
+ fileOf:" · 第 {i}/{n} 个文件",critical1:"{n} 项严重",critical:"{n} 项严重",openReport:"查看报告",error:"错误",couldNot:"无法分析",
+ CONFORME:"符合",NAO_CONFORME:"不符合",EVIDENCIA_INSUFICIENTE:"未识别",
  vNc1:"1 项不符合",vNcN:"{n} 项不符合",vCrit1:"（{n} 项严重）",vCrit:"（{n} 项严重）",vSend:"：发送给 ART 团队",
  vCritText:"无论符合率多少，存在严重不符合项即不能按 NR-12 验收。",
- vMore1:"另有 1 项证据不足：请向供应商索取。",vMoreN:"另有 {n} 项证据不足：请向供应商索取。",
- vEi1:"无不符合项，但有 1 项证据不足",vEiN:"无不符合项，但有 {n} 项证据不足",vEiS:"请向供应商索取更多信息。",
+ vMore1:"另有 1 项未能识别：请提交 ART 团队核实。",vMoreN:"另有 {n} 项未能识别：请提交 ART 团队核实。",
+ vEi1:"无不符合项，但有 1 项未能识别",vEiN:"无不符合项，但有 {n} 项未能识别",vEiS:"请提交 ART 团队核实。",
  vOk:"在图纸可核查的 {n} 个项目中未发现问题",vOkS:"需要文件或现场检查的项目已列在报告中。",
  chipCrit1:"1 项严重问题",chipCritN:"{n} 项严重问题",chipNc1:"1 项不符合",chipNcN:"{n} 项不符合",chipEi:"{n} 项缺少信息",chipOk:"无问题",
  badgeCrit:"严重",found:"实际：",required:"应为：",page:"页",noNc:"未发现不符合项。",moreReport:"+ 报告中另有 {n} 项，附可直接发送的索取说明。",
  nothingReq:"无需索取。",lblDiagram:"图纸",lblSupplier:"供应商（取自标题栏）",notIdent:"未识别",lblPages:"页数",lblWhen:"分析时间",
- complianceOn:"为图纸可核查的 <b>{n}</b> 项要求的符合率",
+ complianceOn:"为图纸中已识别的 <b>{n}</b> 项要求的符合率（未识别项交由 ART 团队核实）",
  outside:"检查表中另有 {n} 项无法通过图纸核查（文件、现场检查或人工审核），已列在报告中。",
- sendArt:"发送给 ART 团队",askSupplier:"向供应商索取",openFull:"打开完整报告",openExcel:"打开 Excel",openFolder:"打开文件夹",
+ sendArt:"发送给 ART 团队",askSupplier:"未识别 – 请 ART 团队核实",openFull:"查看完整报告",openBrowser:"在浏览器中打开",backSummary:"返回摘要",repFail:"无法显示报告：{e}",aiHint:"可能的匹配（AI，需核对）：",openExcel:"打开 Excel",openFolder:"打开文件夹",
  runLang:"结果为{l}。重新分析可得到所选语言的结果。",
  params:"客户参数（技术协议）",paramsHint:"用于规则和技术协议文本。留空则使用表格中的值。",
  paramsOk:"所有参数已设置",paramsPend1:"1 个参数待设置",paramsPendN:"{n} 个参数待设置",paramsEdit:"点击编辑",
@@ -522,12 +550,31 @@ if(window.pywebview&&window.pywebview.api)carregarInfo();else window.addEventLis
 /* ---------- análise ---------- */
 $("bt-analisar").onclick=()=>{
   if(!estado.pdfs.length||estado.rodando)return;
-  estado.rodando=true;estado.total=estado.pdfs.length;estado.resultados={};estado.erros={};estado.avisos=[];atualizarBotao();
-  estado.lote=estado.total>1?[...estado.pdfs]:null;
-  $("vazio").hidden=true;$("cartoes").innerHTML="";
+  const trabalhos=agruparTrabalhos(estado.pdfs);
+  estado.rodando=true;estado.total=trabalhos.length;estado.resultados={};estado.erros={};estado.avisos=[];atualizarBotao();
+  estado.lote=estado.total>1?trabalhos.map(rotuloTrabalho):null;
+  fecharVisor();$("vazio").hidden=true;$("cartoes").innerHTML="";
   $("lote").innerHTML=estado.lote?tabelaLote(estado.lote):"";
-  api().analisar({pdfs:estado.pdfs,saida:estado.saida,ia:$("ck-ia").checked,idioma:LANG});
+  api().analisar({trabalhos,saida:estado.saida,ia:$("ck-ia").checked,idioma:LANG});
 };
+/* DWG/DXF da mesma pasta viram um trabalho só (projeto com um arquivo por folha), se a opção estiver marcada */
+function agruparTrabalhos(lista){
+  if(!$("ck-proj").checked)return lista.map(p=>[p]);
+  const out=[],grupos={};
+  for(const p of lista){
+    if(/\.(dwg|dxf)$/i.test(p)){
+      const pasta=p.replace(/[\\/][^\\/]*$/,"");
+      if(!grupos[pasta]){grupos[pasta]=[];out.push(grupos[pasta]);}
+      grupos[pasta].push(p);
+    }else out.push([p]);
+  }
+  return out;
+}
+function rotuloTrabalho(tr){
+  if(tr.length===1)return tr[0];
+  const pasta=nome(tr[0].replace(/[\\/][^\\/]*$/,""));
+  return `${pasta} (${T("sheetsN",{n:tr.length})})`;
+}
 
 function tabelaLote(pdfs){
   return `<section class="lote"><h3 id="lote-tit">${esc(estado.rodando?T("batchAnalyzing",{n:pdfs.length}):T("batchDone",{n:pdfs.length}))}</h3><table><colgroup><col><col style="width:150px"><col style="width:104px"><col style="width:150px"><col style="width:104px"><col style="width:128px"></colgroup>
@@ -542,7 +589,7 @@ function linhaLote(i,p){
     return `<td class="nome" title="${esc(r.nome)}">${esc(r.nome)}</td><td>${chip(r)}</td>
       <td class="num">${r.pct==null?"–":Math.round(r.pct)+"%"}</td>
       <td class="num">${nc}${r.criticos?` <span style="color:var(--nc);font-weight:600">(${TN(r.criticos,"critical1","critical")})</span>`:""}</td>
-      <td class="num">${ei}</td><td><button class="btn" data-abrir="${esc(r.html)}">${T("openReport")}</button></td>`;
+      <td class="num">${ei}</td><td><button class="btn" data-rel="${i}">${T("openReport")}</button></td>`;
   }
   const st=estado.erros[i]?`<span class="chip c-err">${T("couldNot")}</span>`:`<span class="chip c-wait">${T("waiting")}</span>`;
   return `<td class="nome" title="${esc(p)}">${esc(nome(p))}</td><td>${st}</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td></td>`;
@@ -554,8 +601,42 @@ function redesenharResultados(){
 }
 document.addEventListener("click",e=>{const bt=e.target.closest("[data-abrir]");if(bt){e.stopPropagation();api().abrir(bt.dataset.abrir);}},true);
 $("lote").onclick=e=>{
-  if(e.target.closest("[data-abrir]"))return;
+  if(e.target.closest("[data-rel]"))return;
   const tr=e.target.closest("tr[data-i]");if(tr){const c=$(`res-${tr.dataset.i}`);if(c)c.scrollIntoView({behavior:"smooth",block:"start"});}
+};
+
+/* ---------- relatório completo dentro da janela ---------- */
+let volta=null; // botão que abriu o relatório: recebe o foco de volta
+async function verRelatorio(i){
+  const r=estado.resultados[i];if(!r)return;
+  let d;try{d=await api().ler_relatorio(r.html);}catch(e){d={erro:String(e)};}
+  if(!d||d.erro||!d.html){avisar(T("repFail",{e:d&&d.erro||"?"}));return;}
+  estado.visor=i;
+  const feitos=Object.values(estado.resultados),varios=feitos.length>1,sel=$("visor-sel");
+  $("visor-nome").textContent=r.nome;$("visor-nome").hidden=varios;sel.hidden=!varios;
+  sel.innerHTML=feitos.map(x=>`<option value="${x.i}"${x.i==i?" selected":""}>${esc(x.nome)}</option>`).join("");
+  $("visor-doc").srcdoc=d.html;
+  if($("visor").hidden){$("visor").hidden=false;$("bt-voltar").focus();}
+}
+function fecharVisor(){
+  if($("visor").hidden)return;
+  $("visor").hidden=true;$("visor-doc").srcdoc="";estado.visor=null;
+  if(volta&&volta.isConnected)volta.focus({preventScroll:true});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rel]");if(b){volta=b;verRelatorio(b.dataset.rel);}});
+$("bt-voltar").onclick=fecharVisor;
+$("visor-sel").onchange=e=>verRelatorio(e.target.value);
+$("bt-navegador").onclick=()=>api().abrir(estado.resultados[estado.visor].html);
+$("bt-visor-xlsx").onclick=()=>api().abrir(estado.resultados[estado.visor].xlsx);
+const escFecha=e=>{if(e.key==="Escape"&&!$("dlg-par").open)fecharVisor();};
+document.addEventListener("keydown",escFecha);
+$("visor-doc").onload=()=>{ // teclado e arrastar também funcionam com o cursor sobre o relatório
+  try{
+    const d=$("visor-doc").contentDocument;
+    d.addEventListener("keydown",escFecha);
+    d.addEventListener("dragenter",()=>document.body.classList.add("arrastando"));
+    for(const t of ["dragover","drop"])d.addEventListener(t,e=>e.preventDefault());
+  }catch(e){}
 };
 
 window.evento=ev=>{
@@ -610,14 +691,15 @@ function cartao(r){
   const segs=["CONFORME","NAO_CONFORME","EVIDENCIA_INSUFICIENTE"];
   const barra=segs.filter(k=>c[k]).map(k=>`<div title="${T(k)}: ${c[k]}" style="flex:${c[k]};background:${COR[k]}"></div>`).join("");
   const leg=segs.map(k=>`<span><i style="background:${COR[k]}"></i>${T(k)}: ${c[k]||0}</span>`).join("");
-  const fora=r.total-r.avaliados;
+  const fora=r.total-(r.verificaveis??r.avaliados);
   const pag=p=>LANG==="zh"?`第 ${esc(p)} ${T("page")}`:`${T("page")} ${esc(p)}`;
+  const dica=x=>(x.ind||[]).slice(0,1).map(d=>`<div class="dica-ia"><b>${T("aiHint")}</b> ${d.p?pag(d.p)+" · ":""}${esc(d.t)}</div>`).join("");
   const ncs=r.ncs.length?`<ol>${r.ncs.map(n=>`<li>${n.critico?`<span class="badge">${T("badgeCrit")}</span>`:""}${esc(n.obs)}
       ${n.achado?`<div class="fx"><b>${T("found")}</b> ${esc(n.achado)}</div>`:""}${n.exigido?`<div class="fx"><b>${T("required")}</b> ${esc(n.exigido)}</div>`:""}
-      <div class="ref">${esc(n.id)} · ${esc(n.ref)}${n.pags?` · ${pag(n.pags)}`:""}</div></li>`).join("")}</ol>`
+      <div class="ref">${esc(n.id)} · ${esc(n.ref)}${n.pags?` · ${pag(n.pags)}`:""}</div>${dica(n)}</li>`).join("")}</ol>`
     :`<p class="vazio-lista">${T("noNc")}</p>`;
   const MAX=5,eis=r.eis.slice(0,MAX);
-  const lista_ei=r.eis.length?`<ul>${eis.map(x=>`<li>${esc(x.obs)}<div class="ref">${esc(x.id)} · ${esc(x.ref)}</div></li>`).join("")}</ul>
+  const lista_ei=r.eis.length?`<ul>${eis.map(x=>`<li>${esc(x.obs)}<div class="ref">${esc(x.id)} · ${esc(x.ref)}</div>${dica(x)}</li>`).join("")}</ul>
       ${r.eis.length>MAX?`<p class="mais">${T("moreReport",{n:r.eis.length-MAX})}</p>`:""}`
     :`<p class="vazio-lista">${T("nothingReq")}</p>`;
   const av=r.avisos.length?`<div class="avisos">${r.avisos.map(esc).join("<br>")}</div>`:"";
@@ -646,7 +728,7 @@ function cartao(r){
       </div>
       ${av}
       <div class="acoes">
-        <button class="btn prim" data-abrir="${esc(r.html)}">${T("openFull")}</button>
+        <button class="btn prim" data-rel="${r.i}">${T("openFull")}</button>
         <button class="btn" data-ta="${r.i}">${T("copyTa")}</button>
         <button class="btn" data-abrir="${esc(r.xlsx)}">${T("openExcel")}</button>
         <button class="btn" data-abrir="${esc(r.pasta)}">${T("openFolder")}</button>

@@ -61,7 +61,7 @@ VERIFICACAO = {
     "CMD-09": (I, None, "rf"),
     "EMG-01": (R, "emergencia", None), "EMG-02": (I, None, "emergencia"), "EMG-03": (R, "circuito_seguranca", None),
     "EMG-06": (I, None, "emergencia"), "EMG-07": (R, "rearme", None),
-    "SEG-02": (C, None, None), "SEG-04": (R, "sto", None),
+    "SEG-02": (C, None, None), "SEG-03": (R, "seguranca_portugues", None), "SEG-04": (R, "sto", None),
     "PRO-01": (R, "trava_porta", None), "PRO-02": (I, None, "trava_porta"), "PRO-05": (C, None, None),
     "ESP-03": (R, "rearme_espe", None), "ROB-01": (D, None, None), "ROB-03": (R, "habilitacao", None),
     "SLD-01": (D, None, None), "PNE-02": (R, "pressostato", None), "LOT-01": (D, None, None),

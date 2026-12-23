@@ -14,7 +14,7 @@ python -m PyInstaller --noconfirm --clean --onedir --windowed ^
   --add-data "dados\requisitos_i18n.json;dados" ^
   --add-data "ui\index.html;ui" ^
   --collect-all webview --collect-all pythonnet --collect-all clr_loader ^
-  --collect-all pypdfium2 --collect-all pypdfium2_raw ^
+  --collect-all pypdfium2 --collect-all pypdfium2_raw --collect-all ezdxf --hidden-import matplotlib.backends.backend_agg ^
   --exclude-module paddleocr --exclude-module paddle ^
   app_gui.py || goto :error
 
@@ -34,6 +34,12 @@ if exist vendor\tesseract\tesseract.exe (
   xcopy /e /i /y /q vendor\tesseract "%PKG%\tesseract" >nul
 ) else (
   echo [warning] vendor\tesseract not found: scanned PDFs will not be read.
+)
+if exist vendor\oda\ODAFileConverter.exe (
+  echo Including ODA File Converter ^(DWG^)...
+  xcopy /e /i /y /q vendor\oda "%PKG%\oda" >nul
+) else (
+  echo [warning] vendor\oda not found: DWG files need the ODA File Converter installed on each PC ^(DXF works without it^).
 )
 
 powershell -NoProfile -Command "Compress-Archive -Path '%PKG%\*' -DestinationPath 'dist\ElectricalDiagramAnalyzer.zip' -Force" || goto :error

@@ -63,7 +63,7 @@ class Linha:
 @dataclass
 class Pagina:
     numero: int
-    origem: str  # 'vetorial' | 'ocr' | 'sem_texto' | 'bom_externo'
+    origem: str  # 'vetorial' | 'ocr' | 'sem_texto' | 'bom_externo' | 'cad' | 'bom_dwg' | 'atributos_dwg'
     palavras: list[Palavra] = field(default_factory=list)
     linhas: list[Linha] = field(default_factory=list)
 
@@ -81,6 +81,10 @@ class Documento:
     caminho: Path
     paginas: list[Pagina]
     avisos: list[str] = field(default_factory=list)
+    tipo: str = "pdf"  # 'pdf' | 'dwg' | 'dxf'
+    folhas: dict[int, str] = field(default_factory=dict)  # DWG/DXF: página -> nome do layout
+    componentes: list = field(default_factory=list)  # DWG/DXF: blocos com atributos
+    cad_fontes: dict = field(default_factory=dict)  # DWG/DXF: página -> desenho em memória (para os recortes)
 
     @property
     def paginas_pdf(self) -> list[Pagina]:
@@ -274,7 +278,7 @@ def paginas_bom(doc: Documento) -> list[int]:
     out = []
     for p in doc.paginas:
         t = p.texto_norm
-        if p.origem == "bom_externo" or LEX["bom_titulo"].search(t) or (
+        if p.origem in ("bom_externo", "bom_dwg") or LEX["bom_titulo"].search(t) or (
                 _CAB_QTD.search(t) and _CAB_MOD.search(t) and _CAB_DESC.search(t)):
             out.append(p.numero)
     return out

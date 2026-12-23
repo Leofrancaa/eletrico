@@ -1970,8 +1970,8 @@
    "exigencia": "Safety system diagram in Portuguese, under a qualified engineer's responsibility",
    "especificacao": "The SUPPLIER shall deliver diagrams and specifications of the safety systems in Portuguese, under the technical responsibility of a legally qualified professional with ART (NR-12 12.5.2 b) and 12.5.17).",
    "observacoes": "",
-   "verificacao": "termos",
-   "regra": null,
+   "verificacao": "regra",
+   "regra": "seguranca_portugues",
    "aplicavel_se": null,
    "alvo": null,
    "critico": false,
@@ -1980,9 +1980,7 @@
    "laudo": [
     "NR-12"
    ],
-   "termos": [
-    "(?:(diagrama|circuito|esquema) de seguranca|safety (circuit|diagram))|(?:安全回路|安全电路)"
-   ],
+   "termos": [],
    "proibicao": false
   },
   {

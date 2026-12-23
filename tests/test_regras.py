@@ -90,6 +90,22 @@ def test_positivos(requisitos, id_, linhas):
     assert status(requisitos, id_, linhas).status == CONFORME
 
 
+def _por_regra(requisitos, regra, *paginas):
+    return status(requisitos, next(i["id"] for i in requisitos if i["regra"] == regra), *paginas)
+
+
+@pytest.mark.parametrize("regra,texto", [
+    ("dps", "电涌保护器 40kA"), ("dps", "Dispositivo de protecao contra surtos classe II"), ("dps", "DEHNguard TNS 275"),
+    ("dr_tomadas", "剩余电流动作断路器"), ("dr_tomadas", "Interruptor diferencial 2P"),
+    ("emergencia", "紧急停止按钮"), ("emergencia", "E STOP -S1"),
+])
+def test_reprovacao_por_ausencia_reconhece_sinonimos(requisitos, regra, texto):
+    """Estas regras reprovam quando não acham o termo: sinônimo fora do léxico vira não conformidade falsa."""
+    assert _por_regra(requisitos, regra, ["Tomada de servico -X9", texto]).status == CONFORME
+    r = _por_regra(requisitos, regra, ["Tomada de servico -X9", "Surge suppressor da bobina -K1"])
+    assert r.status == NAO_CONFORME and r.por_ausencia
+
+
 def test_termos_parcial_cita_o_requisito(requisitos):
     r = status(requisitos, "LEG-01", ["Drawing no. 1234", "Rev. B"])
     assert r.status == EVIDENCIA_INSUFICIENTE and "(2 of 3)" in r.observacao and "title block" in r.observacao

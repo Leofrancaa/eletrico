@@ -4,9 +4,11 @@ How to use
 1. Extract this whole folder anywhere (e.g. C:\Tools\ElectricalDiagramAnalyzer).
    Do not run it from inside the .zip.
 2. Open ElectricalDiagramAnalyzer.exe.
-3. Click "Add PDF files" (or drag the PDFs into the window) and click "Analyze".
+3. Click "Add diagrams" (or drag the PDF, DWG or DXF files into the window) and click "Analyze".
    The result shows up in the window. The full report (HTML + Excel) is saved in the
-   "reports" folder next to each PDF; use "Print / Save as PDF" in the report to send it.
+   "reports" folder next to each diagram; use "Print / Save as PDF" in the report to send it.
+   DWG files need the free ODA File Converter (included in the "oda" folder when available,
+   or installed on the PC). DXF files need nothing extra.
 
 Works without internet. No file leaves the computer.
 Requirements: Windows 10 or 11, 64-bit. Nothing to install, no Python needed.

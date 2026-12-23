@@ -65,8 +65,10 @@ def info_checklist(caminho: str | Path = REQUISITOS_PADRAO) -> dict:
     return {"fonte": d.get("fonte", caminho.name), "aba": d.get("aba", ""), "itens": len(d["itens"]), "data": data}
 
 
-def avaliar(doc: Documento, requisitos: list[dict], ia=None, progresso=None) -> tuple[Contexto, list[ItemAvaliado]]:
-    """progresso(k, n) é chamado antes de cada item avaliado pela IA local."""
+def avaliar(doc: Documento, requisitos: list[dict], ia=None, progresso=None,
+            progresso_busca=None) -> tuple[Contexto, list[ItemAvaliado]]:
+    """progresso(k, n) é chamado antes de cada item avaliado pela IA local;
+    progresso_busca(k, n, confirmando) durante a segunda leitura dos itens não identificados."""
     ctx = Contexto(doc)
     out = []
     usar_ia = ia is not None and getattr(ia, "disponivel", False)
@@ -92,16 +94,20 @@ def avaliar(doc: Documento, requisitos: list[dict], ia=None, progresso=None) -> 
         else:
             r = Resultado(REQUER_INSPECAO, t("Not verifiable from the diagram: requires on-site inspection/testing."), origem="classificacao")
         out.append(ItemAvaliado(it, r))
+    if usar_ia and getattr(ia, "disponivel", False):
+        ia.procurar_indicios(ctx, out, progresso_busca)
     return ctx, out
 
 
-AVALIADOS = (CONFORME, NAO_CONFORME, EVIDENCIA_INSUFICIENTE)
+AVALIADOS = (CONFORME, NAO_CONFORME, EVIDENCIA_INSUFICIENTE)  # verificáveis pelo diagrama
+IDENTIFICADOS = (CONFORME, NAO_CONFORME)                       # base do percentual
 ACAO_TA = (NAO_CONFORME, EVIDENCIA_INSUFICIENTE, REQUER_DOCUMENTO, REQUER_INSPECAO)
 
 
 def _pct_ponderado(itens: list[ItemAvaliado], laudo: str | None = None) -> float | None:
-    """% = Σ peso(conforme) ÷ Σ peso(conforme + não conforme + evidência insuficiente); peso pela severidade."""
-    sel = [i for i in itens if i.resultado.status in AVALIADOS and (laudo is None or laudo in i.item.get("laudo", [laudo]))]
+    """% = Σ peso(conforme) ÷ Σ peso(conforme + não conforme); peso pela severidade.
+    Itens não identificados no diagrama não contam: vão para verificação do time de ART."""
+    sel = [i for i in itens if i.resultado.status in IDENTIFICADOS and (laudo is None or laudo in i.item.get("laudo", [laudo]))]
     den = sum(i.item.get("peso", 1) for i in sel)
     num = sum(i.item.get("peso", 1) for i in sel if i.resultado.status == CONFORME)
     return round(100 * num / den, 1) if den else None
@@ -116,13 +122,15 @@ def acoes_ta(itens: list[ItemAvaliado]) -> list[ItemAvaliado]:
 def indicadores(itens: list[ItemAvaliado]) -> dict:
     from collections import Counter
     c = Counter(i.resultado.status for i in itens)
-    avaliados = c[CONFORME] + c[NAO_CONFORME] + c[EVIDENCIA_INSUFICIENTE]
+    avaliados = c[CONFORME] + c[NAO_CONFORME]  # identificados no diagrama (base do percentual)
     nc_criticos = [i for i in itens if i.resultado.status == NAO_CONFORME and i.item.get("critico")]
     ei_criticos = [i for i in itens if i.resultado.status == EVIDENCIA_INSUFICIENTE and i.item.get("critico")]
     return {
         "total": len(itens),
         "contagem": dict(c),
         "avaliados": avaliados,
+        "verificaveis": avaliados + c[EVIDENCIA_INSUFICIENTE],
+        "nao_identificados": c[EVIDENCIA_INSUFICIENTE],
         "percentual": _pct_ponderado(itens),
         "percentual_nr10": _pct_ponderado(itens, "NR-10"),
         "percentual_nr12": _pct_ponderado(itens, "NR-12"),

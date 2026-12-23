@@ -41,6 +41,8 @@ class Resultado:
     encontrado: str = ""       # o que o diagrama mostra (relatório: "Found")
     exigido: str = ""          # o que a norma pede (relatório: "Required")
     sugestao_ia: str = ""      # só origem="ia": "local" | "problema" | "incerto" (não entra no percentual)
+    por_ausencia: bool = False  # NÃO CONFORME porque nada foi achado no texto (a IA local pode reler o diagrama)
+    indicios: list[Evidencia] = field(default_factory=list)  # onde a IA local viu algo a conferir (não muda o status)
 
 
 def bbox_trecho(linha: Linha, ini: int, fim: int):
@@ -195,7 +197,7 @@ def _dps(ctx):
         return Resultado(CONFORME, t("Surge protective device (SPD) identified."), ev[:3])
     return Resultado(NAO_CONFORME, t("No surge protective device (SPD) found in the diagram; the TA requires a class II SPD in the main panel."),
                      [], "media", encontrado=t("No SPD anywhere in the diagram"),
-                     exigido=t("Class II SPD in the main panel (NBR 5419-4)"))
+                     exigido=t("Class II SPD in the main panel (NBR 5419-4)"), por_ausencia=True)
 
 
 @regra("dr_tomadas")
@@ -206,7 +208,7 @@ def _dr(ctx):
         return Resultado(CONFORME, t("Socket outlet(s) with RCD protection identified."), dr[:3] + tom[:2])
     return Resultado(NAO_CONFORME, t("Socket outlet(s) in the diagram without an identified 30 mA RCD."), tom[:4], "media",
                      encontrado=t("Socket outlet(s) without RCD protection"),
-                     exigido=t("30 mA RCD protecting the socket outlets"))
+                     exigido=t("30 mA RCD protecting the socket outlets"), por_ausencia=True)
 
 
 @regra("fonte_comando")
@@ -365,7 +367,7 @@ def _cor_pe(ctx):
 
 @regra("cor_neutro")
 def _cor_n(ctx):
-    return _presenca(ctx, re.compile(r"azul claro|light blue|浅蓝|\blbu\b|\bbu\b"),
+    return _presenca(ctx, re.compile(r"azul claro|light blue|浅蓝|\blbu\b|\bbu\b|\blb\b"),
                      t("(Light) blue color indicated; confirm it is used for the neutral."),
                      t("Neutral present, no light blue color indicated."), "baixa")
 
@@ -482,7 +484,8 @@ def _emerg(ctx):
     if ev:
         return Resultado(CONFORME, t("Emergency stop devices present ({n} pages).", n=len({e.pagina for e in ev})), ev[:5], "alta")
     return Resultado(NAO_CONFORME, t("No emergency stop device found."), [], "media",
-                     encontrado=t("No emergency stop device in the diagram"), exigido=t("Emergency stop device(s) (NR-12 12.6)"))
+                     encontrado=t("No emergency stop device in the diagram"), exigido=t("Emergency stop device(s) (NR-12 12.6)"),
+                     por_ausencia=True)
 
 
 @regra("circuito_seguranca")
@@ -495,7 +498,7 @@ def _seg(ctx):
 
 @regra("rearme")
 def _rearme(ctx):
-    return _presenca(ctx, "rearme", "Reset command present.", t("Reset command not identified."))
+    return _presenca(ctx, "rearme", t("Reset command present."), t("Reset command not identified."))
 
 
 @regra("rearme_espe")
@@ -586,6 +589,26 @@ def _idioma(ctx):
     return Resultado(NAO_CONFORME, t("Diagram is not in Portuguese (NR-12 12.5.17 / 12.13)."), ev, "alta",
                      encontrado=t("Text mostly in {outros} ({frac:.0%} of the language markers are Portuguese)", outros=outros, frac=frac),
                      exigido=t("Diagram in Portuguese (NR-12 12.5.17 / 12.13)"))
+
+
+_DIAGRAMA_SEG = re.compile(r"(diagrama|circuito|esquema) de seguranca|safety (circuit|diagram)|安全回路|安全电路")
+
+
+@regra("seguranca_portugues")
+def _seg_pt(ctx):
+    """SEG-03: o diagrama de segurança precisa existir E estar em português (antes bastava achar '安全回路')."""
+    ev = ctx.buscar(_DIAGRAMA_SEG)
+    if not ev:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Safety circuit diagram not identified."), [], "media")
+    m = medir_idioma(ctx.doc)
+    frac = m["pt"] / (sum(m.values()) or 1)
+    if frac >= 0.6:
+        return Resultado(CONFORME, t("Safety circuit diagram in Portuguese. Confirm the engineer's ART."), ev[:3], "baixa")
+    if frac >= 0.3:
+        return Resultado(EVIDENCIA_INSUFICIENTE, t("Safety circuit diagram only partially in Portuguese."), ev[:3], "media")
+    return Resultado(NAO_CONFORME, t("Safety circuit diagram is not in Portuguese (NR-12 12.5.17)."), ev[:3], "alta",
+                     encontrado=t("Safety circuit diagram with {frac:.0%} of the language markers in Portuguese", frac=frac),
+                     exigido=t("Safety system diagram in Portuguese (NR-12 12.5.17)"))
 
 
 @regra("documentacao_bom")

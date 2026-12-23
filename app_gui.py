@@ -24,6 +24,7 @@ from analisador import i18n
 from analisador.i18n import campo, t
 from analisador.avaliacao import carregar_requisitos, info_checklist
 from analisador.pipeline import analisar_pdf
+from analisador.dwg import nome_projeto
 from analisador.regras import CONFORME, EVIDENCIA_INSUFICIENTE, NAO_CONFORME
 from analisador import parametros
 from analisador.avaliacao import acoes_ta
@@ -70,6 +71,7 @@ def _salvar_config(**valores) -> None:
 class Api:
     def __init__(self):
         self._janela = None  # atributos com "_" não são expostos ao JavaScript
+        self._relatorios: set[str] = set()  # HTMLs gerados nesta sessão (os únicos que ler_relatorio entrega)
 
     # ------------------------------------------------------------ idioma
     def idioma(self):
@@ -82,7 +84,8 @@ class Api:
     # ------------------------------------------------------------ diálogos
     def escolher_pdfs(self):
         r = self._janela.create_file_dialog(_dialogo("OPEN"), allow_multiple=True,
-                                            file_types=(t("PDF diagrams (*.pdf)"), t("All files (*.*)")))
+                                            file_types=(t("Diagrams (*.pdf;*.dwg;*.dxf)"), t("PDF diagrams (*.pdf)"),
+                                                        t("AutoCAD drawings (*.dwg;*.dxf)"), t("All files (*.*)")))
         return list(r) if r else []
 
     def escolher_saida(self):
@@ -132,6 +135,15 @@ class Api:
         threading.Thread(target=_abrir_externo, args=(caminho,), daemon=True).start()
         return True
 
+    def ler_relatorio(self, caminho: str):
+        """HTML do relatório completo, mostrado dentro da janela (iframe srcdoc)."""
+        if caminho not in self._relatorios:
+            return {"erro": t("report not found: {c}", c=caminho)}
+        try:
+            return {"html": Path(caminho).read_text(encoding="utf-8")}
+        except OSError as e:
+            return {"erro": f"{type(e).__name__}: {e}"}
+
     # ------------------------------------------------------------ análise
     def analisar(self, opcoes: dict):
         threading.Thread(target=self._executar, args=(opcoes,), daemon=True).start()
@@ -140,7 +152,9 @@ class Api:
         self._janela.evaluate_js(f"window.evento({json.dumps(dados, ensure_ascii=False)})")
 
     def _executar(self, o: dict):
-        pdfs = [Path(p) for p in o.get("pdfs", [])]
+        # cada trabalho = 1 arquivo, ou vários DWG/DXF da mesma pasta analisados como um projeto só
+        trabalhos = o.get("trabalhos") or [[p] for p in o.get("pdfs", [])]
+        pdfs = [[Path(p) for p in tr] if len(tr) > 1 else Path(tr[0]) for tr in trabalhos]
         if o.get("idioma"):
             i18n.definir(o["idioma"])  # relatório e mensagens no idioma escolhido na interface
         try:
@@ -150,19 +164,20 @@ class Api:
                 from analisador.ia import AvaliadorIA
                 ia = AvaliadorIA()
                 if not ia.disponivel:
-                    self._evento(tipo="aviso", msg=t("Local AI not found (Ollama at localhost:11434 with model {m}). "
-                                                     "Interpretation items are left for human review.", m=ia.modelo))
+                    self._evento(tipo="aviso", msg=t("Analysis done without the local AI. {r}", r=ia.motivo))
             for i, pdf in enumerate(pdfs, 1):
-                saida = Path(o["saida"]) if o.get("saida") else pdf.parent / "reports"
-                self._evento(tipo="inicio", i=i, total=len(pdfs), nome=pdf.name)
+                base = nome_projeto(pdf) if isinstance(pdf, list) else pdf
+                saida = Path(o["saida"]) if o.get("saida") else base.parent / "reports"
+                self._evento(tipo="inicio", i=i, total=len(pdfs), nome=base.name)
                 try:
                     r = analisar_pdf(pdf, saida, reqs, ia=ia, progresso=self._progresso(i))
                 except Exception as e:
                     saida.mkdir(parents=True, exist_ok=True)
                     (saida / "error.log").write_text(traceback.format_exc(), encoding="utf-8")
-                    self._evento(tipo="erro", i=i, nome=pdf.name,
+                    self._evento(tipo="erro", i=i, nome=base.name,
                                  msg=t("{erro}. Details in {caminho}", erro=f"{type(e).__name__}: {e}", caminho=saida / "error.log"))
                     continue
+                self._relatorios.add(str(r.html))
                 self._evento(tipo="ok", i=i, **self._payload(r))
         except Exception as e:
             self._evento(tipo="erro", i=0, nome=t("Could not start the analysis"), msg=f"{type(e).__name__}: {e}")
@@ -187,12 +202,16 @@ class Api:
         ncs = [x for x in itens if x.resultado.status == NAO_CONFORME]
         ncs.sort(key=lambda x: not x.item.get("critico"))
         eis = [x for x in itens if x.resultado.status == EVIDENCIA_INSUFICIENTE]
+        eis.sort(key=lambda x: not x.resultado.indicios)  # com indício da IA local primeiro
+
+        def indicios(x):
+            return [{"p": ev.pagina, "t": ev.trecho} for ev in x.resultado.indicios]
 
         def pags(x):
             return ", ".join(sorted({str(e.pagina) for e in x.resultado.evidencias if e.pagina}, key=int))
         acoes = acoes_ta(r.itens)
         return {
-            "nome": r.pdf.name, "pct": r.ind["percentual"], "avaliados": r.ind["avaliados"], "total": r.ind["total"],
+            "nome": r.pdf.name, "pct": r.ind["percentual"], "avaliados": r.ind["avaliados"], "verificaveis": r.ind["verificaveis"], "total": r.ind["total"],
             "pct10": r.ind["percentual_nr10"], "pct12": r.ind["percentual_nr12"], "acoes_ta": len(acoes),
             "ta": texto_ta(r.pdf.name, acoes),
             "par_pend": [i18n.nome_parametro(c) for c in parametros_pendentes(acoes)],
@@ -201,9 +220,9 @@ class Api:
             "html": str(r.html), "xlsx": str(r.xlsx), "pasta": str(r.html.parent),
             "ncs": [{"id": x.item["id"], "ref": campo(x.item, "referencia"), "obs": x.resultado.observacao,
                      "achado": x.resultado.encontrado, "exigido": x.resultado.exigido,
-                     "critico": bool(x.item.get("critico")), "pags": pags(x)} for x in ncs],
+                     "critico": bool(x.item.get("critico")), "pags": pags(x), "ind": indicios(x)} for x in ncs],
             "eis": [{"id": x.item["id"], "ref": campo(x.item, "referencia"), "tit": titulo(x.item),
-                     "obs": x.resultado.observacao} for x in eis],
+                     "obs": x.resultado.observacao, "ind": indicios(x)} for x in eis],
         }
 
 
@@ -294,7 +313,7 @@ def _mensagem(texto: str):
 
 
 def _ligar_arrastar(janela):
-    """Arrastar e soltar PDFs na janela. O WebView2 só entrega o caminho completo do arquivo
+    """Arrastar e soltar diagramas (PDF/DWG/DXF) na janela. O WebView2 só entrega o caminho completo do arquivo
     pela ponte do pywebview (pywebviewFullPath), por isso o 'drop' é tratado no Python."""
     try:
         from webview.dom import DOMEventHandler
@@ -308,7 +327,7 @@ def _ligar_arrastar(janela):
         try:
             arquivos = (e.get("dataTransfer") or {}).get("files") or []
             caminhos = [f.get("pywebviewFullPath") for f in arquivos]
-            pdfs = [c for c in caminhos if c and c.lower().endswith(".pdf")]
+            pdfs = [c for c in caminhos if c and c.lower().endswith((".pdf", ".dwg", ".dxf"))]
             sem_caminho = sum(1 for c in caminhos if not c)  # pywebview antigo não informa o caminho
             outros = len(arquivos) - len(pdfs) - sem_caminho
             janela.evaluate_js(f"window.soltouArquivos({json.dumps(pdfs, ensure_ascii=False)}, {outros}, {sem_caminho})")
